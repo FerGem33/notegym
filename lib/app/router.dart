@@ -1,8 +1,12 @@
 import 'package:final_proyect/app/main_shell.dart';
 import 'package:final_proyect/app/not_found_screen.dart';
 import 'package:final_proyect/app/routes.dart';
+import 'package:final_proyect/features/auth/presentation/auth_providers.dart';
+import 'package:final_proyect/features/auth/presentation/auth_redirect.dart';
 import 'package:final_proyect/features/auth/presentation/login_screen.dart';
 import 'package:final_proyect/features/auth/presentation/register_screen.dart';
+import 'package:final_proyect/features/auth/presentation/reset_password_screen.dart';
+import 'package:final_proyect/features/auth/presentation/splash_screen.dart';
 import 'package:final_proyect/features/chords/presentation/chords_screen.dart';
 import 'package:final_proyect/features/friends/presentation/ranking_screen.dart';
 import 'package:final_proyect/features/home/presentation/home_screen.dart';
@@ -17,15 +21,33 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
-  final router = createRouter();
-  ref.onDispose(router.dispose);
+  // Re-runs the redirect on session changes without rebuilding the router.
+  final authChanges = ValueNotifier(0);
+  ref.listen(sessionProvider, (_, _) => authChanges.value++);
+  ref.listen(registrationInProgressProvider, (_, _) => authChanges.value++);
+
+  final router = createRouter(
+    refreshListenable: authChanges,
+    redirect: (context, state) => authRedirect(
+      session: ref.read(sessionProvider),
+      registering: ref.read(registrationInProgressProvider),
+      path: state.uri.path,
+    ),
+  );
+  ref.onDispose(() {
+    router.dispose();
+    authChanges.dispose();
+  });
   return router;
 });
 
 /// Child paths are the part of each [Routes] value after its parent.
 String _child(String path) => path.substring(path.lastIndexOf('/') + 1);
 
-GoRouter createRouter({String initialLocation = Routes.login}) {
+GoRouter createRouter({
+  Listenable? refreshListenable,
+  GoRouterRedirect? redirect,
+}) {
   final rootKey = GlobalKey<NavigatorState>();
 
   // Full screen, above the bottom navigation.
@@ -37,9 +59,15 @@ GoRouter createRouter({String initialLocation = Routes.login}) {
 
   return GoRouter(
     navigatorKey: rootKey,
-    initialLocation: initialLocation,
+    initialLocation: Routes.splash,
+    refreshListenable: refreshListenable,
+    redirect: redirect,
     errorBuilder: (context, state) => const NotFoundScreen(),
     routes: [
+      GoRoute(
+        path: Routes.splash,
+        builder: (context, state) => const SplashScreen(),
+      ),
       GoRoute(
         path: Routes.login,
         builder: (context, state) => const LoginScreen(),
@@ -47,6 +75,11 @@ GoRouter createRouter({String initialLocation = Routes.login}) {
           GoRoute(
             path: _child(Routes.register),
             builder: (context, state) => const RegisterScreen(),
+          ),
+          GoRoute(
+            path: _child(Routes.resetPassword),
+            builder: (context, state) =>
+                ResetPasswordScreen(initialEmail: state.extra as String? ?? ''),
           ),
         ],
       ),

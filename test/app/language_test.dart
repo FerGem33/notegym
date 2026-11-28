@@ -2,6 +2,7 @@ import 'package:final_proyect/core/settings/language_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../helpers/fake_auth_repository.dart';
 import '../helpers/pump_app.dart';
 
 class _FailingStore implements LanguageStore {
@@ -13,13 +14,6 @@ class _FailingStore implements LanguageStore {
       throw Exception('storage unavailable');
 }
 
-Future<void> tapText(WidgetTester tester, String text) async {
-  await tester.ensureVisible(find.text(text));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text(text));
-  await tester.pumpAndSettle();
-}
-
 void main() {
   setUp(useEmptyPreferences);
 
@@ -27,27 +21,29 @@ void main() {
     useDeviceLocale(tester, 'es');
     await pumpApp(tester);
 
-    expect(find.text('Explorar la app'), findsOneWidget);
+    expect(find.text('Crear una cuenta'), findsOneWidget);
   });
 
   testWidgets('falls back to English', (tester) async {
     useDeviceLocale(tester, 'fr');
     await pumpApp(tester);
 
-    expect(find.text('Preview the app'), findsOneWidget);
+    expect(find.text('Create an account'), findsOneWidget);
   });
 
   testWidgets('switching updates all text, including Material strings', (
     tester,
   ) async {
     useDeviceLocale(tester, 'en');
-    await pumpApp(tester);
+    final auth = FakeAuthRepository();
+    await pumpApp(tester, auth: auth);
 
     await tapText(tester, 'Español');
-    expect(find.text('Explorar la app'), findsOneWidget);
-    expect(find.text('Preview the app'), findsNothing);
+    expect(find.text('Crear una cuenta'), findsOneWidget);
+    expect(find.text('Create an account'), findsNothing);
 
-    await tapText(tester, 'Explorar la app');
+    auth.emit(testUser);
+    await tester.pumpAndSettle();
     for (final label in ['Aprender', 'Clasificación', 'Perfil']) {
       expect(find.text(label), findsOneWidget);
     }
@@ -66,20 +62,19 @@ void main() {
 
     // A new store and a new app read what was saved.
     await pumpApp(tester);
-    expect(find.text('Explorar la app'), findsOneWidget);
+    expect(find.text('Crear una cuenta'), findsOneWidget);
 
     await tapText(tester, 'English');
     useDeviceLocale(tester, 'es');
     await pumpApp(tester);
-    expect(find.text('Preview the app'), findsOneWidget);
+    expect(find.text('Create an account'), findsOneWidget);
   });
 
   testWidgets('the switch in Profile works and keeps the current tab', (
     tester,
   ) async {
     useDeviceLocale(tester, 'en');
-    await pumpApp(tester);
-    await tapText(tester, 'Preview the app');
+    await pumpApp(tester, auth: FakeAuthRepository(user: testUser));
     await tapText(tester, 'Profile');
 
     await tapText(tester, 'Español');
@@ -92,7 +87,7 @@ void main() {
     await store.write('xx');
     await pumpApp(tester, store: store);
 
-    expect(find.text('Explorar la app'), findsOneWidget);
+    expect(find.text('Crear una cuenta'), findsOneWidget);
   });
 
   testWidgets('the language still changes if saving fails', (tester) async {
@@ -100,7 +95,7 @@ void main() {
     await pumpApp(tester, store: _FailingStore());
 
     await tapText(tester, 'Español');
-    expect(find.text('Explorar la app'), findsOneWidget);
+    expect(find.text('Crear una cuenta'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

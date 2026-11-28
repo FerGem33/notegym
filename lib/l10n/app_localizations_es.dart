@@ -42,30 +42,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get placeholderBadge => 'En desarrollo';
 
   @override
-  String get previewNote =>
-      'Botón temporal para ver la app. Las cuentas aún no están disponibles.';
-
-  @override
   String get loginTitle => 'Iniciar sesión';
-
-  @override
-  String get loginPlaceholder =>
-      'Aquí podrás iniciar sesión con tu correo y contraseña.';
-
-  @override
-  String get loginPreview => 'Explorar la app';
 
   @override
   String get loginCreateAccount => 'Crear una cuenta';
 
   @override
   String get registerTitle => 'Crear cuenta';
-
-  @override
-  String get registerPlaceholder => 'Aquí podrás crear tu cuenta.';
-
-  @override
-  String get registerBackToLogin => 'Volver a iniciar sesión';
 
   @override
   String get learnSubtitle => 'Elige un modo de práctica';
@@ -128,9 +111,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aquí aparecerán tu progreso y tus estadísticas.';
 
   @override
-  String get profileOpenLogin => 'Abrir inicio de sesión';
-
-  @override
   String get notFoundTitle => 'Pantalla no encontrada';
 
   @override
@@ -177,4 +157,138 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get galleryErrorMessage => 'Ejemplo de estado de error.';
+
+  @override
+  String get loginSubtitle => 'Practica leer y reconocer música';
+
+  @override
+  String get emailLabel => 'Correo electrónico';
+
+  @override
+  String get emailHint => 'tu@ejemplo.com';
+
+  @override
+  String get passwordLabel => 'Contraseña';
+
+  @override
+  String get confirmPasswordLabel => 'Confirmar contraseña';
+
+  @override
+  String get nameLabel => 'Nombre visible';
+
+  @override
+  String get showPassword => 'Mostrar contraseña';
+
+  @override
+  String get hidePassword => 'Ocultar contraseña';
+
+  @override
+  String get forgotPassword => '¿Olvidaste tu contraseña?';
+
+  @override
+  String get backToLogin => 'Volver a iniciar sesión';
+
+  @override
+  String get registerSubmit => 'Crear cuenta';
+
+  @override
+  String nameHelper(int min, int max) {
+    return 'De $min a $max caracteres';
+  }
+
+  @override
+  String passwordHelper(int min) {
+    return 'Al menos $min caracteres, con una minúscula y un número';
+  }
+
+  @override
+  String get registerNameNotSaved =>
+      'Tu cuenta se creó, pero no se pudo guardar tu nombre.';
+
+  @override
+  String get resetTitle => 'Restablecer contraseña';
+
+  @override
+  String get resetInstructions =>
+      'Escribe tu correo y te enviaremos un enlace para crear una contraseña nueva.';
+
+  @override
+  String get resetSubmit => 'Enviar enlace';
+
+  @override
+  String get resetSent =>
+      'Si existe una cuenta con ese correo, pronto recibirás un enlace. Revisa también la carpeta de spam.';
+
+  @override
+  String get logOut => 'Cerrar sesión';
+
+  @override
+  String get accountNoName => 'Sin nombre visible';
+
+  @override
+  String get sessionErrorTitle => 'No se pudo cargar tu sesión';
+
+  @override
+  String get sessionErrorMessage =>
+      'Inténtalo de nuevo. Si sigue fallando, cierra la app y vuelve a abrirla.';
+
+  @override
+  String get errorRequired => 'Este campo es obligatorio.';
+
+  @override
+  String get errorInvalidEmail => 'Escribe un correo válido.';
+
+  @override
+  String errorNameLength(int min, int max) {
+    return 'Usa de $min a $max caracteres.';
+  }
+
+  @override
+  String get errorNameCharacters => 'El nombre tiene caracteres no permitidos.';
+
+  @override
+  String errorPasswordTooShort(int min) {
+    return 'Usa al menos $min caracteres.';
+  }
+
+  @override
+  String get errorPasswordTooLong => 'La contraseña es demasiado larga.';
+
+  @override
+  String get errorPasswordLowercase => 'Agrega una letra minúscula.';
+
+  @override
+  String get errorPasswordNumber => 'Agrega un número.';
+
+  @override
+  String get errorPasswordMismatch => 'Las contraseñas no coinciden.';
+
+  @override
+  String get errorInvalidCredentials => 'Correo o contraseña incorrectos.';
+
+  @override
+  String get errorEmailInUse =>
+      'Ya existe una cuenta con este correo. Inicia sesión o restablece tu contraseña.';
+
+  @override
+  String get errorWeakPassword =>
+      'La contraseña no cumple los requisitos. Elige otra.';
+
+  @override
+  String get errorUserDisabled => 'Esta cuenta está deshabilitada.';
+
+  @override
+  String get errorTooManyRequests =>
+      'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.';
+
+  @override
+  String get errorNetwork =>
+      'Sin conexión. Revisa tu internet e inténtalo de nuevo.';
+
+  @override
+  String get errorNotAllowed =>
+      'El acceso con correo no está disponible por ahora.';
+
+  @override
+  String get errorUnknown => 'Algo salió mal. Inténtalo de nuevo.';
 }

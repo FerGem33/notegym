@@ -18,7 +18,7 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 |---|---|---|---|
 | 0 | Documentation | 1 | Done |
 | 1 | Foundation | 1 | Done |
-| 2 | Authentication | 1 | Pending |
+| 2 | Authentication | 1 | Done |
 | 3 | Data model and security rules | 2 | Pending |
 | 4 | Piano and staff | 2 | Pending |
 | 5 | Audio engine | 3 | Pending |
@@ -66,6 +66,7 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 - **Tasks:** Login and Registration with display name (saved to the Auth profile), email, password and confirmation; reset password with a message that doesn't reveal whether an account exists; loading and disabled states; temporary log out button; splash while the session loads.
 - **Done when:** register, log out, log in and reset work on the phone; wrong, empty, duplicate and offline cases show clear messages; the session survives a restart.
 - **Tests:** validators, error mapping, form widgets, redirects (with a fake repository).
+- **Status:** Done (2026-11-28). `flutter analyze` clean, 54 tests passing, debug and release builds. The owner checked the **Done when** items on the phone with the debug build.
 
 ## Phase 3 — Data model and security rules
 

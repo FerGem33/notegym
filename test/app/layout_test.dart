@@ -1,16 +1,15 @@
-import 'package:final_proyect/app/router.dart';
 import 'package:final_proyect/app/routes.dart';
-import 'package:final_proyect/features/auth/presentation/login_screen.dart';
+import 'package:final_proyect/features/auth/domain/auth_failure.dart';
 import 'package:flutter/services.dart' show FontLoader, rootBundle;
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../helpers/fake_auth_repository.dart';
 import '../helpers/pump_app.dart';
 
-const _routes = [
-  Routes.login,
-  Routes.register,
+const _signedOutRoutes = [Routes.login, Routes.register, Routes.resetPassword];
+
+const _signedInRoutes = [
   Routes.learn,
   Routes.noteReading,
   Routes.intervals,
@@ -21,6 +20,15 @@ const _routes = [
   Routes.componentGallery,
   '/missing',
 ];
+
+/// Submits an empty form so every validation message is on screen.
+Future<void> _showFormErrors(WidgetTester tester) async {
+  final button = find.byType(FilledButton);
+  await tester.ensureVisible(button);
+  await pumpFrames(tester);
+  await tester.tap(button);
+  await pumpFrames(tester);
+}
 
 /// Loads the bundled font so text is measured as on the phone.
 Future<void> _loadFont() async {
@@ -46,18 +54,33 @@ void main() {
         tester.platformDispatcher.textScaleFactorTestValue = 2;
         addTearDown(tester.view.reset);
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-        await pumpApp(tester);
+        final auth = FakeAuthRepository();
+        await pumpApp(tester, auth: auth);
 
-        final router = ProviderScope.containerOf(
-          tester.element(find.byType(LoginScreen)),
-        ).read(routerProvider);
-
-        for (final route in _routes) {
-          router.go(route);
+        Future<void> visit(String route) async {
+          routerOf(tester).go(route);
           // Not pumpAndSettle: the gallery spinner never stops.
-          await tester.pump();
-          await tester.pump(const Duration(seconds: 1));
+          await pumpFrames(tester);
           expect(tester.takeException(), isNull, reason: route);
+        }
+
+        for (final route in _signedOutRoutes) {
+          await visit(route);
+          await _showFormErrors(tester);
+          expect(tester.takeException(), isNull, reason: '$route errors');
+        }
+
+        // The longest error banner.
+        auth.failure = AuthFailure.emailInUse;
+        await visit(Routes.resetPassword);
+        await tester.enterText(find.byType(TextField), 'ana@example.com');
+        await _showFormErrors(tester);
+        expect(tester.takeException(), isNull, reason: 'error banner');
+
+        auth.emit(testUser);
+        await pumpFrames(tester);
+        for (final route in _signedInRoutes) {
+          await visit(route);
         }
       });
     }

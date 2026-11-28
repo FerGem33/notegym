@@ -4,6 +4,7 @@ import 'package:final_proyect/core/l10n_extension.dart';
 import 'package:final_proyect/core/widgets/language_switch.dart';
 import 'package:final_proyect/core/widgets/placeholder_view.dart';
 import 'package:final_proyect/core/widgets/screen_body.dart';
+import 'package:final_proyect/features/auth/presentation/widgets/account_section.dart';
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,10 +36,8 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           const LanguageSwitch(),
           const SizedBox(height: AppSpacing.xl),
-          TextButton(
-            onPressed: () => context.go(Routes.login),
-            child: Text(l10n.profileOpenLogin),
-          ),
+          const AccountSection(),
+          const SizedBox(height: AppSpacing.lg),
           if (kDebugMode)
             TextButton(
               onPressed: () => context.push(Routes.componentGallery),

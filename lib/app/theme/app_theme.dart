@@ -173,6 +173,11 @@ abstract final class AppTheme {
         color: AppColors.accent,
         linearTrackColor: AppColors.outlineSubtle,
       ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: AppColors.surface,
+        contentTextStyle: _textTheme.bodyMedium,
+        behavior: SnackBarBehavior.floating,
+      ),
       dividerTheme: const DividerThemeData(color: AppColors.outlineSubtle),
     );
   }

@@ -1,6 +1,6 @@
 # Architecture
 
-> This describes the **planned** structure. Phase 1 built `app/`, `core/settings/`, `core/widgets/`, `l10n/` and placeholder screens under each feature's `presentation/`. No `data/`, `domain/`, `music/` or `audio/` folders exist yet.
+> This describes the **planned** structure. So far: `app/`, `core/settings/`, `core/widgets/`, `l10n/`, a complete `features/auth/` (`data/`, `domain/`, `presentation/`) and placeholder screens in the other features. No `music/` or `audio/` folders exist yet.
 
 ## Folders
 
@@ -53,13 +53,15 @@ Create a folder only when a phase needs it.
 
 Added in Phase 1: `flutter_riverpod` 3.5.0, `go_router` 18.1.4 (built on `material_ui`), `shared_preferences` 2.5.6, `intl` 0.20.3 and `flutter_localizations`. `cupertino_icons` was removed because nothing used it.
 
-Still to add, with versions published on pub.dev as of 2026-11-28 whose SDK limits fit this setup: `firebase_auth` 7.1.0, `cloud_firestore` 7.2.0, `flutter_soloud` 5.4.0. Dependency resolution and builds are verified when each is added.
+Phase 2 added `firebase_auth` 7.1.0. Still to add, with versions published on pub.dev as of 2026-11-28 whose SDK limits fit this setup: `cloud_firestore` 7.2.0, `flutter_soloud` 5.4.0. Dependency resolution and builds are verified when each is added.
 
 **Localization with `material_ui`:** pass `AppLocalizations.delegate` plus `material_ui`'s `GlobalMaterialLocalizations.delegates` to the app. Don't use the generated `AppLocalizations.localizationsDelegates`; it targets the Material library inside Flutter, so Material strings would stay in English. The generated files in `lib/l10n/` are rebuilt from the ARB files; don't edit them.
 
 ## Routing
 
-Paths are constants in `lib/app/routes.dart`. The three tabs use a `StatefulShellRoute`; exercises and results open above it, full screen. There is **no redirect yet**: the app starts on Login, and temporary buttons move between Login and the tabs until Phase 2.
+Paths are constants in `lib/app/routes.dart`. The three tabs use a `StatefulShellRoute`; exercises and results open above it, full screen. The app starts on a splash route, and `authRedirect` (`features/auth/presentation/auth_redirect.dart`) moves it according to the session. The router re-runs it on changes without being rebuilt.
+
+**Sessions:** `sessionProvider` streams `AuthRepository.watchUser()`. Firebase signs in as soon as an account is created, before the display name is saved, so `registrationInProgressProvider` holds the redirect until registration finishes. Tests replace the repository with `test/helpers/fake_auth_repository.dart`.
 
 Signed-out users can reach only Login and Registration. Signed-in users are redirected away from them. While the session loads, show a splash view so Login doesn't flash. Redirects are for navigation; **security rules** are what protect data.
 

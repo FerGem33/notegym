@@ -1,7 +1,7 @@
-import 'package:final_proyect/app/router.dart';
 import 'package:final_proyect/app/routes.dart';
 import 'package:final_proyect/features/auth/presentation/login_screen.dart';
 import 'package:final_proyect/features/auth/presentation/register_screen.dart';
+import 'package:final_proyect/features/auth/presentation/reset_password_screen.dart';
 import 'package:final_proyect/features/chords/presentation/chords_screen.dart';
 import 'package:final_proyect/features/friends/presentation/ranking_screen.dart';
 import 'package:final_proyect/features/home/presentation/home_screen.dart';
@@ -10,19 +10,11 @@ import 'package:final_proyect/features/note_reading/presentation/note_reading_sc
 import 'package:final_proyect/features/profile/presentation/component_gallery_screen.dart';
 import 'package:final_proyect/features/profile/presentation/profile_screen.dart';
 import 'package:final_proyect/features/progress/presentation/results_screen.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../helpers/fake_auth_repository.dart';
 import '../helpers/pump_app.dart';
-
-Future<void> tapText(WidgetTester tester, String text) async {
-  final finder = find.text(text);
-  await tester.ensureVisible(finder);
-  await tester.pumpAndSettle();
-  await tester.tap(finder);
-  await tester.pumpAndSettle();
-}
 
 Future<void> systemBack(WidgetTester tester) async {
   await tester.binding.handlePopRoute();
@@ -32,7 +24,10 @@ Future<void> systemBack(WidgetTester tester) async {
 void main() {
   setUp(useEmptyPreferences);
 
-  testWidgets('log in and registration are reachable', (tester) async {
+  Future<void> pumpSignedIn(WidgetTester tester) =>
+      pumpApp(tester, auth: FakeAuthRepository(user: testUser));
+
+  testWidgets('log in, registration and reset are reachable', (tester) async {
     useDeviceLocale(tester, 'en');
     await pumpApp(tester);
 
@@ -45,12 +40,16 @@ void main() {
     await tapText(tester, 'Create an account');
     await systemBack(tester);
     expect(find.byType(LoginScreen), findsOneWidget);
+
+    await tapText(tester, 'Forgot password?');
+    expect(find.byType(ResetPasswordScreen), findsOneWidget);
+    await systemBack(tester);
+    expect(find.byType(LoginScreen), findsOneWidget);
   });
 
   testWidgets('bottom navigation reaches every tab', (tester) async {
     useDeviceLocale(tester, 'en');
-    await pumpApp(tester);
-    await tapText(tester, 'Preview the app');
+    await pumpSignedIn(tester);
     expect(find.byType(HomeScreen), findsOneWidget);
 
     await tapText(tester, 'Ranking');
@@ -74,8 +73,7 @@ void main() {
       tester,
     ) async {
       useDeviceLocale(tester, 'en');
-      await pumpApp(tester);
-      await tapText(tester, 'Preview the app');
+      await pumpSignedIn(tester);
 
       await tapText(tester, title);
       expect(find.byType(screen), findsOneWidget);
@@ -100,42 +98,32 @@ void main() {
     });
   }
 
-  testWidgets('profile opens the log in and debug component screens', (
-    tester,
-  ) async {
+  testWidgets('profile opens the debug component screen', (tester) async {
     useDeviceLocale(tester, 'en');
-    await pumpApp(tester);
-    await tapText(tester, 'Preview the app');
+    await pumpSignedIn(tester);
     await tapText(tester, 'Profile');
 
     // The gallery has an endless spinner, so it can't "settle".
     await tester.ensureVisible(find.text('UI components'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('UI components'));
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
+    await pumpFrames(tester);
     expect(find.byType(ComponentGalleryScreen), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.byType(ProfileScreen), findsOneWidget);
-
-    await tapText(tester, 'Open log in screen');
-    expect(find.byType(LoginScreen), findsOneWidget);
   });
 
   testWidgets('an unknown route offers a way back', (tester) async {
     useDeviceLocale(tester, 'en');
-    await pumpApp(tester);
+    await pumpSignedIn(tester);
 
-    final container = ProviderScope.containerOf(
-      tester.element(find.byType(LoginScreen)),
-    );
-    container.read(routerProvider).go('/missing');
+    routerOf(tester).go('/missing');
     await tester.pumpAndSettle();
     expect(find.text('Screen not found'), findsOneWidget);
 
     await tapText(tester, 'Back to Learn');
     expect(find.byType(HomeScreen), findsOneWidget);
-    expect(container.read(routerProvider).state.uri.toString(), Routes.learn);
+    expect(routerOf(tester).state.uri.toString(), Routes.learn);
   });
 }

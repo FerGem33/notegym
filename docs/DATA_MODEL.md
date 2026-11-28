@@ -77,7 +77,7 @@ The friend-code rules must check the profile written in the same batch (`getAfte
 
 ## Account lifecycle
 
-- **Create:** after sign-up, one batch creates `users`, `publicProfiles` and `friendCodes`. On every sign-in, create them if missing; this also covers accounts made during Phase 2.
+- **Create:** after sign-up, one batch creates `users`, `publicProfiles` and `friendCodes`. On every sign-in, create them if missing; this also covers accounts made during Phase 2. An account can lack a display name if saving it failed during registration (or the app closed at that moment), so Phase 3 must handle that case.
 - **Delete:** require recent sign-in, delete skill stats, friendships, friend code, public profile and user document, then the Auth account. This isn't atomic, so it must be safe to retry.
 
 ## Known limits

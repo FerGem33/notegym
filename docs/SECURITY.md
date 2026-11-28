@@ -26,14 +26,24 @@ Partial evidence for the Phase 12 audit. It doesn't close any row.
 | M2 | 1 | Added `flutter_riverpod`, `go_router`, `shared_preferences`, `intl`, `flutter_localizations` and, for tests, `shared_preferences_platform_interface`; removed the unused `cupertino_icons`. `pubspec.lock` updated. Inter 4.1 comes from its official GitHub release under OFL 1.1 (`assets/fonts/Inter-LICENSE.txt`). |
 | M8 | 1 | The component screen's route and button exist only when `kDebugMode` is true. Not yet checked in a release build. |
 | M9 | 1 | App code stores only the `language` preference (`lib/core/settings/language_store.dart`, allow list). The one new log message is debug-only and contains no data. |
+| M1 | 2 | Passwords go only to Firebase Auth (`features/auth/data/`). No new keys or secrets. |
+| M2 | 2 | Added `firebase_auth` 7.1.0. Review the release permission list in Phase 12 (seen on 2026-11-28: `INTERNET`, `ACCESS_NETWORK_STATE`, `READ_GSERVICES`, and the app's own receiver permission). |
+| M3 | 2 | Firebase's published password policy, read on 2026-11-28 from the Identity Toolkit `passwordPolicy` endpoint: enforced, 8–4096 characters, lowercase and number required. The app checks the same rules (`validators.dart`, `validators_test.dart`). Wrong email and wrong password map to one message (`auth_error_mapper_test.dart`). Reset shows the same confirmation either way. Email enumeration protection: **reported enabled by the project owner**; not checked by the AI. |
+| M3 | 2 | Redirects covered by `auth_redirect_test.dart`. They control navigation only; data protection needs rules (Phase 3). |
+| M4 | 2 | Email, display name (2–24 characters, no control characters) and password are validated in the app. |
+| M9 | 2 | App code stores no passwords or tokens; Firebase Auth keeps the session. Password fields turn off suggestions, autocorrect and keyboard learning, even while visible. Auth logging is debug-only and has no emails or error messages. |
+| M3 | 2 | Phone (2026-11-28, owner's screenshot): Reset shows the neutral confirmation. The owner reported that recovery works. |
+| M3 | 2 | Phone (2026-11-28, owner's screenshots): a wrong password gives the generic "Incorrect email or password."; registering an existing email says the account already exists. |
+
+Known trade-off to review in Phase 12 (seen against the real Firebase project): Registration says when an email already has an account, because Phase 2 requires a clear duplicate message. So that screen can reveal whether an email is registered, even though Log in and Reset don't.
 
 ## Things noticed on 2026-11-28 (not yet an audit)
 
 | # | Observation | Action | Phase |
 |---|---|---|---|
-| O1 | The Firestore database exists; its rules were not checked | **Check the Firebase console now.** If they allow open access, close them without waiting for Phase 3 | Before 2 |
+| O1 | The Firestore database exists; its rules were not checked | **Update 2026-11-28:** the project owner reported completing the Phase 2 prerequisites, which include this check. The AI hasn't seen the rules; Phase 3 replaces and tests them | Before 2 |
 | O2 | The release build is signed with the debug key (`android/app/build.gradle.kts`) | Set up a private release key | 12 |
-| O3 | The main Android manifest declares no `INTERNET` permission. A dependency may add it when merged | Check that a release build can reach Firebase | 2, 12 |
+| O3 | The main Android manifest declares no `INTERNET` permission. A dependency may add it when merged | **2026-11-28:** the release APK does declare it (`aapt2 dump permissions`). Still to check: that a release build reaches Firebase on the phone | 2, 12 |
 
 ## Findings log (Phase 12)
 

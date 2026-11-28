@@ -42,30 +42,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeholderBadge => 'In development';
 
   @override
-  String get previewNote =>
-      'Temporary button to preview the app. Accounts are not available yet.';
-
-  @override
   String get loginTitle => 'Log in';
-
-  @override
-  String get loginPlaceholder =>
-      'Signing in with email and password will be here.';
-
-  @override
-  String get loginPreview => 'Preview the app';
 
   @override
   String get loginCreateAccount => 'Create an account';
 
   @override
   String get registerTitle => 'Create account';
-
-  @override
-  String get registerPlaceholder => 'You will create your account here.';
-
-  @override
-  String get registerBackToLogin => 'Back to log in';
 
   @override
   String get learnSubtitle => 'Choose a practice mode';
@@ -127,9 +110,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your progress and statistics will appear here.';
 
   @override
-  String get profileOpenLogin => 'Open log in screen';
-
-  @override
   String get notFoundTitle => 'Screen not found';
 
   @override
@@ -176,4 +156,139 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galleryErrorMessage => 'Sample error state.';
+
+  @override
+  String get loginSubtitle => 'Practice reading and recognizing music';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get emailHint => 'you@example.com';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get nameLabel => 'Display name';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get backToLogin => 'Back to log in';
+
+  @override
+  String get registerSubmit => 'Create account';
+
+  @override
+  String nameHelper(int min, int max) {
+    return '$min to $max characters';
+  }
+
+  @override
+  String passwordHelper(int min) {
+    return 'At least $min characters, with a lowercase letter and a number';
+  }
+
+  @override
+  String get registerNameNotSaved =>
+      'Your account was created, but your name couldn\'t be saved.';
+
+  @override
+  String get resetTitle => 'Reset password';
+
+  @override
+  String get resetInstructions =>
+      'Enter your email and we\'ll send you a link to choose a new password.';
+
+  @override
+  String get resetSubmit => 'Send link';
+
+  @override
+  String get resetSent =>
+      'If an account exists for that email, you\'ll receive a link shortly. Check your spam folder too.';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String get accountNoName => 'No display name';
+
+  @override
+  String get sessionErrorTitle => 'Couldn\'t load your session';
+
+  @override
+  String get sessionErrorMessage =>
+      'Try again. If it keeps failing, close the app and open it again.';
+
+  @override
+  String get errorRequired => 'This field is required.';
+
+  @override
+  String get errorInvalidEmail => 'Enter a valid email address.';
+
+  @override
+  String errorNameLength(int min, int max) {
+    return 'Use $min to $max characters.';
+  }
+
+  @override
+  String get errorNameCharacters =>
+      'The name has characters that aren\'t allowed.';
+
+  @override
+  String errorPasswordTooShort(int min) {
+    return 'Use at least $min characters.';
+  }
+
+  @override
+  String get errorPasswordTooLong => 'The password is too long.';
+
+  @override
+  String get errorPasswordLowercase => 'Add a lowercase letter.';
+
+  @override
+  String get errorPasswordNumber => 'Add a number.';
+
+  @override
+  String get errorPasswordMismatch => 'The passwords don\'t match.';
+
+  @override
+  String get errorInvalidCredentials => 'Incorrect email or password.';
+
+  @override
+  String get errorEmailInUse =>
+      'An account with this email already exists. Log in or reset your password.';
+
+  @override
+  String get errorWeakPassword =>
+      'That password doesn\'t meet the requirements. Choose another one.';
+
+  @override
+  String get errorUserDisabled => 'This account has been disabled.';
+
+  @override
+  String get errorTooManyRequests =>
+      'Too many attempts. Wait a few minutes and try again.';
+
+  @override
+  String get errorNetwork =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get errorNotAllowed =>
+      'Signing in with email isn\'t available right now.';
+
+  @override
+  String get errorUnknown => 'Something went wrong. Try again.';
 }

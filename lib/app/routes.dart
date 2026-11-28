@@ -1,7 +1,11 @@
 /// Route paths. Use these instead of string literals.
 abstract final class Routes {
+  /// Shown while the saved session loads.
+  static const splash = '/splash';
+
   static const login = '/login';
   static const register = '/login/register';
+  static const resetPassword = '/login/reset-password';
 
   static const learn = '/learn';
   static const noteReading = '/learn/note-reading';

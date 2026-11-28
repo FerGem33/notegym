@@ -33,3 +33,17 @@ Record of how the project is built with AI (requirement: IA 100%). Tool: Claude 
 - **Phone (Samsung SM-A566E, Android 17, debug build, driven by the AI with adb):** Log in, Registration, the three tabs, the three exercise placeholders, results and the component screen opened; system back worked from Registration and each exercise; Spanish and English each survived a forced restart; no errors seen in the app's log.
 - **Fix from the phone check:** the accessibility tree listed "Language" twice in Profile; the visible heading is now hidden from screen readers.
 - **Not tested:** release build, TalkBack, large text and landscape on the phone (widget tests only).
+
+## 2026-11-28 — Phase 2: authentication
+
+- **Before:** the user asked for a guide to the prerequisites (the AI answered with console steps, changing nothing), then reported completing them and committing Phase 1.
+- **Prompt (exact):** "Ya hice el commit. También complete todos los requisitos previos Implementa solo la Fase 2: registro, inicio y cierre de sesión con Firebase Auth (correo/contraseña), restablecer contraseña, validación, errores en EN/ES y sesión persistente. No uses Firestore ni implementes ejercicios."
+- **Changed:** `firebase_auth`; `features/auth/` (repository, validators, error mapping, Log in, Registration, Reset password, splash, session redirect); account name, email and temporary log out in Profile; helper text, suffix button and keyboard privacy options in the shared text field; a snack bar theme; EN/ES text; tests. Removed Phase 1's temporary preview and "open log in" buttons.
+- **Not changed:** Firestore, exercises, `android/`, Firebase configuration files and console. The AI only read the published password policy.
+- **Design correction:** Firebase signs in before the display name is saved, so the redirect waits for registration to finish.
+- **Checks:** `flutter analyze`: no issues. `flutter test`: 54 passed (one test's own assertion was fixed first: it also matched the language switch's internal buttons). Debug and release builds succeeded; the release APK declares `INTERNET`.
+- **Phone:** the debug build installed and its process started with an empty crash log, but the phone was locked, so **no screen or flow was checked**. No accounts were created.
+- **Not tested:** every flow against real Firebase, offline messages on the phone, session after restart, reset email delivery, TalkBack, release build on the phone.
+- **Phone checks by the user (2026-11-28, debug build):** reported that log out, log in and password recovery work. Screenshots (not stored in the repository) show: required-field messages on Log in, Registration and Reset in Spanish; Learn and Profile with the account's name; the neutral reset confirmation; the offline message on all three forms in Spanish and on Log in in English. No layout problems seen in them. No code changes resulted.
+- **Still unconfirmed:** wrong password, duplicate email, session after a restart. Weak-password and mismatch messages have automated tests only.
+- **Final phone checks by the user (2026-11-28):** screenshots show the generic wrong-password message and the duplicate-email message against the real Firebase project; the user reported that the saved session works. Phase 2 marked Done. No code changes. Still not tested: TalkBack, and the release build on the phone.

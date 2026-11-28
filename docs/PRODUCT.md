@@ -20,6 +20,7 @@ Every exercise has: replay (ear exercises), immediate right or wrong feedback th
 |---|---|---|
 | Login | Sign in, reset password, choose language | 2 |
 | Registration | Create an account with display name, email and password | 2 |
+| Reset password | Request a reset link by email | 2 |
 | Home | Lesson path, streak, XP, daily goal and challenge | 9 |
 | Note reading | Staff and piano exercise | 6 |
 | Interval training | Ear exercise | 7 |

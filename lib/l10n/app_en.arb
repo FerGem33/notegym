@@ -10,14 +10,9 @@
   "loading": "Loading",
   "retry": "Try again",
   "placeholderBadge": "In development",
-  "previewNote": "Temporary button to preview the app. Accounts are not available yet.",
   "loginTitle": "Log in",
-  "loginPlaceholder": "Signing in with email and password will be here.",
-  "loginPreview": "Preview the app",
   "loginCreateAccount": "Create an account",
   "registerTitle": "Create account",
-  "registerPlaceholder": "You will create your account here.",
-  "registerBackToLogin": "Back to log in",
   "learnSubtitle": "Choose a practice mode",
   "noteReadingTitle": "Note reading",
   "noteReadingSummary": "Read notes on the staff",
@@ -36,7 +31,6 @@
   "rankingPlaceholder": "Your friends and the weekly ranking will appear here.",
   "profileTitle": "Profile and stats",
   "profilePlaceholder": "Your progress and statistics will appear here.",
-  "profileOpenLogin": "Open log in screen",
   "notFoundTitle": "Screen not found",
   "notFoundMessage": "This screen doesn't exist.",
   "galleryTitle": "UI components",
@@ -52,5 +46,78 @@
   "galleryEmptyTitle": "Nothing here yet",
   "galleryEmptyMessage": "Sample empty state.",
   "galleryErrorTitle": "Something went wrong",
-  "galleryErrorMessage": "Sample error state."
+  "galleryErrorMessage": "Sample error state.",
+  "loginSubtitle": "Practice reading and recognizing music",
+  "emailLabel": "Email",
+  "emailHint": "you@example.com",
+  "passwordLabel": "Password",
+  "confirmPasswordLabel": "Confirm password",
+  "nameLabel": "Display name",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "forgotPassword": "Forgot password?",
+  "backToLogin": "Back to log in",
+  "registerSubmit": "Create account",
+  "nameHelper": "{min} to {max} characters",
+  "@nameHelper": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordHelper": "At least {min} characters, with a lowercase letter and a number",
+  "@passwordHelper": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "registerNameNotSaved": "Your account was created, but your name couldn't be saved.",
+  "resetTitle": "Reset password",
+  "resetInstructions": "Enter your email and we'll send you a link to choose a new password.",
+  "resetSubmit": "Send link",
+  "resetSent": "If an account exists for that email, you'll receive a link shortly. Check your spam folder too.",
+  "logOut": "Log out",
+  "accountNoName": "No display name",
+  "sessionErrorTitle": "Couldn't load your session",
+  "sessionErrorMessage": "Try again. If it keeps failing, close the app and open it again.",
+  "errorRequired": "This field is required.",
+  "errorInvalidEmail": "Enter a valid email address.",
+  "errorNameLength": "Use {min} to {max} characters.",
+  "@errorNameLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "errorNameCharacters": "The name has characters that aren't allowed.",
+  "errorPasswordTooShort": "Use at least {min} characters.",
+  "@errorPasswordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "errorPasswordTooLong": "The password is too long.",
+  "errorPasswordLowercase": "Add a lowercase letter.",
+  "errorPasswordNumber": "Add a number.",
+  "errorPasswordMismatch": "The passwords don't match.",
+  "errorInvalidCredentials": "Incorrect email or password.",
+  "errorEmailInUse": "An account with this email already exists. Log in or reset your password.",
+  "errorWeakPassword": "That password doesn't meet the requirements. Choose another one.",
+  "errorUserDisabled": "This account has been disabled.",
+  "errorTooManyRequests": "Too many attempts. Wait a few minutes and try again.",
+  "errorNetwork": "No connection. Check your internet and try again.",
+  "errorNotAllowed": "Signing in with email isn't available right now.",
+  "errorUnknown": "Something went wrong. Try again."
 }

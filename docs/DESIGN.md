@@ -54,7 +54,7 @@ The images in `design/concepts/` are drawings, not app screenshots. They compare
 
 Primary button (with loading and disabled states), text field (label and error text), lesson card (completed, current, locked), progress bar, streak chip, staff panel, piano, answer option, feedback banner, and empty, error and loading views. Build each one once in `lib/core/widgets/` or its feature, and reuse it.
 
-Built in Phase 1, in `lib/core/widgets/`: primary button, text field, empty, error and loading views, and the language switch. In debug builds, Profile → UI components shows them. The rest are built with the phases that need them. Tokens are in `lib/app/theme/`.
+Built in Phase 1, in `lib/core/widgets/`: primary button, text field, empty, error and loading views, and the language switch. Phase 2 added a password field with show/hide and a success or error banner in `features/auth/presentation/widgets/`. In debug builds, Profile → UI components shows them. The rest are built with the phases that need them. Tokens are in `lib/app/theme/`.
 
 ## Motion and feedback
 

@@ -28,10 +28,10 @@ Phases refer to the [development plan](DEVELOPMENT_PLAN.md). Update **Status** o
 
 | ID | Requirement | Phases | Proof expected | Status |
 |---|---|---|---|---|
-| R1 | Firebase | 1–3 | App initializes Firebase and uses Auth and Firestore | In progress: only `firebase_core` initialization exists (success seen in the phone's log in Phase 1) |
-| R2 | Email/password authentication | 2 | Register, log in and log out on a real phone | Pending |
+| R1 | Firebase | 1–3 | App initializes Firebase and uses Auth and Firestore | In progress: `firebase_core` initialization (seen in the phone's log in Phase 1) and Auth code; no Firestore yet |
+| R2 | Email/password authentication | 2 | Register, log in and log out on a real phone | Done: on the phone, the owner confirmed log in and log out; a screenshot shows the registered account with its display name in Profile |
 | R3 | Firestore in real time | 3, 6–10 | A leaderboard change on one account appears on another without refreshing | Pending |
-| R4 | At least 3 working screens | 2, 6–10 | Login, Registration and the exercises work | Pending |
+| R4 | At least 3 working screens | 2, 6–10 | Login, Registration and the exercises work | In progress: account screens work; exercises not built |
 | R5 | 100% AI | All | [AI log](AI_LOG.md) and Git history | In progress |
 | P1 | Not a single prompt | All | One log entry per phase | In progress |
 | P2 | Constrain the AI | All | Each phase lists what may and must not be touched; [AI rules](../CLAUDE.md) | In progress |

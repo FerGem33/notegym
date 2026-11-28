@@ -159,29 +159,11 @@ abstract class AppLocalizations {
   /// **'In development'**
   String get placeholderBadge;
 
-  /// No description provided for @previewNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Temporary button to preview the app. Accounts are not available yet.'**
-  String get previewNote;
-
   /// No description provided for @loginTitle.
   ///
   /// In en, this message translates to:
   /// **'Log in'**
   String get loginTitle;
-
-  /// No description provided for @loginPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Signing in with email and password will be here.'**
-  String get loginPlaceholder;
-
-  /// No description provided for @loginPreview.
-  ///
-  /// In en, this message translates to:
-  /// **'Preview the app'**
-  String get loginPreview;
 
   /// No description provided for @loginCreateAccount.
   ///
@@ -194,18 +176,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create account'**
   String get registerTitle;
-
-  /// No description provided for @registerPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'You will create your account here.'**
-  String get registerPlaceholder;
-
-  /// No description provided for @registerBackToLogin.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to log in'**
-  String get registerBackToLogin;
 
   /// No description provided for @learnSubtitle.
   ///
@@ -315,12 +285,6 @@ abstract class AppLocalizations {
   /// **'Your progress and statistics will appear here.'**
   String get profilePlaceholder;
 
-  /// No description provided for @profileOpenLogin.
-  ///
-  /// In en, this message translates to:
-  /// **'Open log in screen'**
-  String get profileOpenLogin;
-
   /// No description provided for @notFoundTitle.
   ///
   /// In en, this message translates to:
@@ -416,6 +380,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sample error state.'**
   String get galleryErrorMessage;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice reading and recognizing music'**
+  String get loginSubtitle;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'you@example.com'**
+  String get emailHint;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get nameLabel;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @backToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to log in'**
+  String get backToLogin;
+
+  /// No description provided for @registerSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get registerSubmit;
+
+  /// No description provided for @nameHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} to {max} characters'**
+  String nameHelper(int min, int max);
+
+  /// No description provided for @passwordHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {min} characters, with a lowercase letter and a number'**
+  String passwordHelper(int min);
+
+  /// No description provided for @registerNameNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was created, but your name couldn\'t be saved.'**
+  String get registerNameNotSaved;
+
+  /// No description provided for @resetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetTitle;
+
+  /// No description provided for @resetInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we\'ll send you a link to choose a new password.'**
+  String get resetInstructions;
+
+  /// No description provided for @resetSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send link'**
+  String get resetSubmit;
+
+  /// No description provided for @resetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for that email, you\'ll receive a link shortly. Check your spam folder too.'**
+  String get resetSent;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOut;
+
+  /// No description provided for @accountNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'No display name'**
+  String get accountNoName;
+
+  /// No description provided for @sessionErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your session'**
+  String get sessionErrorTitle;
+
+  /// No description provided for @sessionErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again. If it keeps failing, close the app and open it again.'**
+  String get sessionErrorMessage;
+
+  /// No description provided for @errorRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get errorRequired;
+
+  /// No description provided for @errorInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get errorInvalidEmail;
+
+  /// No description provided for @errorNameLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {min} to {max} characters.'**
+  String errorNameLength(int min, int max);
+
+  /// No description provided for @errorNameCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'The name has characters that aren\'t allowed.'**
+  String get errorNameCharacters;
+
+  /// No description provided for @errorPasswordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {min} characters.'**
+  String errorPasswordTooShort(int min);
+
+  /// No description provided for @errorPasswordTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The password is too long.'**
+  String get errorPasswordTooLong;
+
+  /// No description provided for @errorPasswordLowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a lowercase letter.'**
+  String get errorPasswordLowercase;
+
+  /// No description provided for @errorPasswordNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a number.'**
+  String get errorPasswordNumber;
+
+  /// No description provided for @errorPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords don\'t match.'**
+  String get errorPasswordMismatch;
+
+  /// No description provided for @errorInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email or password.'**
+  String get errorInvalidCredentials;
+
+  /// No description provided for @errorEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists. Log in or reset your password.'**
+  String get errorEmailInUse;
+
+  /// No description provided for @errorWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That password doesn\'t meet the requirements. Choose another one.'**
+  String get errorWeakPassword;
+
+  /// No description provided for @errorUserDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been disabled.'**
+  String get errorUserDisabled;
+
+  /// No description provided for @errorTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a few minutes and try again.'**
+  String get errorTooManyRequests;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in with email isn\'t available right now.'**
+  String get errorNotAllowed;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get errorUnknown;
 }
 
 class _AppLocalizationsDelegate

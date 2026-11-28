@@ -1,11 +1,16 @@
 import 'package:final_proyect/app/app.dart';
+import 'package:final_proyect/app/router.dart';
 import 'package:final_proyect/core/settings/language_store.dart';
 import 'package:final_proyect/core/settings/locale_controller.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:final_proyect/features/auth/presentation/auth_providers.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+import 'fake_auth_repository.dart';
 
 /// Gives the test empty device storage.
 void useEmptyPreferences() {
@@ -13,21 +18,56 @@ void useEmptyPreferences() {
       InMemorySharedPreferencesAsync.empty();
 }
 
-/// Starts the app the way main() does, without Firebase.
-Future<void> pumpApp(WidgetTester tester, {LanguageStore? store}) async {
+/// Starts the app the way main() does, with a fake in place of Firebase.
+/// Signed out unless [auth] says otherwise.
+Future<void> pumpApp(
+  WidgetTester tester, {
+  LanguageStore? store,
+  FakeAuthRepository? auth,
+  bool settle = true,
+}) async {
   final languageStore = store ?? await PreferencesLanguageStore.load();
   await tester.pumpWidget(
     ProviderScope(
       // A new key discards all state, like restarting the app.
       key: UniqueKey(),
-      overrides: [languageStoreProvider.overrideWithValue(languageStore)],
+      overrides: [
+        languageStoreProvider.overrideWithValue(languageStore),
+        authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository()),
+      ],
       child: const App(),
     ),
   );
-  await tester.pumpAndSettle();
+  // Screens with a spinner never settle.
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
 }
+
+GoRouter routerOf(WidgetTester tester) =>
+    ProviderScope.containerOf(tester.element(find.byType(Navigator).first))
+        .read(routerProvider);
 
 void useDeviceLocale(WidgetTester tester, String languageCode) {
   tester.platformDispatcher.localesTestValue = [Locale(languageCode)];
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+}
+
+/// For screens that may contain an endless spinner.
+Future<void> pumpFrames(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
+}
+
+Future<void> tapText(WidgetTester tester, String text) async {
+  await tapFinder(tester, find.text(text));
+}
+
+Future<void> tapFinder(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
 }
