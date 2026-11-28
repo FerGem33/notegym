@@ -43,7 +43,7 @@ The images in `design/concepts/` are drawings, not app screenshots. They compare
 
 ## Type, spacing, shape
 
-- **UI font:** one bundled sans-serif, chosen in Phase 1. Inter is the candidate, after checking its license.
+- **UI font:** Inter 4.1, weights 400, 600 and 700, bundled in `assets/fonts/` under the SIL Open Font License 1.1 (`Inter-LICENSE.txt`, from the official release at github.com/rsms/inter).
 - **Music symbols:** Bravura (planned, license to be checked in Phase 4). The mockups used Symbola, which is not bundled.
 - **Text sizes:** 40 display, 24 title, 18 section, 16 body and buttons, 14 secondary, 12 captions. Respect the system text scale.
 - **Spacing:** multiples of 4; 24 screen margin.
@@ -53,6 +53,8 @@ The images in `design/concepts/` are drawings, not app screenshots. They compare
 ## Components
 
 Primary button (with loading and disabled states), text field (label and error text), lesson card (completed, current, locked), progress bar, streak chip, staff panel, piano, answer option, feedback banner, and empty, error and loading views. Build each one once in `lib/core/widgets/` or its feature, and reuse it.
+
+Built in Phase 1, in `lib/core/widgets/`: primary button, text field, empty, error and loading views, and the language switch. In debug builds, Profile → UI components shows them. The rest are built with the phases that need them. Tokens are in `lib/app/theme/`.
 
 ## Motion and feedback
 

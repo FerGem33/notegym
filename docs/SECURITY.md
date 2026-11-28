@@ -17,6 +17,16 @@ Controls are applied during development and audited in Phase 12. **Everything be
 
 **Logging:** never log passwords, tokens, emails or full user documents. Remove debug logging from release.
 
+## Evidence collected during development
+
+Partial evidence for the Phase 12 audit. It doesn't close any row.
+
+| Risk | Phase | Observation |
+|---|---|---|
+| M2 | 1 | Added `flutter_riverpod`, `go_router`, `shared_preferences`, `intl`, `flutter_localizations` and, for tests, `shared_preferences_platform_interface`; removed the unused `cupertino_icons`. `pubspec.lock` updated. Inter 4.1 comes from its official GitHub release under OFL 1.1 (`assets/fonts/Inter-LICENSE.txt`). |
+| M8 | 1 | The component screen's route and button exist only when `kDebugMode` is true. Not yet checked in a release build. |
+| M9 | 1 | App code stores only the `language` preference (`lib/core/settings/language_store.dart`, allow list). The one new log message is debug-only and contains no data. |
+
 ## Things noticed on 2026-11-28 (not yet an audit)
 
 | # | Observation | Action | Phase |

@@ -1,6 +1,6 @@
 # Architecture
 
-> This describes the **planned** structure. Today `lib/` has only `main.dart` (counter demo) and `firebase_options.dart`.
+> This describes the **planned** structure. Phase 1 built `app/`, `core/settings/`, `core/widgets/`, `l10n/` and placeholder screens under each feature's `presentation/`. No `data/`, `domain/`, `music/` or `audio/` folders exist yet.
 
 ## Folders
 
@@ -8,8 +8,9 @@
 lib/
   main.dart            Firebase initialization and app start
   firebase_options.dart
-  app/                 app widget, theme, router
+  app/                 app widget, theme, router, navigation shell
   core/
+    settings/          language choice (Riverpod + shared_preferences)
     music/             pitches, intervals, chords (pure Dart)
     audio/             audio engine
     widgets/           shared widgets, including staff and piano
@@ -50,9 +51,15 @@ Create a folder only when a phase needs it.
 | Local settings | `shared_preferences` | Language only; nothing sensitive |
 | Server code | None (no Cloud Functions) | Keeps the project simple. See the [data model's limits](DATA_MODEL.md#known-limits). |
 
-Package versions published on pub.dev as of 2026-11-28, with SDK limits that fit this setup: `firebase_auth` 7.1.0, `cloud_firestore` 7.2.0, `flutter_riverpod` 3.5.0, `go_router` 18.1.4, `flutter_soloud` 5.4.0. Dependency resolution and builds are verified when each is added.
+Added in Phase 1: `flutter_riverpod` 3.5.0, `go_router` 18.1.4 (built on `material_ui`), `shared_preferences` 2.5.6, `intl` 0.20.3 and `flutter_localizations`. `cupertino_icons` was removed because nothing used it.
+
+Still to add, with versions published on pub.dev as of 2026-11-28 whose SDK limits fit this setup: `firebase_auth` 7.1.0, `cloud_firestore` 7.2.0, `flutter_soloud` 5.4.0. Dependency resolution and builds are verified when each is added.
+
+**Localization with `material_ui`:** pass `AppLocalizations.delegate` plus `material_ui`'s `GlobalMaterialLocalizations.delegates` to the app. Don't use the generated `AppLocalizations.localizationsDelegates`; it targets the Material library inside Flutter, so Material strings would stay in English. The generated files in `lib/l10n/` are rebuilt from the ARB files; don't edit them.
 
 ## Routing
+
+Paths are constants in `lib/app/routes.dart`. The three tabs use a `StatefulShellRoute`; exercises and results open above it, full screen. There is **no redirect yet**: the app starts on Login, and temporary buttons move between Login and the tabs until Phase 2.
 
 Signed-out users can reach only Login and Registration. Signed-in users are redirected away from them. While the session loads, show a splash view so Login doesn't flash. Redirects are for navigation; **security rules** are what protect data.
 

@@ -2,7 +2,7 @@
 
 A Duolingo-style app for practicing **sight-reading** and **ear training**, built with Flutter and Firebase. Final project for a mobile development class, 100% AI-coded.
 
-> **Status (2026-11-28):** documentation only. The app code is still the default Flutter counter demo. See the [development plan](docs/DEVELOPMENT_PLAN.md) for progress.
+> **Status (2026-11-28):** Phase 1 done. The app has its theme, navigation, English/Spanish switch and placeholder screens; there are no accounts, data, audio or exercises yet. See the [development plan](docs/DEVELOPMENT_PLAN.md) for progress.
 
 ## Planned features
 
@@ -20,7 +20,7 @@ A Duolingo-style app for practicing **sight-reading** and **ear training**, buil
 
 | Area | In the project now | Planned |
 |---|---|---|
-| App | Flutter 3.50.1, Dart 3.14.0, `material_ui` | Riverpod, go_router, `gen-l10n` |
+| App | Flutter 3.50.1, Dart 3.14.0, `material_ui`, Riverpod, go_router, `gen-l10n`, `shared_preferences` | |
 | Backend | `firebase_core` 5.2.0 | `firebase_auth`, `cloud_firestore` |
 | Audio | none | `flutter_soloud` |
 
@@ -43,7 +43,7 @@ flutter analyze
 flutter test
 ```
 
-These commands describe the intended workflow. The app was not built or tested while writing this documentation.
+The localization code in `lib/l10n/` is generated from the ARB files by `flutter pub get` or `flutter gen-l10n`.
 
 ### Firebase
 

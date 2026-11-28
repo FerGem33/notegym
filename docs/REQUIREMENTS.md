@@ -28,7 +28,7 @@ Phases refer to the [development plan](DEVELOPMENT_PLAN.md). Update **Status** o
 
 | ID | Requirement | Phases | Proof expected | Status |
 |---|---|---|---|---|
-| R1 | Firebase | 1–3 | App initializes Firebase and uses Auth and Firestore | In progress: only `firebase_core` initialization exists |
+| R1 | Firebase | 1–3 | App initializes Firebase and uses Auth and Firestore | In progress: only `firebase_core` initialization exists (success seen in the phone's log in Phase 1) |
 | R2 | Email/password authentication | 2 | Register, log in and log out on a real phone | Pending |
 | R3 | Firestore in real time | 3, 6–10 | A leaderboard change on one account appears on another without refreshing | Pending |
 | R4 | At least 3 working screens | 2, 6–10 | Login, Registration and the exercises work | Pending |
@@ -37,4 +37,4 @@ Phases refer to the [development plan](DEVELOPMENT_PLAN.md). Update **Status** o
 | P2 | Constrain the AI | All | Each phase lists what may and must not be touched; [AI rules](../CLAUDE.md) | In progress |
 | P3 | Phased plan | 0 | [Development plan](DEVELOPMENT_PLAN.md) | Done |
 | P4 | OWASP review at the end | 12 | [Security](SECURITY.md) with evidence and findings | Pending |
-| P5 | No Docker, no MVP | All, 11 | No Docker files; loading, empty and error states on every screen | In progress |
+| P5 | No Docker, no MVP | All, 11 | No Docker files; loading, empty and error states on every screen | In progress: shared state views exist; screens are still placeholders |

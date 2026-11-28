@@ -17,7 +17,7 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 | Phase | Name | Day | Status |
 |---|---|---|---|
 | 0 | Documentation | 1 | Done |
-| 1 | Foundation | 1 | Pending |
+| 1 | Foundation | 1 | Done |
 | 2 | Authentication | 1 | Pending |
 | 3 | Data model and security rules | 2 | Pending |
 | 4 | Piano and staff | 2 | Pending |
@@ -52,6 +52,7 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 - **Tasks:** replace the counter demo and its test; add Riverpod, go_router and `gen-l10n`; build the theme from [Design](DESIGN.md); placeholder screens and bottom navigation; remembered language switch; placeholder app name in one localization key; shared button, field and state views.
 - **Done when:** the app runs on the phone; every placeholder is reachable; switching language updates all text and survives a restart.
 - **Tests:** app starts; navigation; language switch.
+- **Status:** Done (2026-11-28). `flutter analyze` clean, 22 tests passing, debug build checked on a Samsung SM-A566E (Android 17).
 
 ## Phase 2 — Authentication
 
