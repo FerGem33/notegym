@@ -1,0 +1,69 @@
+# Music practice app (name pending)
+
+A Duolingo-style app for practicing **sight-reading** and **ear training**, built with Flutter and Firebase. Final project for a mobile development class, 100% AI-coded.
+
+> **Status (2026-11-28):** documentation only. The app code is still the default Flutter counter demo. See the [development plan](docs/DEVELOPMENT_PLAN.md) for progress.
+
+## Planned features
+
+- Note reading on a treble or bass staff, answered on an on-screen piano
+- Interval and chord-quality ear training
+- Lesson path, XP, daily streak and daily challenge
+- Friends and a real-time weekly leaderboard
+- English and Spanish
+
+![Design mockup of style A](design/concepts/A-clef.png)
+
+*A design drawing, not a screenshot. "Clef" is only the mockup label; the app name is pending.*
+
+## Stack
+
+| Area | In the project now | Planned |
+|---|---|---|
+| App | Flutter 3.50.1, Dart 3.14.0, `material_ui` | Riverpod, go_router, `gen-l10n` |
+| Backend | `firebase_core` 5.2.0 | `firebase_auth`, `cloud_firestore` |
+| Audio | none | `flutter_soloud` |
+
+Platform: Android only.
+
+## Setup
+
+Requirements: Flutter 3.50.1 (the version in use), the Android SDK, and an Android phone or emulator. The Firebase CLI is needed to deploy rules and run the emulator.
+
+```bash
+flutter pub get
+flutter devices
+flutter run -d <device-id>
+```
+
+Checks:
+
+```bash
+flutter analyze
+flutter test
+```
+
+These commands describe the intended workflow. The app was not built or tested while writing this documentation.
+
+### Firebase
+
+- Project: `finalproject-c2ca1`, with one registered Android app (`fernando.lopez.final_proyect`).
+- Configuration is in `lib/firebase_options.dart` and `android/app/google-services.json`. These identify the app; they are not server secrets. Access is protected by security rules.
+- A `(default)` Firestore database exists. Its security rules and the Email/Password sign-in setting have not been checked yet.
+- To use another Firebase project, install the FlutterFire CLI and run `flutterfire configure`.
+
+Never commit service account keys, signing keys or `key.properties`.
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [Requirements](docs/REQUIREMENTS.md) | Assignment and how each requirement will be met |
+| [Product](docs/PRODUCT.md) | Features, screens, game rules, scope |
+| [Design](docs/DESIGN.md) | Colors, type, components, languages, accessibility |
+| [Architecture](docs/ARCHITECTURE.md) | Code structure and technical decisions |
+| [Data model](docs/DATA_MODEL.md) | Firestore collections and access rules |
+| [Security](docs/SECURITY.md) | OWASP Mobile Top 10 checklist and findings |
+| [Development plan](docs/DEVELOPMENT_PLAN.md) | Phases, prompts, acceptance checks, schedule |
+| [AI log](docs/AI_LOG.md) | Prompts used and what each produced |
+| [AI rules](CLAUDE.md) | Standing limits for the AI |

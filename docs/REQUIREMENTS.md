@@ -1,0 +1,40 @@
+# Requirements
+
+Final project for the mobile development class: an app built with **Flutter + Firebase**, fully vibe coded (AI 100%). Any topic is allowed. The Flutter project was already configured with Firebase.
+
+## Original requirements (as given, in Spanish)
+
+1. Firebase
+2. Autenticacion usuario/contraseña
+3. Firestore (Cloud Firestore) BD en RT (real-time)
+4. Minimo 3 pantallas funcionales (Login, Registro, Funcionalidad principal)
+5. IA 100%
+
+## Professor's recommendations (as given)
+
+1. No desarrollar en un solo prompt
+2. Delimitar la IA
+3. Plan por fases para la IA
+4. Al final revisar el apego a las recomendaciones de OWASP
+5. No Docker, No MVPs
+
+## Mandatory opener prompt
+
+> Actua como Senior Developer y experto en UI/UX y desarrolla una aplicacion movil, utilizando el proyecto actual, preconfigurado con firebase
+
+## Traceability
+
+Phases refer to the [development plan](DEVELOPMENT_PLAN.md). Update **Status** only when the proof exists.
+
+| ID | Requirement | Phases | Proof expected | Status |
+|---|---|---|---|---|
+| R1 | Firebase | 1–3 | App initializes Firebase and uses Auth and Firestore | In progress: only `firebase_core` initialization exists |
+| R2 | Email/password authentication | 2 | Register, log in and log out on a real phone | Pending |
+| R3 | Firestore in real time | 3, 6–10 | A leaderboard change on one account appears on another without refreshing | Pending |
+| R4 | At least 3 working screens | 2, 6–10 | Login, Registration and the exercises work | Pending |
+| R5 | 100% AI | All | [AI log](AI_LOG.md) and Git history | In progress |
+| P1 | Not a single prompt | All | One log entry per phase | In progress |
+| P2 | Constrain the AI | All | Each phase lists what may and must not be touched; [AI rules](../CLAUDE.md) | In progress |
+| P3 | Phased plan | 0 | [Development plan](DEVELOPMENT_PLAN.md) | Done |
+| P4 | OWASP review at the end | 12 | [Security](SECURITY.md) with evidence and findings | Pending |
+| P5 | No Docker, no MVP | All, 11 | No Docker files; loading, empty and error states on every screen | In progress |

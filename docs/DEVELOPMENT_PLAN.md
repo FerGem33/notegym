@@ -1,0 +1,208 @@
+# Development plan
+
+Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
+
+## How to run a phase
+
+1. Complete its **Before you start** steps.
+2. Send its prompt. The first app-code prompt includes the required opener; it's also good practice to start each new AI session with it.
+3. Check the **Done when** items yourself on the phone.
+4. The AI updates this status table, [Requirements](REQUIREMENTS.md), [Security](SECURITY.md) and the [AI log](AI_LOG.md).
+5. Ask for a commit once you're satisfied. Then start the next phase.
+
+**Every phase:** stay in scope; add English and Spanish text for anything visible; handle loading, error and empty states for what it builds; add tests; leave `flutter analyze` clean and `flutter test` passing. A phase may update dependencies, localization files, routes, tests and docs as its own work requires. "Must not touch" limits features.
+
+## Status and schedule
+
+| Phase | Name | Day | Status |
+|---|---|---|---|
+| 0 | Documentation | 1 | Done |
+| 1 | Foundation | 1 | Pending |
+| 2 | Authentication | 1 | Pending |
+| 3 | Data model and security rules | 2 | Pending |
+| 4 | Piano and staff | 2 | Pending |
+| 5 | Audio engine | 3 | Pending |
+| 6 | Note reading | 3 | Pending |
+| 7 | Intervals | 4 | Pending |
+| 8 | Chords | 4 | Pending |
+| 9 | Home and progression | 5 | Pending |
+| 10 | Profile and friends | 5 | Pending |
+| 11 | Polish | 6 | Pending |
+| 12 | OWASP review | 7 | Pending |
+| 13 | Stretch: live mic | none | Optional |
+
+Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The schedule is tight. If it slips, cut in this order: Phase 13, the daily challenge, extra animations. Required features, quality states and the OWASP review stay.
+
+---
+
+## Phase 0 — Documentation
+
+- **Goal:** document the project and plan every phase.
+- **Touched:** `README.md`, `CLAUDE.md`, `docs/`; Git setup.
+- **Not touched:** app code, dependencies, Android and Firebase settings.
+- **Status:** Done.
+
+## Phase 1 — Foundation
+
+**Prompt**
+> Actua como Senior Developer y experto en UI/UX y desarrolla una aplicacion movil, utilizando el proyecto actual, preconfigurado con firebase. Lee CLAUDE.md y docs/. Implementa solo la Fase 1 de docs/DEVELOPMENT_PLAN.md: estructura, tema (estilo A), rutas, Riverpod e idiomas EN/ES con pantallas provisionales. El nombre sigue pendiente. No implementes autenticación, Firestore, audio ni ejercicios.
+
+- **May touch:** `lib/`, `test/`, `pubspec.*`, localization config, `assets/` (UI font).
+- **Must not touch:** `lib/firebase_options.dart`, `google-services.json`, Firebase console, application ID.
+- **Tasks:** replace the counter demo and its test; add Riverpod, go_router and `gen-l10n`; build the theme from [Design](DESIGN.md); placeholder screens and bottom navigation; remembered language switch; placeholder app name in one localization key; shared button, field and state views.
+- **Done when:** the app runs on the phone; every placeholder is reachable; switching language updates all text and survives a restart.
+- **Tests:** app starts; navigation; language switch.
+
+## Phase 2 — Authentication
+
+**Before you start:** enable Email/Password in Firebase console → Authentication. Set the password policy and confirm email enumeration protection is on. Check the Firestore rules ([Security, O1](SECURITY.md)).
+
+**Prompt**
+> Implementa solo la Fase 2: registro, inicio y cierre de sesión con Firebase Auth (correo/contraseña), restablecer contraseña, validación, errores en EN/ES y sesión persistente. No uses Firestore ni implementes ejercicios.
+
+- **May touch:** `features/auth/`, router redirect, localization, tests.
+- **Must not touch:** Firestore, exercise features, the theme beyond what auth needs.
+- **Tasks:** Login and Registration with display name (saved to the Auth profile), email, password and confirmation; reset password with a message that doesn't reveal whether an account exists; loading and disabled states; temporary log out button; splash while the session loads.
+- **Done when:** register, log out, log in and reset work on the phone; wrong, empty, duplicate and offline cases show clear messages; the session survives a restart.
+- **Tests:** validators, error mapping, form widgets, redirects (with a fake repository).
+
+## Phase 3 — Data model and security rules
+
+**Before you start:** be ready to review the rules and approve their deployment.
+
+**Prompt**
+> Implementa solo la Fase 3 según docs/DATA_MODEL.md: modelos, repositorios, creación del perfil, firestore.rules y pruebas de reglas con el emulador. Las amistades quedan sin acceso hasta la Fase 10. No cambies la interfaz de los ejercicios. Muéstrame las reglas antes de desplegarlas.
+
+- **May touch:** `data/` and `domain/` folders, `firestore.rules`, `firebase.json` (rules and emulator), `firebase-tests/`, `.gitignore`.
+- **Must not touch:** exercise UI, staff, piano, audio.
+- **Tasks:** profile creation on sign-up and repair on sign-in; rules for `users`, `skillStats`, `publicProfiles` and `friendCodes`; deny everything else.
+- **Done when:** emulator tests prove allowed access works and other users, signed-out users, unknown fields and out-of-range values are denied; new accounts get their documents; rules are deployed after approval.
+- **Tests:** rules (allow and deny), model conversion, week ID.
+
+## Phase 4 — Piano and staff
+
+**Prompt**
+> Implementa solo la Fase 4: componentes reutilizables de pentagrama (clave de sol y fa) con CustomPainter y teclado de piano multitáctil, con una pantalla de demostración solo en modo debug. Sin Firebase, audio ni puntuación.
+
+- **May touch:** `core/music/`, `core/widgets/`, `assets/` (music font and license), tests.
+- **Must not touch:** Firebase, audio, scoring.
+- **Tasks:** pitch model; notes, ledger lines, accidentals and stem direction; piano with black keys, pressed and highlight states, localized labels, screen-reader labels.
+- **Done when:** every note in the [Product](PRODUCT.md) ranges is placed correctly in both clefs; several keys can be pressed at once on the phone; keys are usable on a narrow screen.
+- **Tests:** pitch-to-staff positions, piano callbacks and multi-touch, labels in both languages.
+
+## Phase 5 — Audio engine
+
+**Prompt**
+> Implementa solo la Fase 5: motor de audio con flutter_soloud y muestras de piano con licencia libre para notas, intervalos y acordes. Verifica y documenta la licencia antes de agregarlas. No implementes ejercicios ni cambies datos.
+
+- **May touch:** `core/audio/`, `assets/`, the debug demo, the piano's sound hookup.
+- **Must not touch:** exercise logic, Firestore, rules.
+- **Tasks:** choose and credit samples covering C2–C6, keeping app size reasonable; preload; play a note, a sequence and a chord; stop on leaving or backgrounding; handle load failures.
+- **Done when:** on the phone, taps sound without noticeable delay, chords start together and nothing keeps playing after leaving.
+- **Tests:** note-to-sample mapping and playback sequencing with a fake engine.
+
+## Phase 6 — Note reading
+
+**Prompt**
+> Implementa solo la Fase 6: ejercicio de lectura de notas (sol, fa y alteraciones) con rondas cronometradas, puntuación, resultados, XP y progreso guardado en Firestore. No implementes ejercicios auditivos ni la pantalla Home final.
+
+- **May touch:** `features/note_reading/`, `features/progress/`, a temporary entry on Home.
+- **Must not touch:** interval and chord exercises, friends. Rules change only if a test shows a mismatch with the data model, and only with approval.
+- **Tasks:** question generator without immediate repeats; 60-second timer that pauses when backgrounded; feedback; results; shared saving of XP, weekly XP, daily XP, streak, unit progress and skill stats. Phases 7 and 8 reuse it.
+- **Done when:** a full round works for each content type; quitting saves nothing; results persist after a restart; an offline round syncs later.
+- **Tests:** generator, scoring, XP, streak dates, week change, exercise states.
+
+## Phase 7 — Intervals
+
+**Prompt**
+> Implementa solo la Fase 7: entrenamiento auditivo de intervalos con repetir, retroalimentación, estadísticas de confusión y XP, reutilizando el audio y el guardado de progreso. No implementes acordes.
+
+- **May touch:** `features/intervals/`, `core/music/` interval logic, a temporary Home entry.
+- **Must not touch:** note-reading behavior, chords, rules (same exception as Phase 6).
+- **Done when:** sounds match the correct answer, replay works, wrong answers show the right one, and confusion stats are saved.
+- **Tests:** interval math and range, generator, confusion counts, exercise states.
+
+## Phase 8 — Chords
+
+**Prompt**
+> Implementa solo la Fase 8: entrenamiento de calidad de acordes (mayor, menor, disminuido y aumentado), reutilizando la estructura de los ejercicios auditivos. No cambies las reglas de otros ejercicios.
+
+- **May touch:** `features/chords/`, chord logic, shared ear-exercise widgets (without changing Phase 7 behavior), a temporary Home entry.
+- **Must not touch:** other exercise rules, friends.
+- **Done when:** same checks as Phase 7, for chords.
+- **Tests:** chord construction, generator, stats; Phase 7 tests still pass.
+
+## Phase 9 — Home and progression
+
+**Prompt**
+> Implementa solo la Fase 9: Home con ruta de lecciones, desbloqueos, XP, racha, meta diaria y reto diario en tiempo real. No implementes perfil ni amigos.
+
+- **May touch:** `features/home/`, `features/progress/`, routes.
+- **Must not touch:** friends, profile stats, exercise mechanics (only content selection).
+- **Tasks:** follow [Product](PRODUCT.md); remove temporary entries and the debug demo link; add a debug-only way to unlock units for testing.
+- **Done when:** Home updates live after a round; locked units can't be opened; an expired streak shows as 0; the daily challenge rewards once a day.
+- **Tests:** unlocks, streak and date boundaries, daily goal reset, challenge generation.
+
+## Phase 10 — Profile, stats and friends
+
+**Before you start:** have a second test account and be ready to approve a rules deployment.
+
+**Prompt**
+> Implementa solo la Fase 10: perfil y estadísticas, códigos de amigo, solicitudes, clasificación semanal en tiempo real y eliminación de cuenta, según docs/DATA_MODEL.md, con pruebas de reglas. No cambies la lógica de los ejercicios. Muéstrame los cambios de reglas antes de desplegarlos.
+
+- **May touch:** `features/profile/`, `features/friends/`, `firestore.rules` and its tests.
+- **Must not touch:** exercise logic, audio.
+- **Tasks:** stats with weak spots; language and log out; add, accept, decline, cancel and remove; live ranking with empty state; account deletion with password confirmation.
+- **Done when:** a change on one account appears on the other without refreshing; strangers and pending requesters can't read a public profile; only the recipient can accept; deletion removes the data listed in the data model.
+- **Tests:** friendship and public-profile rules, ranking order and stale weeks, deletion retry.
+
+## Phase 11 — Polish
+
+**Before you start:** choose the app name.
+
+**Prompt**
+> Implementa solo la Fase 11: nombre final, ícono y splash, animaciones, hápticos, estados de carga/vacío/error, accesibilidad y revisión de textos EN/ES en todas las pantallas. No agregues funciones nuevas.
+
+- **May touch:** UI across the app, assets, localization, Android label and icon.
+- **Must not touch:** data model, rules, application ID, game rules.
+- **Done when:** every screen is checked in both languages, with large text, offline and with empty data; no placeholders or dead buttons remain.
+- **Tests:** widget tests for states and large text.
+
+## Phase 12 — OWASP review
+
+**Before you start:** be ready to create a release key and keep it and its passwords outside Git, with a backup.
+
+**Prompt**
+> Implementa solo la Fase 12: audita la app contra OWASP Mobile Top 10 usando docs/SECURITY.md, presenta los hallazgos, corrígelos, configura la firma de release y compila con ofuscación. No agregues funciones nuevas.
+
+- **May touch:** security fixes anywhere, build and signing config, rules with tests, docs.
+- **Must not touch:** features and design unrelated to a finding.
+- **Manual steps:** register release SHA fingerprints in Firebase; restrict the API key; approve console and rules changes.
+- **Release build:** `flutter build apk --release --obfuscate --split-debug-info=build/symbols`. Copy the symbols somewhere private and durable.
+- **Done when:** every M1–M10 row has evidence or a stated accepted risk; the release APK signs in and syncs on the phone.
+- **Tests:** full suite and rules tests.
+
+## Phase 13 — Stretch: live mic (optional)
+
+Only if Phases 1–12 are finished early. Repeat the relevant Phase 12 checks afterward.
+
+**Prompt**
+> Implementa solo la Fase 13: modo con micrófono que detecta una sola nota a la vez. Pide el permiso al entrar por primera vez, explica el motivo y no grabes ni envíes audio. No detectes acordes ni modifiques otros ejercicios.
+
+- **May touch:** a new feature folder, one route, Android microphone permission, docs.
+- **Must not touch:** other exercises, rules.
+- **Done when:** single notes are detected reliably on the phone, and denying permission is handled.
+
+---
+
+## Risks
+
+| Risk | Response |
+|---|---|
+| Current Firestore rules may be open | Check now ([Security, O1](SECURITY.md)) |
+| Audio delay on the phone | Test early in Phase 5, before building ear exercises |
+| Sample or font license doesn't allow use | Check before adding; record credits |
+| A new package conflicts with `material_ui` or Flutter 3.50.1 | Verify resolution and build as soon as it's added |
+| One week isn't enough | Follow the cut order above |
+| Faked XP | Documented limit ([data model](DATA_MODEL.md#known-limits)) |
+| Lost release key | Back it up outside the repository |
