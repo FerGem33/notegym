@@ -18,8 +18,10 @@ void main() {
     expect(AuthValidators.displayName('Al'), isNull);
     expect(AuthValidators.displayName('a' * 24), isNull);
     expect(AuthValidators.displayName('a' * 25), FieldError.nameLength);
-    // Counts characters, not UTF-16 units.
-    expect(AuthValidators.displayName('🎵' * 24), isNull);
+    // Same count as firestore.rules, where an emoji is two.
+    expect(AuthValidators.displayName('🎵' * 12), isNull);
+    expect(AuthValidators.displayName('🎵' * 13), FieldError.nameLength);
+    expect(AuthValidators.displayName('ñ' * 24), isNull);
     expect(AuthValidators.displayName('An\na'), FieldError.nameCharacters);
     expect(AuthValidators.displayName('José Ñandú'), isNull);
   });

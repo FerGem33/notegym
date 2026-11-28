@@ -34,6 +34,11 @@ Partial evidence for the Phase 12 audit. It doesn't close any row.
 | M9 | 2 | App code stores no passwords or tokens; Firebase Auth keeps the session. Password fields turn off suggestions, autocorrect and keyboard learning, even while visible. Auth logging is debug-only and has no emails or error messages. |
 | M3 | 2 | Phone (2026-11-28, owner's screenshot): Reset shows the neutral confirmation. The owner reported that recovery works. |
 | M3 | 2 | Phone (2026-11-28, owner's screenshots): a wrong password gives the generic "Incorrect email or password."; registering an existing email says the account already exists. |
+| M3 | 3 | `firestore.rules` denies by default; owner-only profiles and skill stats; friend codes can be fetched one at a time by signed-in users, never listed; friendships closed. 84 emulator tests cover allowed and denied access. A mutation check disabled 35 individual checks one at a time and each made at least one test fail. Deployed to `finalproject-c2ca1` on 2026-11-28 after the owner's approval (`firebase deploy --only firestore:rules`; file SHA-256 `f56c6e59…c2bc`). |
+| M4 | 3 | The rules check exact fields, types, name format, date, week and code formats, and counter limits (same tests). Client-calculated XP remains a known limit. |
+| M2 | 3 | Added `cloud_firestore` 7.2.0. Rules tests use `@firebase/rules-unit-testing` and `firebase` (`firebase-tests/package-lock.json`). `npm audit` on 2026-11-28: 5 high, from `@grpc/grpc-js` under the test tooling's `firebase` package. It isn't part of the app and the tests only reach a local emulator. The offered fix downgrades `firebase` (breaking), so it wasn't applied; recheck in Phase 12. |
+| M10 | 3 | Friend codes use `Random.secure()` (`friend_code.dart`). |
+| M9 | 3 | Firestore keeps its default offline cache, which can hold the user's own profile after sign-out. Review in Phase 12. Data error logs contain only the error kind. |
 
 Known trade-off to review in Phase 12 (seen against the real Firebase project): Registration says when an email already has an account, because Phase 2 requires a clear duplicate message. So that screen can reveal whether an email is registered, even though Log in and Reset don't.
 
@@ -41,7 +46,7 @@ Known trade-off to review in Phase 12 (seen against the real Firebase project): 
 
 | # | Observation | Action | Phase |
 |---|---|---|---|
-| O1 | The Firestore database exists; its rules were not checked | **Update 2026-11-28:** the project owner reported completing the Phase 2 prerequisites, which include this check. The AI hasn't seen the rules; Phase 3 replaces and tests them | Before 2 |
+| O1 | The Firestore database exists; its rules were not checked | **Update 2026-11-28:** the project owner reported completing the Phase 2 prerequisites, which include this check. The AI never saw the earlier rules. **Closed on 2026-11-28:** Phase 3's tested rules replaced them | Before 2 |
 | O2 | The release build is signed with the debug key (`android/app/build.gradle.kts`) | Set up a private release key | 12 |
 | O3 | The main Android manifest declares no `INTERNET` permission. A dependency may add it when merged | **2026-11-28:** the release APK does declare it (`aapt2 dump permissions`). Still to check: that a release build reaches Firebase on the phone | 2, 12 |
 

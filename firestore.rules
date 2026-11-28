@@ -1,0 +1,260 @@
+rules_version = '2';
+
+// Everything not allowed here is denied, including `friendships`, which stays
+// closed until Phase 10. See docs/DATA_MODEL.md. Test with firebase-tests/.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Shared checks ----------
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function hasExactly(data, fields) {
+      return data.keys().hasOnly(fields) && data.keys().hasAll(fields);
+    }
+
+    function isCount(value) {
+      return value is int && value >= 0;
+    }
+
+    // A counter may stay the same or grow by at most 200 in one write.
+    function grewWithinLimit(after, before) {
+      return after >= before && after - before <= 200;
+    }
+
+    // 2-24 characters, no surrounding spaces or control characters.
+    function isDisplayName(value) {
+      return value is string
+        && value.size() >= 2
+        && value.size() <= 24
+        && value == value.trim()
+        && value.matches('[^\\x00-\\x1F\\x7F-\\x9F]*');
+    }
+
+    // YYYY-MM-DD, or empty for never.
+    function isDateKey(value) {
+      return value is string
+        && value.matches('|[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])');
+    }
+
+    // ISO week such as 2026-W48.
+    function isWeekId(value) {
+      return value is string
+        && value.matches('[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])');
+    }
+
+    // 8 characters, without 0, O, 1, I or L.
+    function isFriendCode(value) {
+      return value is string && value.matches('[2-9A-HJKMNP-Z]{8}');
+    }
+
+    function publicProfilePath(uid) {
+      return /databases/$(database)/documents/publicProfiles/$(uid);
+    }
+
+    function friendCodePath(code) {
+      return /databases/$(database)/documents/friendCodes/$(code);
+    }
+
+    // ---------- users/{uid}: private ----------
+
+    function isRounds(progress, unit) {
+      return !(unit in progress)
+        || (progress[unit] is int && progress[unit] >= 0 && progress[unit] <= 3);
+    }
+
+    function isUnitProgress(progress) {
+      return progress is map
+        && progress.keys().hasOnly(
+          ['treble', 'bass', 'accidentals', 'intervals', 'chords'])
+        && isRounds(progress, 'treble')
+        && isRounds(progress, 'bass')
+        && isRounds(progress, 'accidentals')
+        && isRounds(progress, 'intervals')
+        && isRounds(progress, 'chords');
+    }
+
+    function isUser(data) {
+      return hasExactly(data, [
+          'displayName', 'language', 'totalXp', 'streakCount',
+          'lastPracticeDate', 'dailyXp', 'dailyDate', 'challengeDate',
+          'unitProgress', 'createdAt'])
+        && isDisplayName(data.displayName)
+        && data.language in ['en', 'es']
+        && isCount(data.totalXp)
+        && isCount(data.streakCount)
+        && isDateKey(data.lastPracticeDate)
+        && isCount(data.dailyXp)
+        && isDateKey(data.dailyDate)
+        && isDateKey(data.challengeDate)
+        && isUnitProgress(data.unitProgress)
+        && data.createdAt is timestamp;
+    }
+
+    // A new account has no progress.
+    function isNewUser(data) {
+      return data.totalXp == 0
+        && data.streakCount == 0
+        && data.lastPracticeDate == ''
+        && data.dailyXp == 0
+        && data.dailyDate == ''
+        && data.challengeDate == ''
+        && data.unitProgress.size() == 0
+        && data.createdAt == request.time;
+    }
+
+    function isUserChange(after, before) {
+      return after.displayName == before.displayName
+        && after.createdAt == before.createdAt
+        && grewWithinLimit(after.totalXp, before.totalXp)
+        && (after.streakCount == before.streakCount
+          || after.streakCount == before.streakCount + 1
+          || after.streakCount == 1)
+        // Daily XP starts over when the date changes.
+        && (after.dailyDate == before.dailyDate
+          ? grewWithinLimit(after.dailyXp, before.dailyXp)
+          : after.dailyXp <= 200);
+    }
+
+    // ---------- users/{uid}/skillStats/{skillId}: private ----------
+
+    function isSkillId(skillId) {
+      return skillId.matches('read_(treble|bass)_[A-G][sb]?[2-5]')
+        || skillId.matches('interval_(m2|M2|m3|M3|P4|TT|P5|m6|M6|m7|M7|P8)')
+        || skillId.matches('chord_(maj|min|dim|aug)');
+    }
+
+    // Which wrong answers can be counted. Reading skills have none.
+    function answersFor(skillId) {
+      return skillId.matches('interval_.*')
+        ? ['m2', 'M2', 'm3', 'M3', 'P4', 'TT', 'P5', 'm6', 'M6', 'm7', 'M7', 'P8']
+        : (skillId.matches('chord_.*') ? ['maj', 'min', 'dim', 'aug'] : []);
+    }
+
+    // Rules can't loop, so each answer is checked by name. A count can't be
+    // removed or lowered.
+    function isTally(after, before, key) {
+      return key in after
+        ? (isCount(after[key]) && after[key] >= before.get(key, 0))
+        : !(key in before);
+    }
+
+    function areIntervalTallies(after, before) {
+      return isTally(after, before, 'm2') && isTally(after, before, 'M2')
+        && isTally(after, before, 'm3') && isTally(after, before, 'M3')
+        && isTally(after, before, 'P4') && isTally(after, before, 'TT')
+        && isTally(after, before, 'P5') && isTally(after, before, 'm6')
+        && isTally(after, before, 'M6') && isTally(after, before, 'm7')
+        && isTally(after, before, 'M7') && isTally(after, before, 'P8');
+    }
+
+    function areChordTallies(after, before) {
+      return isTally(after, before, 'maj') && isTally(after, before, 'min')
+        && isTally(after, before, 'dim') && isTally(after, before, 'aug');
+    }
+
+    function areConfusions(skillId, after, before) {
+      return after is map
+        && after.keys().hasOnly(answersFor(skillId))
+        && (skillId.matches('interval_.*')
+          ? areIntervalTallies(after, before)
+          : (skillId.matches('chord_.*')
+            ? areChordTallies(after, before)
+            : after.size() == 0));
+    }
+
+    function isSkillStat(skillId, data, confusionsBefore) {
+      return isSkillId(skillId)
+        && data.keys().hasOnly(['attempts', 'correct', 'confusions', 'updatedAt'])
+        && data.keys().hasAll(['attempts', 'correct', 'updatedAt'])
+        && isCount(data.attempts)
+        && isCount(data.correct)
+        && data.correct <= data.attempts
+        && areConfusions(skillId, data.get('confusions', {}), confusionsBefore)
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{uid} {
+      allow get: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && isUser(request.resource.data)
+        && isNewUser(request.resource.data);
+      allow update: if isOwner(uid)
+        && isUser(request.resource.data)
+        && isUserChange(request.resource.data, resource.data);
+      allow delete: if isOwner(uid);
+
+      match /skillStats/{skillId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && isSkillStat(skillId, request.resource.data, {});
+        allow update: if isOwner(uid)
+          && isSkillStat(skillId, request.resource.data,
+              resource.data.get('confusions', {}))
+          && request.resource.data.attempts >= resource.data.attempts
+          && request.resource.data.correct >= resource.data.correct;
+      }
+    }
+
+    // ---------- publicProfiles/{uid} ----------
+    // Only the owner for now. Phase 10 lets accepted friends read.
+
+    function isPublicProfile(data) {
+      return hasExactly(data, ['displayName', 'friendCode', 'weekId', 'weeklyXp'])
+        && isDisplayName(data.displayName)
+        && isFriendCode(data.friendCode)
+        && isWeekId(data.weekId)
+        && isCount(data.weeklyXp);
+    }
+
+    match /publicProfiles/{uid} {
+      allow get: if isOwner(uid);
+
+      // The code must belong to this user once the write is done.
+      allow create: if isOwner(uid)
+        && isPublicProfile(request.resource.data)
+        && request.resource.data.weeklyXp == 0
+        && getAfter(friendCodePath(request.resource.data.friendCode)).data.uid
+            == uid;
+
+      allow update: if isOwner(uid)
+        && isPublicProfile(request.resource.data)
+        && request.resource.data.displayName == resource.data.displayName
+        && request.resource.data.friendCode == resource.data.friendCode
+        // Weekly XP starts over when the week changes.
+        && (request.resource.data.weekId == resource.data.weekId
+          ? grewWithinLimit(
+              request.resource.data.weeklyXp, resource.data.weeklyXp)
+          : request.resource.data.weeklyXp <= 200);
+
+      // The code must go too. Otherwise deleting and recreating the profile
+      // would let one user reserve any number of codes.
+      allow delete: if isOwner(uid)
+        && !existsAfter(friendCodePath(resource.data.friendCode));
+    }
+
+    // ---------- friendCodes/{code}: look up one code, never list ----------
+
+    match /friendCodes/{code} {
+      allow get: if isSignedIn();
+
+      // Writing over an existing code is an update, so a used code is safe.
+      allow create: if isSignedIn()
+        && isFriendCode(code)
+        && hasExactly(request.resource.data, ['uid', 'displayName'])
+        && request.resource.data.uid == request.auth.uid
+        // Only the code in the user's own profile, with the same name.
+        && getAfter(publicProfilePath(request.auth.uid)).data.friendCode == code
+        && getAfter(publicProfilePath(request.auth.uid)).data.displayName
+            == request.resource.data.displayName;
+
+      allow delete: if isSignedIn() && resource.data.uid == request.auth.uid;
+    }
+  }
+}

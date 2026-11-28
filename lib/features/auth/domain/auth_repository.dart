@@ -13,6 +13,9 @@ abstract interface class AuthRepository {
   /// change. Null means signed out.
   Stream<AppUser?> watchUser();
 
+  /// The signed-in account right now, including changes made a moment ago.
+  AppUser? get currentUser;
+
   Future<void> signIn({required String email, required String password});
 
   /// Creating the account also signs in, before the name is saved.

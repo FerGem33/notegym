@@ -59,6 +59,9 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  AppUser? get currentUser => user;
+
+  @override
   Future<void> signIn({required String email, required String password}) async {
     await _request('signIn $email $password');
     emit(AppUser(id: '1', email: email, displayName: 'Ana'));

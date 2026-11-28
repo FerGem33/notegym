@@ -2,7 +2,7 @@
 
 A Duolingo-style app for practicing **sight-reading** and **ear training**, built with Flutter and Firebase. Final project for a mobile development class, 100% AI-coded.
 
-> **Status (2026-11-28):** Phases 1 and 2 done: the app has email/password accounts. Other screens are placeholders; there is no Firestore data, audio or exercises yet. See the [development plan](docs/DEVELOPMENT_PLAN.md) for progress.
+> **Status (2026-11-28):** Phases 1–3 done: the app has email/password accounts, creates Firestore profiles and is protected by deployed security rules. Other screens are placeholders; there is no Firestore data, audio or exercises yet. See the [development plan](docs/DEVELOPMENT_PLAN.md) for progress.
 
 ## Planned features
 
@@ -21,7 +21,7 @@ A Duolingo-style app for practicing **sight-reading** and **ear training**, buil
 | Area | In the project now | Planned |
 |---|---|---|
 | App | Flutter 3.50.1, Dart 3.14.0, `material_ui`, Riverpod, go_router, `gen-l10n`, `shared_preferences` | |
-| Backend | `firebase_core` 5.2.0, `firebase_auth` 7.1.0 | `cloud_firestore` |
+| Backend | `firebase_core` 5.2.0, `firebase_auth` 7.1.0, `cloud_firestore` 7.2.0 | |
 | Audio | none | `flutter_soloud` |
 
 Platform: Android only.
@@ -43,13 +43,21 @@ flutter analyze
 flutter test
 ```
 
+Security rules tests run against the local Firebase emulator, never the real project. They need Java, Node and the Firebase CLI:
+
+```bash
+cd firebase-tests
+npm install
+npm test
+```
+
 The localization code in `lib/l10n/` is generated from the ARB files by `flutter pub get` or `flutter gen-l10n`.
 
 ### Firebase
 
 - Project: `finalproject-c2ca1`, with one registered Android app (`fernando.lopez.final_proyect`).
 - Configuration is in `lib/firebase_options.dart` and `android/app/google-services.json`. These identify the app; they are not server secrets. Access is protected by security rules.
-- A `(default)` Firestore database exists. Email/Password sign-in must be enabled, with a password policy matching the app's (8+ characters, a lowercase letter and a number) and email enumeration protection on. Firestore rules are not in this repository yet.
+- A `(default)` Firestore database exists. Email/Password sign-in must be enabled, with a password policy matching the app's (8+ characters, a lowercase letter and a number) and email enumeration protection on. Firestore rules are in `firestore.rules`. Deploy them only after reviewing and testing them: `firebase deploy --only firestore:rules --project finalproject-c2ca1`.
 - To use another Firebase project, install the FlutterFire CLI and run `flutterfire configure`.
 
 Never commit service account keys, signing keys or `key.properties`.

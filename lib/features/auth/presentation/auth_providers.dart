@@ -28,6 +28,20 @@ class RegistrationInProgress extends Notifier<bool> {
   void set(bool value) => state = value;
 }
 
+/// The chosen name when saving it to the account failed, so the profile can
+/// still use it. Kept only while the app runs.
+final unsavedNameProvider =
+    NotifierProvider<UnsavedName, ({String uid, String name})?>(
+      UnsavedName.new,
+    );
+
+class UnsavedName extends Notifier<({String uid, String name})?> {
+  @override
+  ({String uid, String name})? build() => null;
+
+  void set(String uid, String name) => state = (uid: uid, name: name);
+}
+
 enum AuthForm { login, register, resetPassword, logOut }
 
 class AuthFormState {
@@ -64,15 +78,21 @@ class AuthFormController extends Notifier<AuthFormState> {
   }) async {
     if (state.isSubmitting) return null;
     final inProgress = ref.read(registrationInProgressProvider.notifier);
+    final unsavedName = ref.read(unsavedNameProvider.notifier);
+    final repository = _repository;
     RegistrationResult? result;
     inProgress.set(true);
     try {
       await _run(() async {
-        result = await _repository.register(
+        result = await repository.register(
           displayName: displayName,
           email: email,
           password: password,
         );
+        final account = repository.currentUser;
+        if (result == RegistrationResult.nameNotSaved && account != null) {
+          unsavedName.set(account.id, displayName);
+        }
       });
     } finally {
       inProgress.set(false);

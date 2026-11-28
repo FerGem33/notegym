@@ -3,6 +3,7 @@ import 'package:final_proyect/app/router.dart';
 import 'package:final_proyect/core/settings/language_store.dart';
 import 'package:final_proyect/core/settings/locale_controller.dart';
 import 'package:final_proyect/features/auth/presentation/auth_providers.dart';
+import 'package:final_proyect/features/profile/presentation/profile_providers.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,7 @@ import 'package:shared_preferences_platform_interface/in_memory_shared_preferenc
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 import 'fake_auth_repository.dart';
+import 'fake_profile_repository.dart';
 
 /// Gives the test empty device storage.
 void useEmptyPreferences() {
@@ -24,6 +26,7 @@ Future<void> pumpApp(
   WidgetTester tester, {
   LanguageStore? store,
   FakeAuthRepository? auth,
+  FakeProfileRepository? profiles,
   bool settle = true,
 }) async {
   final languageStore = store ?? await PreferencesLanguageStore.load();
@@ -34,6 +37,9 @@ Future<void> pumpApp(
       overrides: [
         languageStoreProvider.overrideWithValue(languageStore),
         authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository()),
+        profileRepositoryProvider.overrideWithValue(
+          profiles ?? FakeProfileRepository(),
+        ),
       ],
       child: const App(),
     ),
@@ -46,9 +52,11 @@ Future<void> pumpApp(
   }
 }
 
+ProviderContainer containerOf(WidgetTester tester) =>
+    ProviderScope.containerOf(tester.element(find.byType(Navigator).first));
+
 GoRouter routerOf(WidgetTester tester) =>
-    ProviderScope.containerOf(tester.element(find.byType(Navigator).first))
-        .read(routerProvider);
+    containerOf(tester).read(routerProvider);
 
 void useDeviceLocale(WidgetTester tester, String languageCode) {
   tester.platformDispatcher.localesTestValue = [Locale(languageCode)];

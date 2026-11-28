@@ -40,8 +40,8 @@ abstract final class AuthValidators {
     final name = value.trim();
     if (name.isEmpty) return FieldError.required;
     if (_control.hasMatch(name)) return FieldError.nameCharacters;
-    final length = name.runes.length;
-    if (length < nameMinLength || length > nameMaxLength) {
+    // UTF-16 units, as firestore.rules counts them: an emoji counts as two.
+    if (name.length < nameMinLength || name.length > nameMaxLength) {
       return FieldError.nameLength;
     }
     return null;

@@ -1,0 +1,24 @@
+{
+  "user": {
+    "displayName": "Ana",
+    "language": "es",
+    "totalXp": 0,
+    "streakCount": 0,
+    "lastPracticeDate": "",
+    "dailyXp": 0,
+    "dailyDate": "",
+    "challengeDate": "",
+    "unitProgress": {},
+    "createdAt": "<serverTimestamp>"
+  },
+  "publicProfile": {
+    "displayName": "Ana",
+    "friendCode": "ABCD2345",
+    "weekId": "2026-W48",
+    "weeklyXp": 0
+  },
+  "friendCode": {
+    "uid": "alice",
+    "displayName": "Ana"
+  }
+}

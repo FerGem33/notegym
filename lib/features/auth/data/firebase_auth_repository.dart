@@ -12,15 +12,14 @@ class FirebaseAuthRepository implements AuthRepository {
   final FirebaseAuth _auth;
 
   @override
-  Stream<AppUser?> watchUser() => _auth.userChanges().map(
-    (user) => user == null
-        ? null
-        : AppUser(
-            id: user.uid,
-            email: user.email,
-            displayName: user.displayName,
-          ),
-  );
+  Stream<AppUser?> watchUser() => _auth.userChanges().map(_toAppUser);
+
+  @override
+  AppUser? get currentUser => _toAppUser(_auth.currentUser);
+
+  static AppUser? _toAppUser(User? user) => user == null
+      ? null
+      : AppUser(id: user.uid, email: user.email, displayName: user.displayName);
 
   @override
   Future<void> signIn({required String email, required String password}) =>

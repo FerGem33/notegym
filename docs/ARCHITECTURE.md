@@ -1,6 +1,6 @@
 # Architecture
 
-> This describes the **planned** structure. So far: `app/`, `core/settings/`, `core/widgets/`, `l10n/`, a complete `features/auth/` (`data/`, `domain/`, `presentation/`) and placeholder screens in the other features. No `music/` or `audio/` folders exist yet.
+> This describes the **planned** structure. So far: `app/`, `core/settings/`, `core/widgets/`, `l10n/`, `core/domain/` and `core/data/` (data errors), a complete `features/auth/`, the `data/` and `domain/` of `features/profile/` and `features/progress/`, `firestore.rules`, `firebase-tests/` and placeholder screens in the unfinished features. No `music/` or `audio/` folders exist yet.
 
 ## Folders
 
@@ -53,7 +53,7 @@ Create a folder only when a phase needs it.
 
 Added in Phase 1: `flutter_riverpod` 3.5.0, `go_router` 18.1.4 (built on `material_ui`), `shared_preferences` 2.5.6, `intl` 0.20.3 and `flutter_localizations`. `cupertino_icons` was removed because nothing used it.
 
-Phase 2 added `firebase_auth` 7.1.0. Still to add, with versions published on pub.dev as of 2026-11-28 whose SDK limits fit this setup: `cloud_firestore` 7.2.0, `flutter_soloud` 5.4.0. Dependency resolution and builds are verified when each is added.
+Phase 2 added `firebase_auth` 7.1.0 and Phase 3 `cloud_firestore` 7.2.0. Still to add, with a version published on pub.dev as of 2026-11-28 whose SDK limits fit this setup: `flutter_soloud` 5.4.0. Dependency resolution and builds are verified when each is added.
 
 **Localization with `material_ui`:** pass `AppLocalizations.delegate` plus `material_ui`'s `GlobalMaterialLocalizations.delegates` to the app. Don't use the generated `AppLocalizations.localizationsDelegates`; it targets the Material library inside Flutter, so Material strings would stay in English. The generated files in `lib/l10n/` are rebuilt from the ARB files; don't edit them.
 
@@ -65,11 +65,17 @@ Paths are constants in `lib/app/routes.dart`. The three tabs use a `StatefulShel
 
 Signed-out users can reach only Login and Registration. Signed-in users are redirected away from them. While the session loads, show a splash view so Login doesn't flash. Redirects are for navigation; **security rules** are what protect data.
 
+## Data
+
+- `domain/` holds models, repository interfaces and rules with no Firebase imports; `data/` maps them to documents. The rules for what to create or repair are in `ensure_profile.dart`, tested with an in-memory transaction.
+- `profileSyncProvider` (watched by the app widget) creates or repairs the profile. No screen shows Firestore data yet.
+- `firebase-tests/fixtures/new_profile.json` is a shared contract: a Dart test checks the app writes exactly those documents, and the emulator tests write them through the rules. Change the mappers, rules and fixture together.
+
 ## Errors and offline
 
 - Repositories turn Firebase exceptions into a small set of app errors; the UI shows localized messages, never raw exception text.
 - Asynchronous screens handle loading, data, empty and error, with retry where useful.
-- Progress writes use batches with `FieldValue.increment`, not transactions, so they can queue while offline. The UI must not wait for server confirmation to show results.
+- Progress writes use batches with `FieldValue.increment`, not transactions, so they can queue while offline. (Profile creation is the exception: it uses a transaction on purpose.) The UI must not wait for server confirmation to show results.
 - If the rules reject a queued write, handle the error and let the listener restore the server's values.
 
 ## Audio
@@ -82,7 +88,7 @@ Load samples before an exercise starts. A chord triggers several samples togethe
 |---|---|
 | Unit | Music theory, scoring, XP, streaks, week IDs, unlocks, validation |
 | Widget | Forms, language switch, staff and piano, exercise states |
-| Rules | Allowed and denied Firestore access with the Firebase emulator (needs Java and Node; no Docker) |
+| Rules | Allowed and denied Firestore access with the Firebase emulator (needs Java, Node and the Firebase CLI; no Docker): `cd firebase-tests && npm install && npm test` |
 | Manual | Real phone: audio delay, multi-touch, two-account real-time ranking, offline |
 
 Each phase must leave `flutter analyze` clean and `flutter test` passing.

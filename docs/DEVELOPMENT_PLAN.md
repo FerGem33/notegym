@@ -19,7 +19,7 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 | 0 | Documentation | 1 | Done |
 | 1 | Foundation | 1 | Done |
 | 2 | Authentication | 1 | Done |
-| 3 | Data model and security rules | 2 | Pending |
+| 3 | Data model and security rules | 2 | Done |
 | 4 | Piano and staff | 2 | Pending |
 | 5 | Audio engine | 3 | Pending |
 | 6 | Note reading | 3 | Pending |
@@ -80,6 +80,7 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 - **Tasks:** profile creation on sign-up and repair on sign-in; rules for `users`, `skillStats`, `publicProfiles` and `friendCodes`; deny everything else.
 - **Done when:** emulator tests prove allowed access works and other users, signed-out users, unknown fields and out-of-range values are denied; new accounts get their documents; rules are deployed after approval.
 - **Tests:** rules (allow and deny), model conversion, week ID.
+- **Status:** Done (2026-11-28). `flutter analyze` clean, 86 app tests and 84 emulator rules tests passing, debug build. Rules deployed after the owner's approval. The owner reported that the checks on the phone and in the console work as expected.
 
 ## Phase 4 — Piano and staff
 
