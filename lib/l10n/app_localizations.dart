@@ -614,6 +614,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get errorUnknown;
+
+  /// No description provided for @noteC.
+  ///
+  /// In en, this message translates to:
+  /// **'C'**
+  String get noteC;
+
+  /// No description provided for @noteD.
+  ///
+  /// In en, this message translates to:
+  /// **'D'**
+  String get noteD;
+
+  /// No description provided for @noteE.
+  ///
+  /// In en, this message translates to:
+  /// **'E'**
+  String get noteE;
+
+  /// No description provided for @noteF.
+  ///
+  /// In en, this message translates to:
+  /// **'F'**
+  String get noteF;
+
+  /// No description provided for @noteG.
+  ///
+  /// In en, this message translates to:
+  /// **'G'**
+  String get noteG;
+
+  /// No description provided for @noteA.
+  ///
+  /// In en, this message translates to:
+  /// **'A'**
+  String get noteA;
+
+  /// No description provided for @noteB.
+  ///
+  /// In en, this message translates to:
+  /// **'B'**
+  String get noteB;
+
+  /// No description provided for @noteSharp.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} sharp'**
+  String noteSharp(String note);
+
+  /// No description provided for @noteFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} flat'**
+  String noteFlat(String note);
+
+  /// No description provided for @noteWithOctave.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {octave}'**
+  String noteWithOctave(String note, int octave);
+
+  /// No description provided for @noteEitherName.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} or {second}'**
+  String noteEitherName(String first, String second);
+
+  /// No description provided for @staffTrebleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Treble clef staff with one note'**
+  String get staffTrebleNote;
+
+  /// No description provided for @staffTrebleEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty treble clef staff'**
+  String get staffTrebleEmpty;
+
+  /// No description provided for @staffBassNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Bass clef staff with one note'**
+  String get staffBassNote;
+
+  /// No description provided for @staffBassEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty bass clef staff'**
+  String get staffBassEmpty;
+
+  /// No description provided for @clefTreble.
+  ///
+  /// In en, this message translates to:
+  /// **'Treble'**
+  String get clefTreble;
+
+  /// No description provided for @clefBass.
+  ///
+  /// In en, this message translates to:
+  /// **'Bass'**
+  String get clefBass;
+
+  /// No description provided for @musicDemoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff and piano demo'**
+  String get musicDemoTitle;
+
+  /// No description provided for @demoPreviousNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous note'**
+  String get demoPreviousNote;
+
+  /// No description provided for @demoNextNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Next note'**
+  String get demoNextNote;
+
+  /// No description provided for @demoOutsideStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'This note doesn\'t fit on this staff.'**
+  String get demoOutsideStaff;
+
+  /// No description provided for @demoUseFlats.
+  ///
+  /// In en, this message translates to:
+  /// **'Write black keys as flats'**
+  String get demoUseFlats;
+
+  /// No description provided for @demoNoKeysHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'No keys held'**
+  String get demoNoKeysHeld;
+
+  /// No description provided for @demoKeysHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Keys held ({count}): {names}'**
+  String demoKeysHeld(int count, String names);
+
+  /// No description provided for @demoOctave.
+  ///
+  /// In en, this message translates to:
+  /// **'Piano octave'**
+  String get demoOctave;
 }
 
 class _AppLocalizationsDelegate

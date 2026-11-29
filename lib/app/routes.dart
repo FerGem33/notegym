@@ -18,4 +18,5 @@ abstract final class Routes {
 
   /// Debug builds only.
   static const componentGallery = '/profile/components';
+  static const musicDemo = '/profile/music-demo';
 }

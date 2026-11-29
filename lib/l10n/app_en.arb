@@ -119,5 +119,74 @@
   "errorTooManyRequests": "Too many attempts. Wait a few minutes and try again.",
   "errorNetwork": "No connection. Check your internet and try again.",
   "errorNotAllowed": "Signing in with email isn't available right now.",
-  "errorUnknown": "Something went wrong. Try again."
+  "errorUnknown": "Something went wrong. Try again.",
+  "noteC": "C",
+  "noteD": "D",
+  "noteE": "E",
+  "noteF": "F",
+  "noteG": "G",
+  "noteA": "A",
+  "noteB": "B",
+  "noteSharp": "{note} sharp",
+  "@noteSharp": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "noteFlat": "{note} flat",
+  "@noteFlat": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "noteWithOctave": "{note} {octave}",
+  "@noteWithOctave": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      },
+      "octave": {
+        "type": "int"
+      }
+    }
+  },
+  "noteEitherName": "{first} or {second}",
+  "@noteEitherName": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "staffTrebleNote": "Treble clef staff with one note",
+  "staffTrebleEmpty": "Empty treble clef staff",
+  "staffBassNote": "Bass clef staff with one note",
+  "staffBassEmpty": "Empty bass clef staff",
+  "clefTreble": "Treble",
+  "clefBass": "Bass",
+  "musicDemoTitle": "Staff and piano demo",
+  "demoPreviousNote": "Previous note",
+  "demoNextNote": "Next note",
+  "demoOutsideStaff": "This note doesn't fit on this staff.",
+  "demoUseFlats": "Write black keys as flats",
+  "demoNoKeysHeld": "No keys held",
+  "demoKeysHeld": "Keys held ({count}): {names}",
+  "@demoKeysHeld": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "demoOctave": "Piano octave"
 }

@@ -1,6 +1,6 @@
 # Architecture
 
-> This describes the **planned** structure. So far: `app/`, `core/settings/`, `core/widgets/`, `l10n/`, `core/domain/` and `core/data/` (data errors), a complete `features/auth/`, the `data/` and `domain/` of `features/profile/` and `features/progress/`, `firestore.rules`, `firebase-tests/` and placeholder screens in the unfinished features. No `music/` or `audio/` folders exist yet.
+> This describes the **planned** structure. So far: `app/`, `core/music/` (pitches and clefs), `core/settings/`, `core/widgets/`, `l10n/`, `core/domain/` and `core/data/` (data errors), a complete `features/auth/`, the `data/` and `domain/` of `features/profile/` and `features/progress/`, `firestore.rules`, `firebase-tests/` and placeholder screens in the unfinished features. No `core/audio/` folder exists yet.
 
 ## Folders
 
@@ -77,6 +77,13 @@ Signed-out users can reach only Login and Registration. Signed-in users are redi
 - Asynchronous screens handle loading, data, empty and error, with retry where useful.
 - Progress writes use batches with `FieldValue.increment`, not transactions, so they can queue while offline. (Profile creation is the exception: it uses a transaction on purpose.) The UI must not wait for server confirmation to show results.
 - If the rules reject a queued write, handle the error and let the listener restore the server's values.
+
+## Staff and piano
+
+- `core/music/` is pure Dart. A `Pitch` is a written note (C♯4 and D♭4 differ); compare `midi` to ask whether two use the same key. `Pitch.code` (`Fs4`, `Bb2`) is the form used in reading skill IDs. `Clef` counts staff positions in steps from the bottom line.
+- Geometry is separate from drawing and testable: `StaffLayout` and `PianoLayout`. `StaffPainter` places Bravura glyphs by their baseline, with sizes in staff spaces (SMuFL: one em is four spaces).
+- `PianoKeyboard` reports `onKeyDown` and `onKeyUp` (black keys as sharps), tracks raw pointers and must not sit inside a scrollable. A screen reader tap sends both at once, so Phase 5 should let a note ring after release. Keys held when the widget is removed send no `onKeyUp`, so audio must also stop on leaving.
+- **Note reading (Phase 6):** the piano stays on one octave and any octave is accepted ([Product](PRODUCT.md)), so check answers with `midi % 12`, which also covers sharps, flats and spellings such as C♭. Skill IDs still use the written pitch. The sound to play comes from the written note's octave, not from `Pitch` as reported by the piano, so the audio engine must take the pitch to play as its own input.
 
 ## Audio
 

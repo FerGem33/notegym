@@ -32,8 +32,13 @@ flutter:
 
   assets:
     - assets/fonts/Inter-LICENSE.txt
+    - assets/fonts/Bravura-LICENSE.txt
 
   fonts:
+    # Music symbols (SMuFL). Unmodified: "Bravura" is a reserved font name.
+    - family: Bravura
+      fonts:
+        - asset: assets/fonts/Bravura.otf
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter-Regular.ttf

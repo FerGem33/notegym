@@ -31,6 +31,12 @@ Every exercise has: replay (ear exercises), immediate right or wrong feedback th
 
 Flow: signed out → Login ⇄ Registration. Signed in → bottom navigation with **Learn**, **Ranking** and **Profile**. Exercises open full screen from Learn.
 
+**Note reading answers** (owner's decision, 2026-11-28):
+
+- The piano always shows one octave and doesn't move between questions.
+- The right note in any octave is correct. The exercise trains note names, not octaves.
+- With sound, a pressed key must be heard in the octave of the note written on the staff, whatever octave the piano represents.
+
 ## Progression
 
 - **XP** *(default)*: 2 per correct answer; +10 for a round with at least 80% accuracy and 10 or more answers; +40 once a day for the daily challenge. Mockup values are illustrative.

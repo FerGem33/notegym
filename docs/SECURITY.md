@@ -39,6 +39,8 @@ Partial evidence for the Phase 12 audit. It doesn't close any row.
 | M2 | 3 | Added `cloud_firestore` 7.2.0. Rules tests use `@firebase/rules-unit-testing` and `firebase` (`firebase-tests/package-lock.json`). `npm audit` on 2026-11-28: 5 high, from `@grpc/grpc-js` under the test tooling's `firebase` package. It isn't part of the app and the tests only reach a local emulator. The offered fix downgrades `firebase` (breaking), so it wasn't applied; recheck in Phase 12. |
 | M10 | 3 | Friend codes use `Random.secure()` (`friend_code.dart`). |
 | M9 | 3 | Firestore keeps its default offline cache, which can hold the user's own profile after sign-out. Review in Phase 12. Data error logs contain only the error kind. |
+| M2 | 4 | No new packages. Added Bravura (`assets/fonts/Bravura.otf`, unmodified, SHA-256 `cdf0f893…5f3b`) from its official repository under OFL 1.1, with the license bundled. |
+| M8 | 4 | The staff and piano demo route and button exist only when `kDebugMode` is true. Not yet checked in a release build. |
 
 Known trade-off to review in Phase 12 (seen against the real Firebase project): Registration says when an email already has an account, because Phase 2 requires a clear duplicate message. So that screen can reveal whether an email is registered, even though Log in and Reset don't.
 

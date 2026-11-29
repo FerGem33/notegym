@@ -60,3 +60,15 @@ Record of how the project is built with AI (requirement: IA 100%). Tool: Claude 
 - **Approval (exact):** "Apruebo el despliegue". The emulator tests were rerun (84 passed), then only the Firestore rules were deployed; they compiled and were released.
 - **Phone:** the new debug build was installed and opened with the saved session; it reached Learn, with no data error or permission denial in the app's log and no crash. This doesn't prove the documents exist. Google Play services logged a `GoogleCertificatesRslt: not allowed` warning for the debug certificate; review fingerprints in Phase 12.
 - **Owner's checks (2026-11-28):** asked to verify the documents of the existing and a new account, the language update and that reopening makes no duplicates, the owner reported: "Hice las pruebas, todo funciona como debería". The AI did not see the console. Phase 3 marked Done. No code changes. Still not tested: offline profile creation on a device and the release build.
+
+## 2026-11-28 — Phase 4: piano and staff
+
+- **Prompt (exact):** "Implementa solo la Fase 4: componentes reutilizables de pentagrama (clave de sol y fa) con CustomPainter y teclado de piano multitáctil, con una pantalla de demostración solo en modo debug. Sin Firebase, audio ni puntuación."
+- **Changed:** `core/music/` (pitch, clef); staff and piano widgets, note names and the demo screen in `core/widgets/`; Bravura font and license; EN/ES text; tests. Outside the listed folders: a debug-only route and its Profile button, and `pubspec.yaml`.
+- **Not changed:** Firebase code, rules, exercises. No audio or scoring.
+- **License check:** the repository's license files say SIL OFL 1.1 with the reserved name "Bravura". Glyph sizes were read from the bundled font file, because the repository tree has no metadata file.
+- **Visual check:** a temporary test (not kept) rendered every reading-range note and some extremes with the real painter; positions looked right. The sharp touched a ledger line, so accidentals were moved slightly left.
+- **Checks:** `flutter analyze`: no issues. `flutter test`: 129 passed. `flutter build apk --debug`: built. Rules tests not rerun: nothing they cover changed.
+- **Phone (debug build, driven with adb):** the demo opened; treble C4 and bass G flat 2 were drawn correctly; single taps on keys, the clef switch, flats and next note worked; no errors in the app log.
+- **Not tested:** several keys held at once on the phone (adb sends one finger; covered by widget tests), landscape and Spanish for the demo on the phone (widget tests only), a 320 dp phone, haptic feel, TalkBack, release build.
+- **Close (exact):** "Cerremos la fase 4. Aceptemos la nota correcta en cualquer octava (mostremos solo una octava, más tarde hagamos que el sonido corresponda con la octava que debería ser)". The decision was recorded in Product, Architecture and the Phase 5 and 6 plan. Phase 4 marked Done at the owner's request; no result was reported for multi-touch or landscape on the phone. No code changes.

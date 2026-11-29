@@ -291,4 +291,89 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorUnknown => 'Algo salió mal. Inténtalo de nuevo.';
+
+  @override
+  String get noteC => 'Do';
+
+  @override
+  String get noteD => 'Re';
+
+  @override
+  String get noteE => 'Mi';
+
+  @override
+  String get noteF => 'Fa';
+
+  @override
+  String get noteG => 'Sol';
+
+  @override
+  String get noteA => 'La';
+
+  @override
+  String get noteB => 'Si';
+
+  @override
+  String noteSharp(String note) {
+    return '$note sostenido';
+  }
+
+  @override
+  String noteFlat(String note) {
+    return '$note bemol';
+  }
+
+  @override
+  String noteWithOctave(String note, int octave) {
+    return '$note $octave';
+  }
+
+  @override
+  String noteEitherName(String first, String second) {
+    return '$first o $second';
+  }
+
+  @override
+  String get staffTrebleNote => 'Pentagrama en clave de sol con una nota';
+
+  @override
+  String get staffTrebleEmpty => 'Pentagrama en clave de sol vacío';
+
+  @override
+  String get staffBassNote => 'Pentagrama en clave de fa con una nota';
+
+  @override
+  String get staffBassEmpty => 'Pentagrama en clave de fa vacío';
+
+  @override
+  String get clefTreble => 'Sol';
+
+  @override
+  String get clefBass => 'Fa';
+
+  @override
+  String get musicDemoTitle => 'Demo de pentagrama y piano';
+
+  @override
+  String get demoPreviousNote => 'Nota anterior';
+
+  @override
+  String get demoNextNote => 'Nota siguiente';
+
+  @override
+  String get demoOutsideStaff => 'Esta nota no cabe en este pentagrama.';
+
+  @override
+  String get demoUseFlats => 'Escribir teclas negras como bemoles';
+
+  @override
+  String get demoNoKeysHeld => 'No hay teclas presionadas';
+
+  @override
+  String demoKeysHeld(int count, String names) {
+    return 'Teclas presionadas ($count): $names';
+  }
+
+  @override
+  String get demoOctave => 'Octava del piano';
 }

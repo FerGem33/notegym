@@ -38,11 +38,16 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.xl),
           const AccountSection(),
           const SizedBox(height: AppSpacing.lg),
-          if (kDebugMode)
+          if (kDebugMode) ...[
             TextButton(
               onPressed: () => context.push(Routes.componentGallery),
               child: Text(l10n.galleryTitle),
             ),
+            TextButton(
+              onPressed: () => context.push(Routes.musicDemo),
+              child: Text(l10n.musicDemoTitle),
+            ),
+          ],
         ],
       ),
     );

@@ -291,4 +291,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorUnknown => 'Something went wrong. Try again.';
+
+  @override
+  String get noteC => 'C';
+
+  @override
+  String get noteD => 'D';
+
+  @override
+  String get noteE => 'E';
+
+  @override
+  String get noteF => 'F';
+
+  @override
+  String get noteG => 'G';
+
+  @override
+  String get noteA => 'A';
+
+  @override
+  String get noteB => 'B';
+
+  @override
+  String noteSharp(String note) {
+    return '$note sharp';
+  }
+
+  @override
+  String noteFlat(String note) {
+    return '$note flat';
+  }
+
+  @override
+  String noteWithOctave(String note, int octave) {
+    return '$note $octave';
+  }
+
+  @override
+  String noteEitherName(String first, String second) {
+    return '$first or $second';
+  }
+
+  @override
+  String get staffTrebleNote => 'Treble clef staff with one note';
+
+  @override
+  String get staffTrebleEmpty => 'Empty treble clef staff';
+
+  @override
+  String get staffBassNote => 'Bass clef staff with one note';
+
+  @override
+  String get staffBassEmpty => 'Empty bass clef staff';
+
+  @override
+  String get clefTreble => 'Treble';
+
+  @override
+  String get clefBass => 'Bass';
+
+  @override
+  String get musicDemoTitle => 'Staff and piano demo';
+
+  @override
+  String get demoPreviousNote => 'Previous note';
+
+  @override
+  String get demoNextNote => 'Next note';
+
+  @override
+  String get demoOutsideStaff => 'This note doesn\'t fit on this staff.';
+
+  @override
+  String get demoUseFlats => 'Write black keys as flats';
+
+  @override
+  String get demoNoKeysHeld => 'No keys held';
+
+  @override
+  String demoKeysHeld(int count, String names) {
+    return 'Keys held ($count): $names';
+  }
+
+  @override
+  String get demoOctave => 'Piano octave';
 }

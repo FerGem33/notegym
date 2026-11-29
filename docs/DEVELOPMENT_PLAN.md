@@ -20,7 +20,7 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 | 1 | Foundation | 1 | Done |
 | 2 | Authentication | 1 | Done |
 | 3 | Data model and security rules | 2 | Done |
-| 4 | Piano and staff | 2 | Pending |
+| 4 | Piano and staff | 2 | Done |
 | 5 | Audio engine | 3 | Pending |
 | 6 | Note reading | 3 | Pending |
 | 7 | Intervals | 4 | Pending |
@@ -92,6 +92,7 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 - **Tasks:** pitch model; notes, ledger lines, accidentals and stem direction; piano with black keys, pressed and highlight states, localized labels, screen-reader labels.
 - **Done when:** every note in the [Product](PRODUCT.md) ranges is placed correctly in both clefs; several keys can be pressed at once on the phone; keys are usable on a narrow screen.
 - **Tests:** pitch-to-staff positions, piano callbacks and multi-touch, labels in both languages.
+- **Status:** Done (2026-11-28), closed by the owner. `flutter analyze` clean, 129 tests passing, debug build; staff and one-octave piano checked on the phone with single taps. No result was reported for holding several keys or landscape on the phone; both are covered by widget tests. Recheck multi-touch in Phase 5 or 6.
 
 ## Phase 5 — Audio engine
 
@@ -100,7 +101,7 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 
 - **May touch:** `core/audio/`, `assets/`, the debug demo, the piano's sound hookup.
 - **Must not touch:** exercise logic, Firestore, rules.
-- **Tasks:** choose and credit samples covering C2–C6, keeping app size reasonable; preload; play a note, a sequence and a chord; stop on leaving or backgrounding; handle load failures.
+- **Tasks:** choose and credit samples covering C2–C6, keeping app size reasonable; the pitch to play is chosen by the caller, not tied to the piano's displayed octave ([Product](PRODUCT.md)); preload; play a note, a sequence and a chord; stop on leaving or backgrounding; handle load failures.
 - **Done when:** on the phone, taps sound without noticeable delay, chords start together and nothing keeps playing after leaving.
 - **Tests:** note-to-sample mapping and playback sequencing with a fake engine.
 
@@ -109,10 +110,11 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 **Prompt**
 > Implementa solo la Fase 6: ejercicio de lectura de notas (sol, fa y alteraciones) con rondas cronometradas, puntuación, resultados, XP y progreso guardado en Firestore. No implementes ejercicios auditivos ni la pantalla Home final.
 
+- **Answers and sound:** follow the note reading decision in [Product](PRODUCT.md): one fixed octave, any octave accepted, and pressed keys heard in the written note's octave.
 - **May touch:** `features/note_reading/`, `features/progress/`, a temporary entry on Home.
 - **Must not touch:** interval and chord exercises, friends. Rules change only if a test shows a mismatch with the data model, and only with approval.
 - **Tasks:** question generator without immediate repeats; 60-second timer that pauses when backgrounded; feedback; results; shared saving of XP, weekly XP, daily XP, streak, unit progress and skill stats. Phases 7 and 8 reuse it.
-- **Done when:** a full round works for each content type; quitting saves nothing; results persist after a restart; an offline round syncs later.
+- **Done when:** the sound matches the written note's octave; a full round works for each content type; quitting saves nothing; results persist after a restart; an offline round syncs later.
 - **Tests:** generator, scoring, XP, streak dates, week change, exercise states.
 
 ## Phase 7 — Intervals

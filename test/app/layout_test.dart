@@ -18,6 +18,7 @@ const _signedInRoutes = [
   Routes.ranking,
   Routes.profile,
   Routes.componentGallery,
+  Routes.musicDemo,
   '/missing',
 ];
 
@@ -32,6 +33,9 @@ Future<void> _showFormErrors(WidgetTester tester) async {
 
 /// Loads the bundled font so text is measured as on the phone.
 Future<void> _loadFont() async {
+  final music = FontLoader('Bravura')
+    ..addFont(rootBundle.load('assets/fonts/Bravura.otf'));
+  await music.load();
   final loader = FontLoader('Inter');
   for (final weight in ['Regular', 'SemiBold', 'Bold']) {
     loader.addFont(rootBundle.load('assets/fonts/Inter-$weight.ttf'));

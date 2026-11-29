@@ -1,6 +1,7 @@
 import 'package:final_proyect/app/main_shell.dart';
 import 'package:final_proyect/app/not_found_screen.dart';
 import 'package:final_proyect/app/routes.dart';
+import 'package:final_proyect/core/widgets/music_demo_screen.dart';
 import 'package:final_proyect/features/auth/presentation/auth_providers.dart';
 import 'package:final_proyect/features/auth/presentation/auth_redirect.dart';
 import 'package:final_proyect/features/auth/presentation/login_screen.dart';
@@ -114,11 +115,13 @@ GoRouter createRouter({
                 path: Routes.profile,
                 builder: (context, state) => const ProfileScreen(),
                 routes: [
-                  if (kDebugMode)
+                  if (kDebugMode) ...[
                     fullScreen(
                       Routes.componentGallery,
                       const ComponentGalleryScreen(),
                     ),
+                    fullScreen(Routes.musicDemo, const MusicDemoScreen()),
+                  ],
                 ],
               ),
             ],

@@ -2,7 +2,7 @@
 
 A Duolingo-style app for practicing **sight-reading** and **ear training**, built with Flutter and Firebase. Final project for a mobile development class, 100% AI-coded.
 
-> **Status (2026-11-28):** Phases 1–3 done: the app has email/password accounts, creates Firestore profiles and is protected by deployed security rules. Other screens are placeholders; there is no Firestore data, audio or exercises yet. See the [development plan](docs/DEVELOPMENT_PLAN.md) for progress.
+> **Status (2026-11-28):** Phases 1–3 done: the app has email/password accounts, creates Firestore profiles and is protected by deployed security rules. Phase 4 (staff and piano, in a debug-only demo) is done. Other screens are placeholders; there is no Firestore data, audio or exercises yet. See the [development plan](docs/DEVELOPMENT_PLAN.md) for progress.
 
 ## Planned features
 
@@ -15,6 +15,11 @@ A Duolingo-style app for practicing **sight-reading** and **ear training**, buil
 ![Design mockup of style A](design/concepts/A-clef.png)
 
 *A design drawing, not a screenshot. "Clef" is only the mockup label; the app name is pending.*
+
+## Credits
+
+- [Inter](https://github.com/rsms/inter) font, SIL OFL 1.1 ([license](assets/fonts/Inter-LICENSE.txt))
+- [Bravura](https://github.com/steinbergmedia/bravura) music font © Steinberg Media Technologies GmbH, SIL OFL 1.1 ([license](assets/fonts/Bravura-LICENSE.txt))
 
 ## Stack
 

@@ -44,7 +44,7 @@ The images in `design/concepts/` are drawings, not app screenshots. They compare
 ## Type, spacing, shape
 
 - **UI font:** Inter 4.1, weights 400, 600 and 700, bundled in `assets/fonts/` under the SIL Open Font License 1.1 (`Inter-LICENSE.txt`, from the official release at github.com/rsms/inter).
-- **Music symbols:** Bravura (planned, license to be checked in Phase 4). The mockups used Symbola, which is not bundled.
+- **Music symbols:** Bravura, from github.com/steinbergmedia/bravura, under the SIL Open Font License 1.1 (`Bravura-LICENSE.txt`). Bundled unmodified, because "Bravura" is a reserved font name: don't subset or edit it and keep the name. The mockups used Symbola, which is not bundled.
 - **Text sizes:** 40 display, 24 title, 18 section, 16 body and buttons, 14 secondary, 12 captions. Respect the system text scale.
 - **Spacing:** multiples of 4; 24 screen margin.
 - **Radius:** 16 cards and fields, 14 buttons.
@@ -54,7 +54,14 @@ The images in `design/concepts/` are drawings, not app screenshots. They compare
 
 Primary button (with loading and disabled states), text field (label and error text), lesson card (completed, current, locked), progress bar, streak chip, staff panel, piano, answer option, feedback banner, and empty, error and loading views. Build each one once in `lib/core/widgets/` or its feature, and reuse it.
 
-Built in Phase 1, in `lib/core/widgets/`: primary button, text field, empty, error and loading views, and the language switch. Phase 2 added a password field with show/hide and a success or error banner in `features/auth/presentation/widgets/`. In debug builds, Profile → UI components shows them. The rest are built with the phases that need them. Tokens are in `lib/app/theme/`.
+Built in Phase 1, in `lib/core/widgets/`: primary button, text field, empty, error and loading views, and the language switch. Phase 2 added a password field with show/hide and a success or error banner in `features/auth/presentation/widgets/`. In debug builds, Profile → UI components shows them. Phase 4 added the staff (`widgets/staff/`) and piano (`widgets/piano/`); in debug builds, Profile → Staff and piano demo shows them. The rest are built with the phases that need them. Tokens are in `lib/app/theme/`.
+
+## Staff and piano
+
+- **Staff:** one note, shown as a quarter note with its stem up below the middle line and down otherwise, with ledger lines and a sharp or flat. Naturals show no sign. It draws two steps beyond each reading range, up to two ledger lines. The system text scale doesn't move or resize notes.
+- **Piano:** one octave on phones, two in the demo from 600 dp wide. White keys are about 54 dp wide on the test phone (384 dp) and at least 48 dp from 360 dp. On a 320 dp screen they are about 45 dp, below the target. Black keys are narrower than 48 dp, as on a real keyboard.
+- **Key states:** pressed uses `primaryAction`; highlighted uses `accent` plus a dot, so it doesn't rely on color.
+- **Touch:** several fingers can hold keys; sliding doesn't play neighboring keys; each new press gives a light haptic.
 
 ## Motion and feedback
 
@@ -64,7 +71,8 @@ Short transitions (150–300 ms). Animate correct and wrong answers, XP gains an
 
 - Never rely on color alone: pair correct and wrong with an icon and text.
 - Give icons, keys and controls screen-reader labels.
-- A staff question announces enough to be navigable without giving away the answer. Note reading is inherently visual; document this limit.
+- A staff question announces enough to be navigable without giving away the answer: the staff says its clef and that it has a note, never which one. **Limit:** note reading is inherently visual, so a screen reader user can't answer it.
+- Each piano key has a spoken name with its octave; black keys give both names, such as "C sharp 4 or D flat 4".
 - Layouts must hold at large text sizes without clipping.
 
 ## Languages
