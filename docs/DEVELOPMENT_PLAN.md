@@ -21,7 +21,7 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 | 2 | Authentication | 1 | Done |
 | 3 | Data model and security rules | 2 | Done |
 | 4 | Piano and staff | 2 | Done |
-| 5 | Audio engine | 3 | Pending |
+| 5 | Audio engine | 3 | Done |
 | 6 | Note reading | 3 | Pending |
 | 7 | Intervals | 4 | Pending |
 | 8 | Chords | 4 | Pending |
@@ -92,7 +92,7 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 - **Tasks:** pitch model; notes, ledger lines, accidentals and stem direction; piano with black keys, pressed and highlight states, localized labels, screen-reader labels.
 - **Done when:** every note in the [Product](PRODUCT.md) ranges is placed correctly in both clefs; several keys can be pressed at once on the phone; keys are usable on a narrow screen.
 - **Tests:** pitch-to-staff positions, piano callbacks and multi-touch, labels in both languages.
-- **Status:** Done (2026-11-28), closed by the owner. `flutter analyze` clean, 129 tests passing, debug build; staff and one-octave piano checked on the phone with single taps. No result was reported for holding several keys or landscape on the phone; both are covered by widget tests. Recheck multi-touch in Phase 5 or 6.
+- **Status:** Done (2026-11-28), closed by the owner. `flutter analyze` clean, 129 tests passing, debug build; staff and one-octave piano checked on the phone with single taps. Afterward the owner confirmed that pressing several keys works on the phone. No result was reported for landscape there; widget tests cover it.
 
 ## Phase 5 — Audio engine
 
@@ -104,6 +104,7 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 - **Tasks:** choose and credit samples covering C2–C6, keeping app size reasonable; the pitch to play is chosen by the caller, not tied to the piano's displayed octave ([Product](PRODUCT.md)); preload; play a note, a sequence and a chord; stop on leaving or backgrounding; handle load failures.
 - **Done when:** on the phone, taps sound without noticeable delay, chords start together and nothing keeps playing after leaving.
 - **Tests:** note-to-sample mapping and playback sequencing with a fake engine.
+- **Status:** Done (2026-11-29). `flutter analyze` clean, 176 tests passing, debug and release builds (the release build predates the key release change). The owner checked on the phone: no noticeable delay, chord notes sounding together, the interval, silence after leaving, and sound quality. Afterward, at the owner's request, keys fade out on release; the owner hasn't listened to that change yet.
 
 ## Phase 6 — Note reading
 

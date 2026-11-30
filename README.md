@@ -2,7 +2,7 @@
 
 A Duolingo-style app for practicing **sight-reading** and **ear training**, built with Flutter and Firebase. Final project for a mobile development class, 100% AI-coded.
 
-> **Status (2026-11-28):** Phases 1–3 done: the app has email/password accounts, creates Firestore profiles and is protected by deployed security rules. Phase 4 (staff and piano, in a debug-only demo) is done. Other screens are placeholders; there is no Firestore data, audio or exercises yet. See the [development plan](docs/DEVELOPMENT_PLAN.md) for progress.
+> **Status (2026-11-28):** Phases 1–3 done: the app has email/password accounts, creates Firestore profiles and is protected by deployed security rules. Phase 4 (staff and piano, in a debug-only demo) is done. Phase 5 (piano audio) is done. Other screens are placeholders; there is no Firestore data, audio or exercises yet. See the [development plan](docs/DEVELOPMENT_PLAN.md) for progress.
 
 ## Planned features
 
@@ -21,19 +21,22 @@ A Duolingo-style app for practicing **sight-reading** and **ear training**, buil
 - [Inter](https://github.com/rsms/inter) font, SIL OFL 1.1 ([license](assets/fonts/Inter-LICENSE.txt))
 - [Bravura](https://github.com/steinbergmedia/bravura) music font © Steinberg Media Technologies GmbH, SIL OFL 1.1 ([license](assets/fonts/Bravura-LICENSE.txt))
 
+- Piano sounds: [Salamander Grand Piano V3](https://github.com/sfzinstruments/SalamanderGrandPiano) by Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), modified ([details](assets/audio/piano/CREDITS.md))
+- [flutter_soloud](https://pub.dev/packages/flutter_soloud) / SoLoud audio engine
+
 ## Stack
 
 | Area | In the project now | Planned |
 |---|---|---|
 | App | Flutter 3.50.1, Dart 3.14.0, `material_ui`, Riverpod, go_router, `gen-l10n`, `shared_preferences` | |
 | Backend | `firebase_core` 5.2.0, `firebase_auth` 7.1.0, `cloud_firestore` 7.2.0 | |
-| Audio | none | `flutter_soloud` |
+| Audio | `flutter_soloud` 5.4.0 | |
 
 Platform: Android only.
 
 ## Setup
 
-Requirements: Flutter 3.50.1 (the version in use), the Android SDK, and an Android phone or emulator. The Firebase CLI is needed to deploy rules and run the emulator.
+Requirements: Flutter 3.50.1 (the version in use), the Android SDK, and an Android phone or emulator. On Linux, `flutter test` also needs a C++ toolchain for the audio library (Fedora: `sudo dnf install clang llvm lld`). The Firebase CLI is needed to deploy rules and run the emulator.
 
 ```bash
 flutter pub get

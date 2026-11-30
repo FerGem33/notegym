@@ -38,6 +38,16 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.xl),
           const AccountSection(),
           const SizedBox(height: AppSpacing.lg),
+          TextButton(
+            onPressed: () => showLicensePage(
+              context: context,
+              applicationName: l10n.appName,
+              applicationLegalese: l10n.creditsPiano,
+              // Above the bottom navigation, with its own back button.
+              useRootNavigator: true,
+            ),
+            child: Text(l10n.creditsButton),
+          ),
           if (kDebugMode) ...[
             TextButton(
               onPressed: () => context.push(Routes.componentGallery),

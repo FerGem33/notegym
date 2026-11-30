@@ -376,4 +376,33 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get demoOctave => 'Octava del piano';
+
+  @override
+  String get creditsButton => 'Créditos y licencias';
+
+  @override
+  String get creditsPiano =>
+      'Sonidos de piano: Salamander Grand Piano V3 de Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0), con modificaciones.';
+
+  @override
+  String get audioErrorTitle => 'No se pudieron cargar los sonidos del piano';
+
+  @override
+  String get audioErrorMessage =>
+      'Inténtalo de nuevo. Si sigue fallando, cierra la app y vuelve a abrirla.';
+
+  @override
+  String get demoPlayNote => 'Tocar nota';
+
+  @override
+  String get demoPlayInterval => 'Tocar intervalo';
+
+  @override
+  String get demoPlayChord => 'Tocar acorde';
+
+  @override
+  String get demoStop => 'Detener';
+
+  @override
+  String get demoNoSound => 'No hay sonido para esta nota.';
 }

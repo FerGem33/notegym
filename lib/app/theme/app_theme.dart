@@ -125,6 +125,15 @@ abstract final class AppTheme {
           shape: buttonShape,
         ),
       ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.accent,
+          side: const BorderSide(color: AppColors.outline),
+          minimumSize: const Size.square(AppSizes.minTouchTarget),
+          textStyle: _textTheme.labelLarge,
+          shape: buttonShape,
+        ),
+      ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
           foregroundColor: AppColors.textSecondary,

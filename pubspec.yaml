@@ -19,6 +19,7 @@ dependencies:
   shared_preferences: ^2.5.6
   firebase_auth: ^7.1.0
   cloud_firestore: ^7.2.0
+  flutter_soloud: ^5.4.0
 
 dev_dependencies:
   flutter_test:
@@ -33,6 +34,8 @@ flutter:
   assets:
     - assets/fonts/Inter-LICENSE.txt
     - assets/fonts/Bravura-LICENSE.txt
+    # Piano samples with their credit and license.
+    - assets/audio/piano/
 
   fonts:
     # Music symbols (SMuFL). Unmodified: "Bravura" is a reserved font name.
@@ -47,3 +50,10 @@ flutter:
           weight: 600
         - asset: assets/fonts/Inter-Bold.ttf
           weight: 700
+
+hooks:
+  user_defines:
+    flutter_soloud:
+      # Without this, building downloads prebuilt Ogg/Opus/FLAC libraries from
+      # GitHub with no checksum. The app only needs WAV, which is built in.
+      no_xiph_libs: true

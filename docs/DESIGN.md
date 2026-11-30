@@ -63,6 +63,10 @@ Built in Phase 1, in `lib/core/widgets/`: primary button, text field, empty, err
 - **Key states:** pressed uses `primaryAction`; highlighted uses `accent` plus a dot, so it doesn't rely on color.
 - **Touch:** several fingers can hold keys; sliding doesn't play neighboring keys; each new press gives a light haptic.
 
+## Sound
+
+A key sounds as soon as it is touched and fades out when released, over 0.25 s, like a piano without the sustain pedal (owner's decision, 2026-11-29). A note lasts at least 0.5 s before fading, so quick and screen reader taps are heard; a held note dies away within the 3.5 s sample. The note, interval and chord buttons play in full. Sound stops when its screen is covered or left, including by a dialog, and when the app leaves the foreground. If sounds fail to load, the screen stays usable and offers to try again.
+
 ## Motion and feedback
 
 Short transitions (150–300 ms). Animate correct and wrong answers, XP gains and unlocks. Light haptics on key presses and answers. Reduce motion when the system asks for it.

@@ -1,4 +1,5 @@
 import 'package:final_proyect/app/app.dart';
+import 'package:final_proyect/core/credits.dart';
 import 'package:final_proyect/core/settings/language_store.dart';
 import 'package:final_proyect/core/settings/locale_controller.dart';
 import 'package:final_proyect/firebase_options.dart';
@@ -8,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerAssetLicenses();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   LanguageStore languageStore;

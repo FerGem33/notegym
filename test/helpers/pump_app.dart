@@ -1,5 +1,6 @@
 import 'package:final_proyect/app/app.dart';
 import 'package:final_proyect/app/router.dart';
+import 'package:final_proyect/core/audio/audio_providers.dart';
 import 'package:final_proyect/core/settings/language_store.dart';
 import 'package:final_proyect/core/settings/locale_controller.dart';
 import 'package:final_proyect/features/auth/presentation/auth_providers.dart';
@@ -11,6 +12,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
+import 'fake_audio_engine.dart';
 import 'fake_auth_repository.dart';
 import 'fake_profile_repository.dart';
 
@@ -27,6 +29,7 @@ Future<void> pumpApp(
   LanguageStore? store,
   FakeAuthRepository? auth,
   FakeProfileRepository? profiles,
+  FakeAudioEngine? audio,
   bool settle = true,
 }) async {
   final languageStore = store ?? await PreferencesLanguageStore.load();
@@ -37,6 +40,7 @@ Future<void> pumpApp(
       overrides: [
         languageStoreProvider.overrideWithValue(languageStore),
         authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository()),
+        audioEngineProvider.overrideWithValue(audio ?? FakeAudioEngine()),
         profileRepositoryProvider.overrideWithValue(
           profiles ?? FakeProfileRepository(),
         ),

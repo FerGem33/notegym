@@ -764,6 +764,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Piano octave'**
   String get demoOctave;
+
+  /// No description provided for @creditsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits and licenses'**
+  String get creditsButton;
+
+  /// No description provided for @creditsPiano.
+  ///
+  /// In en, this message translates to:
+  /// **'Piano sounds: Salamander Grand Piano V3 by Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0), modified.'**
+  String get creditsPiano;
+
+  /// No description provided for @audioErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the piano sounds'**
+  String get audioErrorTitle;
+
+  /// No description provided for @audioErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again. If it keeps failing, close the app and open it again.'**
+  String get audioErrorMessage;
+
+  /// No description provided for @demoPlayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Play note'**
+  String get demoPlayNote;
+
+  /// No description provided for @demoPlayInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Play interval'**
+  String get demoPlayInterval;
+
+  /// No description provided for @demoPlayChord.
+  ///
+  /// In en, this message translates to:
+  /// **'Play chord'**
+  String get demoPlayChord;
+
+  /// No description provided for @demoStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get demoStop;
+
+  /// No description provided for @demoNoSound.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s no sound for this note.'**
+  String get demoNoSound;
 }
 
 class _AppLocalizationsDelegate

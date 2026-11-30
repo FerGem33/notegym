@@ -41,6 +41,9 @@ Partial evidence for the Phase 12 audit. It doesn't close any row.
 | M9 | 3 | Firestore keeps its default offline cache, which can hold the user's own profile after sign-out. Review in Phase 12. Data error logs contain only the error kind. |
 | M2 | 4 | No new packages. Added Bravura (`assets/fonts/Bravura.otf`, unmodified, SHA-256 `cdf0f893…5f3b`) from its official repository under OFL 1.1, with the license bundled. |
 | M8 | 4 | The staff and piano demo route and button exist only when `kDebugMode` is true. Not yet checked in a release build. |
+| M2 | 5 | Added `flutter_soloud` 5.4.0. Its build hook, by default, downloads prebuilt Ogg/Opus/FLAC libraries from GitHub; no checksum check was found in `hook/build.dart`. Disabled with `no_xiph_libs: true`: after test, debug and release builds no prebuilt folder existed and the release APK held no Xiph libraries. Revisit if the setting changes. |
+| M2 | 5 | Piano samples: CC BY 3.0, checked in the source repository's `LICENSE` and `README.md` at commit `3382bf9`; credit in the app, README and `assets/audio/piano/CREDITS.md`. |
+| M6, M8 | 5 | Audio adds no permissions (release APK, `aapt2 dump permissions`: the same four as in Phase 2); no microphone access. |
 
 Known trade-off to review in Phase 12 (seen against the real Firebase project): Registration says when an email already has an account, because Phase 2 requires a clear duplicate message. So that screen can reveal whether an email is registered, even though Log in and Reset don't.
 

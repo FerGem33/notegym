@@ -188,5 +188,14 @@
       }
     }
   },
-  "demoOctave": "Piano octave"
+  "demoOctave": "Piano octave",
+  "creditsButton": "Credits and licenses",
+  "creditsPiano": "Piano sounds: Salamander Grand Piano V3 by Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0), modified.",
+  "audioErrorTitle": "Couldn't load the piano sounds",
+  "audioErrorMessage": "Try again. If it keeps failing, close the app and open it again.",
+  "demoPlayNote": "Play note",
+  "demoPlayInterval": "Play interval",
+  "demoPlayChord": "Play chord",
+  "demoStop": "Stop",
+  "demoNoSound": "There's no sound for this note."
 }

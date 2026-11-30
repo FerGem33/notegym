@@ -114,6 +114,22 @@ void main() {
     expect(find.byType(ProfileScreen), findsOneWidget);
   });
 
+  testWidgets('profile shows the credits and licenses', (tester) async {
+    useDeviceLocale(tester, 'es');
+    await pumpSignedIn(tester);
+    await tapText(tester, 'Perfil');
+
+    await tester.ensureVisible(find.text('Créditos y licencias'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Créditos y licencias'));
+    // The license list loads in the background.
+    await pumpFrames(tester);
+
+    expect(find.byType(LicensePage), findsOneWidget);
+    expect(find.textContaining('Alexander Holm'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+  });
+
   testWidgets('an unknown route offers a way back', (tester) async {
     useDeviceLocale(tester, 'en');
     await pumpSignedIn(tester);

@@ -110,5 +110,14 @@
   "demoUseFlats": "Escribir teclas negras como bemoles",
   "demoNoKeysHeld": "No hay teclas presionadas",
   "demoKeysHeld": "Teclas presionadas ({count}): {names}",
-  "demoOctave": "Octava del piano"
+  "demoOctave": "Octava del piano",
+  "creditsButton": "Créditos y licencias",
+  "creditsPiano": "Sonidos de piano: Salamander Grand Piano V3 de Alexander Holm, CC BY 3.0 (creativecommons.org/licenses/by/3.0), con modificaciones.",
+  "audioErrorTitle": "No se pudieron cargar los sonidos del piano",
+  "audioErrorMessage": "Inténtalo de nuevo. Si sigue fallando, cierra la app y vuelve a abrirla.",
+  "demoPlayNote": "Tocar nota",
+  "demoPlayInterval": "Tocar intervalo",
+  "demoPlayChord": "Tocar acorde",
+  "demoStop": "Detener",
+  "demoNoSound": "No hay sonido para esta nota."
 }

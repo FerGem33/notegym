@@ -27,6 +27,7 @@ Every exercise has: replay (ear exercises), immediate right or wrong feedback th
 | Chord training | Ear exercise | 8 |
 | Round results | Score, accuracy, XP earned | 6 |
 | Profile and stats | Progress, weak spots, language, log out, delete account | 10 |
+| Credits and licenses | Credit for the sounds and fonts, and package licenses; opened from Profile | 5 |
 | Friends and ranking | Friend code, requests, live weekly ranking | 10 |
 
 Flow: signed out → Login ⇄ Registration. Signed in → bottom navigation with **Learn**, **Ranking** and **Profile**. Exercises open full screen from Learn.

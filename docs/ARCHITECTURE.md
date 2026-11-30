@@ -1,6 +1,6 @@
 # Architecture
 
-> This describes the **planned** structure. So far: `app/`, `core/music/` (pitches and clefs), `core/settings/`, `core/widgets/`, `l10n/`, `core/domain/` and `core/data/` (data errors), a complete `features/auth/`, the `data/` and `domain/` of `features/profile/` and `features/progress/`, `firestore.rules`, `firebase-tests/` and placeholder screens in the unfinished features. No `core/audio/` folder exists yet.
+> This describes the **planned** structure. So far: `app/`, `core/music/` (pitches and clefs), `core/settings/`, `core/widgets/`, `l10n/`, `core/domain/` and `core/data/` (data errors), a complete `features/auth/`, the `data/` and `domain/` of `features/profile/` and `features/progress/`, `firestore.rules`, `firebase-tests/` and placeholder screens in the unfinished features. `core/audio/` holds the audio engine.
 
 ## Folders
 
@@ -45,7 +45,7 @@ Create a folder only when a phase needs it.
 | State | Riverpod | Handles Firestore streams and their loading and error states well |
 | Navigation | go_router | Central routes and a redirect based on sign-in state |
 | Localization | `gen-l10n` with ARB files | Flutter's own tool, type-safe |
-| Audio | `flutter_soloud` | Aimed at low-latency, overlapping playback for chords. Verify on the phone in Phase 5. |
+| Audio | `flutter_soloud`, WAV samples, built without the Xiph codecs | Low-latency, overlapping playback; see [Audio](#audio) |
 | Staff | `CustomPainter` | Full control; no notation library needed |
 | Piano | Custom widget tracking raw pointers | Reliable multi-touch |
 | Local settings | `shared_preferences` | Language only; nothing sensitive |
@@ -53,7 +53,7 @@ Create a folder only when a phase needs it.
 
 Added in Phase 1: `flutter_riverpod` 3.5.0, `go_router` 18.1.4 (built on `material_ui`), `shared_preferences` 2.5.6, `intl` 0.20.3 and `flutter_localizations`. `cupertino_icons` was removed because nothing used it.
 
-Phase 2 added `firebase_auth` 7.1.0 and Phase 3 `cloud_firestore` 7.2.0. Still to add, with a version published on pub.dev as of 2026-11-28 whose SDK limits fit this setup: `flutter_soloud` 5.4.0. Dependency resolution and builds are verified when each is added.
+Phase 2 added `firebase_auth` 7.1.0, Phase 3 `cloud_firestore` 7.2.0 and Phase 5 `flutter_soloud` 5.4.0. Dependency resolution and builds are verified when each is added.
 
 **Localization with `material_ui`:** pass `AppLocalizations.delegate` plus `material_ui`'s `GlobalMaterialLocalizations.delegates` to the app. Don't use the generated `AppLocalizations.localizationsDelegates`; it targets the Material library inside Flutter, so Material strings would stay in English. The generated files in `lib/l10n/` are rebuilt from the ARB files; don't edit them.
 
@@ -82,12 +82,26 @@ Signed-out users can reach only Login and Registration. Signed-in users are redi
 
 - `core/music/` is pure Dart. A `Pitch` is a written note (C♯4 and D♭4 differ); compare `midi` to ask whether two use the same key. `Pitch.code` (`Fs4`, `Bb2`) is the form used in reading skill IDs. `Clef` counts staff positions in steps from the bottom line.
 - Geometry is separate from drawing and testable: `StaffLayout` and `PianoLayout`. `StaffPainter` places Bravura glyphs by their baseline, with sizes in staff spaces (SMuFL: one em is four spaces).
-- `PianoKeyboard` reports `onKeyDown` and `onKeyUp` (black keys as sharps), tracks raw pointers and must not sit inside a scrollable. A screen reader tap sends both at once, so Phase 5 should let a note ring after release. Keys held when the widget is removed send no `onKeyUp`, so audio must also stop on leaving.
+- `PianoKeyboard` reports `onKeyDown` and `onKeyUp` (black keys as sharps), tracks raw pointers and must not sit inside a scrollable. A screen reader tap sends both at once; the audio's minimum note length keeps it audible. Keys held when the widget is removed send no `onKeyUp`, so audio also stops on leaving.
 - **Note reading (Phase 6):** the piano stays on one octave and any octave is accepted ([Product](PRODUCT.md)), so check answers with `midi % 12`, which also covers sharps, flats and spellings such as C♭. Skill IDs still use the written pitch. The sound to play comes from the written note's octave, not from `Pitch` as reported by the piano, so the audio engine must take the pitch to play as its own input.
 
 ## Audio
 
-Load samples before an exercise starts. A chord triggers several samples together. Stop playing sounds when leaving a screen or backgrounding the app. Record each sample's source, license and required credit in `assets/`, and show credits in the app if the license requires it.
+| File in `core/audio/` | Role |
+|---|---|
+| `audio_engine.dart` | Interface: load, play, play together, stop. Tests use a fake. |
+| `soloud_audio_engine.dart` | flutter_soloud: 48 kHz, 512-frame buffer, short fade on stop |
+| `piano_samples.dart` | Which recording and speed play each pitch from C2 to C6 |
+| `piano_player.dart` | Notes, sequences (800 ms apart) and chords; the caller chooses the pitch |
+| `piano_audio_scope.dart` | Wraps a screen: preloads, and silences it when covered, left or in the background |
+
+- **Using it:** wrap the screen in `PianoAudioScope` and call the `PianoPlayer` it provides. Play methods return false, and play nothing, if the screen isn't active or any pitch has no sample.
+- **Touched keys** use `press`, which returns a `PianoNote`; call its `release` on key up. It fades over 250 ms, no sooner than 500 ms after the press. Keep the note by the key that started it: its pitch can differ from the key's. `playNote`, sequences and chords ring in full.
+- **Chords** are prepared paused and unpaused as a voice group, which SoLoud does under one lock of the mixer, so the notes start in the same audio buffer.
+- **Delay:** all samples are decoded into memory first. While a piano screen is active the audio output stays open (SoLoud closes it after 500 ms of silence by default); after leaving it closes again to save battery.
+- **Leaving:** `ModalRoute.isCurrentOf` reports a covering screen or dialog but not going back, so the scope also watches the route's animation running backwards.
+- **Samples:** 17 recordings, one every three semitones, so no note is shifted more than one semitone; 16-bit mono WAV, 5.7 MB. Source, license and every change are in `assets/audio/piano/CREDITS.md`; `tool/piano_samples/` rebuilds them from the originals (needs Python with numpy, and ffmpeg). The license requires visible credit: Profile → Credits and licenses.
+- **No Xiph codecs** (`hooks.user_defines` in `pubspec.yaml`). With them, each build downloads prebuilt native libraries from GitHub without a checksum. The cost: Ogg, Opus and FLAC can't be loaded, so samples are larger WAV files. SoLoud itself is compiled from the package's source.
 
 ## Testing
 
@@ -98,4 +112,4 @@ Load samples before an exercise starts. A chord triggers several samples togethe
 | Rules | Allowed and denied Firestore access with the Firebase emulator (needs Java, Node and the Firebase CLI; no Docker): `cd firebase-tests && npm install && npm test` |
 | Manual | Real phone: audio delay, multi-touch, two-account real-time ranking, offline |
 
-Each phase must leave `flutter analyze` clean and `flutter test` passing.
+Each phase must leave `flutter analyze` clean and `flutter test` passing. `flutter test` also compiles flutter_soloud for the computer, so on Linux it needs `clang`, `llvm` and `lld` (Android builds use the NDK instead).
