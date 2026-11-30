@@ -195,12 +195,6 @@ abstract class AppLocalizations {
   /// **'Read notes on the staff'**
   String get noteReadingSummary;
 
-  /// No description provided for @noteReadingPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'You will see a note on the staff and answer on a piano.'**
-  String get noteReadingPlaceholder;
-
   /// No description provided for @intervalsTitle.
   ///
   /// In en, this message translates to:
@@ -248,12 +242,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Round results'**
   String get resultsTitle;
-
-  /// No description provided for @resultsPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Your score, accuracy and XP will appear after each round.'**
-  String get resultsPlaceholder;
 
   /// No description provided for @backToLearn.
   ///
@@ -818,6 +806,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There\'s no sound for this note.'**
   String get demoNoSound;
+
+  /// No description provided for @unitTreble.
+  ///
+  /// In en, this message translates to:
+  /// **'Treble clef'**
+  String get unitTreble;
+
+  /// No description provided for @unitBass.
+  ///
+  /// In en, this message translates to:
+  /// **'Bass clef'**
+  String get unitBass;
+
+  /// No description provided for @unitAccidentals.
+  ///
+  /// In en, this message translates to:
+  /// **'Accidentals'**
+  String get unitAccidentals;
+
+  /// No description provided for @unitCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get unitCompleted;
+
+  /// No description provided for @unitRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Passing rounds: {done} of {total}'**
+  String unitRounds(int done, int total);
+
+  /// No description provided for @readingChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what to practice'**
+  String get readingChoose;
+
+  /// No description provided for @readingRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds last {seconds} seconds. A round passes with {percent}% or more and at least {answers} answers.'**
+  String readingRules(int seconds, int percent, int answers);
+
+  /// No description provided for @readingTrebleSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes from C4 to A5'**
+  String get readingTrebleSummary;
+
+  /// No description provided for @readingBassSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes from E2 to C4'**
+  String get readingBassSummary;
+
+  /// No description provided for @readingAccidentalsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharps and flats in both clefs'**
+  String get readingAccidentalsSummary;
+
+  /// No description provided for @readingQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Which note is this?'**
+  String get readingQuestion;
+
+  /// No description provided for @readingScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score {score} · In a row {run}'**
+  String readingScore(int score, int run);
+
+  /// No description provided for @secondsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds, plural, =1{1 second left} other{{seconds} seconds left}}'**
+  String secondsLeft(int seconds);
+
+  /// No description provided for @answerCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct! It\'s {note}.'**
+  String answerCorrect(String note);
+
+  /// No description provided for @answerWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite. It was {note}.'**
+  String answerWrong(String note);
+
+  /// No description provided for @playWithoutSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Play without sound'**
+  String get playWithoutSound;
+
+  /// No description provided for @pausedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get pausedTitle;
+
+  /// No description provided for @resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resume;
+
+  /// No description provided for @quitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit this round?'**
+  String get quitTitle;
+
+  /// No description provided for @quitMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This round won\'t be saved.'**
+  String get quitMessage;
+
+  /// No description provided for @quitCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing'**
+  String get quitCancel;
+
+  /// No description provided for @quitConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit'**
+  String get quitConfirm;
+
+  /// No description provided for @totalXp.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP'**
+  String totalXp(int xp);
+
+  /// No description provided for @streakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1-day streak} other{{days}-day streak}}'**
+  String streakDays(int days);
+
+  /// No description provided for @dailyGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {xp} of {goal} XP'**
+  String dailyGoal(int xp, int goal);
+
+  /// No description provided for @weekXp.
+  ///
+  /// In en, this message translates to:
+  /// **'This week: {xp} XP'**
+  String weekXp(int xp);
+
+  /// No description provided for @progressErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your progress'**
+  String get progressErrorTitle;
+
+  /// No description provided for @progressErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still practice. Try again to see your progress.'**
+  String get progressErrorMessage;
+
+  /// No description provided for @progressMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No progress yet'**
+  String get progressMissingTitle;
+
+  /// No description provided for @progressMissingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile isn\'t ready. Check your connection and try again.'**
+  String get progressMissingMessage;
+
+  /// No description provided for @resultsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No results yet'**
+  String get resultsEmptyTitle;
+
+  /// No description provided for @resultsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a round to see your results.'**
+  String get resultsEmptyMessage;
+
+  /// No description provided for @resultsXp.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String resultsXp(int xp);
+
+  /// No description provided for @resultsBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes a {xp} XP accuracy bonus'**
+  String resultsBonus(int xp);
+
+  /// No description provided for @resultsXpCap.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP is the most one round can earn'**
+  String resultsXpCap(int xp);
+
+  /// No description provided for @resultsScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {answered} correct'**
+  String resultsScore(int correct, int answered);
+
+  /// No description provided for @resultsAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy: {percent}%'**
+  String resultsAccuracy(int percent);
+
+  /// No description provided for @resultsPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'This round passed.'**
+  String get resultsPassed;
+
+  /// No description provided for @resultsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit}: {status}'**
+  String resultsUnit(String unit, String status);
+
+  /// No description provided for @resultsNotPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'To count toward the unit, get {percent}% or more with at least {answers} answers.'**
+  String resultsNotPassed(int percent, int answers);
+
+  /// No description provided for @playAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get playAgain;
+
+  /// No description provided for @saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get saving;
+
+  /// No description provided for @saveSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress saved'**
+  String get saveSynced;
+
+  /// No description provided for @saveWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone. It will sync when you\'re online.'**
+  String get saveWaiting;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save this round.'**
+  String get saveFailed;
+
+  /// No description provided for @saveNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No answers, so nothing was saved.'**
+  String get saveNothing;
 }
 
 class _AppLocalizationsDelegate

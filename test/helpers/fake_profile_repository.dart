@@ -19,9 +19,18 @@ class FakeProfileRepository implements ProfileRepository {
     if (failure case final failure?) throw DataException(failure);
   }
 
-  @override
-  Stream<UserProfile?> watchUser(String uid) => Stream.value(null);
+  /// What the live streams deliver.
+  UserProfile? user;
+  PublicProfile? publicProfile;
+  bool watchFails = false;
 
   @override
-  Stream<PublicProfile?> watchPublicProfile(String uid) => Stream.value(null);
+  Stream<UserProfile?> watchUser(String uid) => watchFails
+      ? Stream.error(const DataException(DataFailure.unknown))
+      : Stream.value(user);
+
+  @override
+  Stream<PublicProfile?> watchPublicProfile(String uid) => watchFails
+      ? Stream.error(const DataException(DataFailure.unknown))
+      : Stream.value(publicProfile);
 }

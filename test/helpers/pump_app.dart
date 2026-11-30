@@ -1,10 +1,14 @@
+import 'dart:math';
+
 import 'package:final_proyect/app/app.dart';
 import 'package:final_proyect/app/router.dart';
 import 'package:final_proyect/core/audio/audio_providers.dart';
 import 'package:final_proyect/core/settings/language_store.dart';
 import 'package:final_proyect/core/settings/locale_controller.dart';
 import 'package:final_proyect/features/auth/presentation/auth_providers.dart';
+import 'package:final_proyect/features/note_reading/presentation/note_round_controller.dart';
 import 'package:final_proyect/features/profile/presentation/profile_providers.dart';
+import 'package:final_proyect/features/progress/presentation/progress_providers.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,6 +19,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 import 'fake_audio_engine.dart';
 import 'fake_auth_repository.dart';
 import 'fake_profile_repository.dart';
+import 'fake_progress_repository.dart';
 
 /// Gives the test empty device storage.
 void useEmptyPreferences() {
@@ -30,6 +35,8 @@ Future<void> pumpApp(
   FakeAuthRepository? auth,
   FakeProfileRepository? profiles,
   FakeAudioEngine? audio,
+  FakeProgressRepository? progress,
+  DateTime? now,
   bool settle = true,
 }) async {
   final languageStore = store ?? await PreferencesLanguageStore.load();
@@ -41,6 +48,13 @@ Future<void> pumpApp(
         languageStoreProvider.overrideWithValue(languageStore),
         authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository()),
         audioEngineProvider.overrideWithValue(audio ?? FakeAudioEngine()),
+        progressRepositoryProvider.overrideWithValue(
+          progress ?? FakeProgressRepository(),
+        ),
+        clockProvider.overrideWithValue(
+          () => now ?? DateTime(2026, 11, 28, 12),
+        ),
+        roundRandomProvider.overrideWithValue(Random(1)),
         profileRepositoryProvider.overrideWithValue(
           profiles ?? FakeProfileRepository(),
         ),

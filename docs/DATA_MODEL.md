@@ -1,6 +1,6 @@
 # Firestore data model
 
-> Phase 3 implemented the profile documents, skill stat reads and `firestore.rules`. The rules were deployed on 2026-11-28. Friendships and friend access arrive in Phase 10; progress writes in Phase 6. Field limits follow the defaults in [Product](PRODUCT.md).
+> Phase 3 implemented the profile documents, skill stat reads and `firestore.rules`. The rules were deployed on 2026-11-28. Phase 6 added progress writes. Friendships and friend access arrive in Phase 10. Field limits follow the defaults in [Product](PRODUCT.md).
 
 **Conventions:** every listed field is required unless marked optional. Dates are `YYYY-MM-DD` text, and empty text means never. Name length is counted in UTF-16 units, as the rules count it, so an emoji counts as 2.
 
@@ -80,6 +80,18 @@ The profile and code rules check each other as they will be after the write (`ge
 - Friendships: `where('members', arrayContains: uid)`.
 - Ranking: one listener on your public profile and one per accepted friend, sorted on the phone. A stale `weekId` counts as 0 XP. This avoids a query whose rules would need a friendship lookup for many documents at once.
 - Skill stats: read when Profile opens.
+
+## Saving a round
+
+One batch, so it applies completely or not at all (`planProgress` and `roundWrites`; Phases 7 and 8 reuse them):
+
+| Document | Change |
+|---|---|
+| `users/{uid}` | `totalXp` increment; `streakCount` and `lastPracticeDate` set; `dailyXp` increment on the same date, otherwise set; `unitProgress.{unit}` set when a passing round advances it |
+| `publicProfiles/{uid}` | `weeklyXp` increment in the same week, otherwise set with the new `weekId` |
+| `skillStats/{skillId}` | One merge per skill asked: `attempts`, `correct` and any `confusions` incremented; `updatedAt` server time |
+
+Whether to add or start over is decided from the phone's copy of the profile, which includes rounds not yet synced. A batch queues offline and syncs later, even after a restart; the results don't wait for it. If the server rejects it, nothing changes and the app offers to retry. A rejection can happen if another device changed the streak or counters while this one was offline. If the app has restarted before the server answers, a rejection isn't reported.
 
 ## Account lifecycle
 

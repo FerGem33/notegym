@@ -60,10 +60,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noteReadingSummary => 'Lee notas en el pentagrama';
 
   @override
-  String get noteReadingPlaceholder =>
-      'Verás una nota en el pentagrama y responderás en un piano.';
-
-  @override
   String get intervalsTitle => 'Intervalos';
 
   @override
@@ -88,10 +84,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resultsTitle => 'Resultados de la ronda';
-
-  @override
-  String get resultsPlaceholder =>
-      'Tu puntuación, precisión y XP aparecerán al terminar cada ronda.';
 
   @override
   String get backToLearn => 'Volver a Aprender';
@@ -405,4 +397,193 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get demoNoSound => 'No hay sonido para esta nota.';
+
+  @override
+  String get unitTreble => 'Clave de sol';
+
+  @override
+  String get unitBass => 'Clave de fa';
+
+  @override
+  String get unitAccidentals => 'Alteraciones';
+
+  @override
+  String get unitCompleted => 'Completada';
+
+  @override
+  String unitRounds(int done, int total) {
+    return 'Rondas aprobadas: $done de $total';
+  }
+
+  @override
+  String get readingChoose => 'Elige qué practicar';
+
+  @override
+  String readingRules(int seconds, int percent, int answers) {
+    return 'Cada ronda dura $seconds segundos. Se aprueba con $percent% o más y al menos $answers respuestas.';
+  }
+
+  @override
+  String get readingTrebleSummary => 'Notas de Do4 a La5';
+
+  @override
+  String get readingBassSummary => 'Notas de Mi2 a Do4';
+
+  @override
+  String get readingAccidentalsSummary =>
+      'Sostenidos y bemoles en ambas claves';
+
+  @override
+  String get readingQuestion => '¿Qué nota es?';
+
+  @override
+  String readingScore(int score, int run) {
+    return 'Aciertos $score · Seguidos $run';
+  }
+
+  @override
+  String secondsLeft(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: 'Quedan $seconds segundos',
+      one: 'Queda 1 segundo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String answerCorrect(String note) {
+    return '¡Correcto! Es $note.';
+  }
+
+  @override
+  String answerWrong(String note) {
+    return 'No es esa. Era $note.';
+  }
+
+  @override
+  String get playWithoutSound => 'Jugar sin sonido';
+
+  @override
+  String get pausedTitle => 'En pausa';
+
+  @override
+  String get resume => 'Continuar';
+
+  @override
+  String get quitTitle => '¿Salir de la ronda?';
+
+  @override
+  String get quitMessage => 'Esta ronda no se guardará.';
+
+  @override
+  String get quitCancel => 'Seguir jugando';
+
+  @override
+  String get quitConfirm => 'Salir';
+
+  @override
+  String totalXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String streakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Racha de $days días',
+      one: 'Racha de 1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyGoal(int xp, int goal) {
+    return 'Hoy: $xp de $goal XP';
+  }
+
+  @override
+  String weekXp(int xp) {
+    return 'Esta semana: $xp XP';
+  }
+
+  @override
+  String get progressErrorTitle => 'No se pudo cargar tu progreso';
+
+  @override
+  String get progressErrorMessage =>
+      'Aún puedes practicar. Reintenta para ver tu progreso.';
+
+  @override
+  String get progressMissingTitle => 'Aún no hay progreso';
+
+  @override
+  String get progressMissingMessage =>
+      'Tu perfil no está listo. Revisa tu conexión y reintenta.';
+
+  @override
+  String get resultsEmptyTitle => 'Aún no hay resultados';
+
+  @override
+  String get resultsEmptyMessage =>
+      'Termina una ronda para ver tus resultados.';
+
+  @override
+  String resultsXp(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String resultsBonus(int xp) {
+    return 'Incluye $xp XP de bono por precisión';
+  }
+
+  @override
+  String resultsXpCap(int xp) {
+    return '$xp XP es el máximo por ronda';
+  }
+
+  @override
+  String resultsScore(int correct, int answered) {
+    return 'Aciertos: $correct de $answered';
+  }
+
+  @override
+  String resultsAccuracy(int percent) {
+    return 'Precisión: $percent%';
+  }
+
+  @override
+  String get resultsPassed => 'Ronda aprobada.';
+
+  @override
+  String resultsUnit(String unit, String status) {
+    return '$unit: $status';
+  }
+
+  @override
+  String resultsNotPassed(int percent, int answers) {
+    return 'Para que cuente en la unidad, logra $percent% o más con al menos $answers respuestas.';
+  }
+
+  @override
+  String get playAgain => 'Jugar otra vez';
+
+  @override
+  String get saving => 'Guardando…';
+
+  @override
+  String get saveSynced => 'Progreso guardado';
+
+  @override
+  String get saveWaiting =>
+      'Guardado en este teléfono. Se sincronizará cuando tengas conexión.';
+
+  @override
+  String get saveFailed => 'No se pudo guardar esta ronda.';
+
+  @override
+  String get saveNothing => 'No hubo respuestas, así que no se guardó nada.';
 }

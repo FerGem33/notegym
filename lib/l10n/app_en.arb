@@ -16,7 +16,6 @@
   "learnSubtitle": "Choose a practice mode",
   "noteReadingTitle": "Note reading",
   "noteReadingSummary": "Read notes on the staff",
-  "noteReadingPlaceholder": "You will see a note on the staff and answer on a piano.",
   "intervalsTitle": "Intervals",
   "intervalsSummary": "Recognize intervals by ear",
   "intervalsPlaceholder": "You will hear two notes and name the interval.",
@@ -25,7 +24,6 @@
   "chordsPlaceholder": "You will hear a chord and name its quality.",
   "previewResults": "Preview results screen",
   "resultsTitle": "Round results",
-  "resultsPlaceholder": "Your score, accuracy and XP will appear after each round.",
   "backToLearn": "Back to Learn",
   "rankingTitle": "Friends and ranking",
   "rankingPlaceholder": "Your friends and the weekly ranking will appear here.",
@@ -197,5 +195,194 @@
   "demoPlayInterval": "Play interval",
   "demoPlayChord": "Play chord",
   "demoStop": "Stop",
-  "demoNoSound": "There's no sound for this note."
+  "demoNoSound": "There's no sound for this note.",
+  "unitTreble": "Treble clef",
+  "unitBass": "Bass clef",
+  "unitAccidentals": "Accidentals",
+  "unitCompleted": "Completed",
+  "unitRounds": "Passing rounds: {done} of {total}",
+  "@unitRounds": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "readingChoose": "Choose what to practice",
+  "readingRules": "Rounds last {seconds} seconds. A round passes with {percent}% or more and at least {answers} answers.",
+  "@readingRules": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      },
+      "answers": {
+        "type": "int"
+      }
+    }
+  },
+  "readingTrebleSummary": "Notes from C4 to A5",
+  "readingBassSummary": "Notes from E2 to C4",
+  "readingAccidentalsSummary": "Sharps and flats in both clefs",
+  "readingQuestion": "Which note is this?",
+  "readingScore": "Score {score} · In a row {run}",
+  "@readingScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "run": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsLeft": "{seconds, plural, =1{1 second left} other{{seconds} seconds left}}",
+  "@secondsLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "answerCorrect": "Correct! It's {note}.",
+  "@answerCorrect": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "answerWrong": "Not quite. It was {note}.",
+  "@answerWrong": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "playWithoutSound": "Play without sound",
+  "pausedTitle": "Paused",
+  "resume": "Resume",
+  "quitTitle": "Quit this round?",
+  "quitMessage": "This round won't be saved.",
+  "quitCancel": "Keep playing",
+  "quitConfirm": "Quit",
+  "totalXp": "{xp} XP",
+  "@totalXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "streakDays": "{days, plural, =1{1-day streak} other{{days}-day streak}}",
+  "@streakDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyGoal": "Today: {xp} of {goal} XP",
+  "@dailyGoal": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "weekXp": "This week: {xp} XP",
+  "@weekXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "progressErrorTitle": "Couldn't load your progress",
+  "progressErrorMessage": "You can still practice. Try again to see your progress.",
+  "progressMissingTitle": "No progress yet",
+  "progressMissingMessage": "Your profile isn't ready. Check your connection and try again.",
+  "resultsEmptyTitle": "No results yet",
+  "resultsEmptyMessage": "Finish a round to see your results.",
+  "resultsXp": "+{xp} XP",
+  "@resultsXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsBonus": "Includes a {xp} XP accuracy bonus",
+  "@resultsBonus": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsXpCap": "{xp} XP is the most one round can earn",
+  "@resultsXpCap": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsScore": "{correct} of {answered} correct",
+  "@resultsScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "answered": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsAccuracy": "Accuracy: {percent}%",
+  "@resultsAccuracy": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsPassed": "This round passed.",
+  "resultsUnit": "{unit}: {status}",
+  "@resultsUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsNotPassed": "To count toward the unit, get {percent}% or more with at least {answers} answers.",
+  "@resultsNotPassed": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "answers": {
+        "type": "int"
+      }
+    }
+  },
+  "playAgain": "Play again",
+  "saving": "Saving…",
+  "saveSynced": "Progress saved",
+  "saveWaiting": "Saved on this phone. It will sync when you're online.",
+  "saveFailed": "Couldn't save this round.",
+  "saveNothing": "No answers, so nothing was saved."
 }

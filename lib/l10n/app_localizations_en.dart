@@ -60,10 +60,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteReadingSummary => 'Read notes on the staff';
 
   @override
-  String get noteReadingPlaceholder =>
-      'You will see a note on the staff and answer on a piano.';
-
-  @override
   String get intervalsTitle => 'Intervals';
 
   @override
@@ -87,10 +83,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resultsTitle => 'Round results';
-
-  @override
-  String get resultsPlaceholder =>
-      'Your score, accuracy and XP will appear after each round.';
 
   @override
   String get backToLearn => 'Back to Learn';
@@ -405,4 +397,191 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoNoSound => 'There\'s no sound for this note.';
+
+  @override
+  String get unitTreble => 'Treble clef';
+
+  @override
+  String get unitBass => 'Bass clef';
+
+  @override
+  String get unitAccidentals => 'Accidentals';
+
+  @override
+  String get unitCompleted => 'Completed';
+
+  @override
+  String unitRounds(int done, int total) {
+    return 'Passing rounds: $done of $total';
+  }
+
+  @override
+  String get readingChoose => 'Choose what to practice';
+
+  @override
+  String readingRules(int seconds, int percent, int answers) {
+    return 'Rounds last $seconds seconds. A round passes with $percent% or more and at least $answers answers.';
+  }
+
+  @override
+  String get readingTrebleSummary => 'Notes from C4 to A5';
+
+  @override
+  String get readingBassSummary => 'Notes from E2 to C4';
+
+  @override
+  String get readingAccidentalsSummary => 'Sharps and flats in both clefs';
+
+  @override
+  String get readingQuestion => 'Which note is this?';
+
+  @override
+  String readingScore(int score, int run) {
+    return 'Score $score · In a row $run';
+  }
+
+  @override
+  String secondsLeft(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds left',
+      one: '1 second left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String answerCorrect(String note) {
+    return 'Correct! It\'s $note.';
+  }
+
+  @override
+  String answerWrong(String note) {
+    return 'Not quite. It was $note.';
+  }
+
+  @override
+  String get playWithoutSound => 'Play without sound';
+
+  @override
+  String get pausedTitle => 'Paused';
+
+  @override
+  String get resume => 'Resume';
+
+  @override
+  String get quitTitle => 'Quit this round?';
+
+  @override
+  String get quitMessage => 'This round won\'t be saved.';
+
+  @override
+  String get quitCancel => 'Keep playing';
+
+  @override
+  String get quitConfirm => 'Quit';
+
+  @override
+  String totalXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String streakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days-day streak',
+      one: '1-day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyGoal(int xp, int goal) {
+    return 'Today: $xp of $goal XP';
+  }
+
+  @override
+  String weekXp(int xp) {
+    return 'This week: $xp XP';
+  }
+
+  @override
+  String get progressErrorTitle => 'Couldn\'t load your progress';
+
+  @override
+  String get progressErrorMessage =>
+      'You can still practice. Try again to see your progress.';
+
+  @override
+  String get progressMissingTitle => 'No progress yet';
+
+  @override
+  String get progressMissingMessage =>
+      'Your profile isn\'t ready. Check your connection and try again.';
+
+  @override
+  String get resultsEmptyTitle => 'No results yet';
+
+  @override
+  String get resultsEmptyMessage => 'Finish a round to see your results.';
+
+  @override
+  String resultsXp(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String resultsBonus(int xp) {
+    return 'Includes a $xp XP accuracy bonus';
+  }
+
+  @override
+  String resultsXpCap(int xp) {
+    return '$xp XP is the most one round can earn';
+  }
+
+  @override
+  String resultsScore(int correct, int answered) {
+    return '$correct of $answered correct';
+  }
+
+  @override
+  String resultsAccuracy(int percent) {
+    return 'Accuracy: $percent%';
+  }
+
+  @override
+  String get resultsPassed => 'This round passed.';
+
+  @override
+  String resultsUnit(String unit, String status) {
+    return '$unit: $status';
+  }
+
+  @override
+  String resultsNotPassed(int percent, int answers) {
+    return 'To count toward the unit, get $percent% or more with at least $answers answers.';
+  }
+
+  @override
+  String get playAgain => 'Play again';
+
+  @override
+  String get saving => 'Saving…';
+
+  @override
+  String get saveSynced => 'Progress saved';
+
+  @override
+  String get saveWaiting =>
+      'Saved on this phone. It will sync when you\'re online.';
+
+  @override
+  String get saveFailed => 'Couldn\'t save this round.';
+
+  @override
+  String get saveNothing => 'No answers, so nothing was saved.';
 }

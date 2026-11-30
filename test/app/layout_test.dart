@@ -1,10 +1,18 @@
 import 'package:final_proyect/app/routes.dart';
+import 'package:final_proyect/core/domain/data_failure.dart';
+import 'package:final_proyect/core/widgets/piano/piano_keyboard.dart';
+import 'package:final_proyect/core/widgets/staff/staff_view.dart';
 import 'package:final_proyect/features/auth/domain/auth_failure.dart';
+import 'package:final_proyect/features/progress/domain/completed_round.dart';
+import 'package:final_proyect/features/progress/domain/unit_id.dart';
+import 'package:final_proyect/features/progress/presentation/progress_providers.dart';
 import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/fake_auth_repository.dart';
+import '../helpers/fake_profile_repository.dart';
+import '../helpers/fake_progress_repository.dart';
 import '../helpers/pump_app.dart';
 
 const _signedOutRoutes = [Routes.login, Routes.register, Routes.resetPassword];
@@ -12,6 +20,7 @@ const _signedOutRoutes = [Routes.login, Routes.register, Routes.resetPassword];
 const _signedInRoutes = [
   Routes.learn,
   Routes.noteReading,
+  '${Routes.noteReading}/unknown',
   Routes.intervals,
   Routes.chords,
   Routes.results,
@@ -59,7 +68,17 @@ void main() {
         addTearDown(tester.view.reset);
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         final auth = FakeAuthRepository();
-        await pumpApp(tester, auth: auth);
+        final progress = FakeProgressRepository();
+        // Real-looking values for the progress card.
+        final profiles = FakeProfileRepository()
+          ..user = emptyUser
+          ..publicProfile = emptyPublicProfile;
+        await pumpApp(
+          tester,
+          auth: auth,
+          profiles: profiles,
+          progress: progress,
+        );
 
         Future<void> visit(String route) async {
           routerOf(tester).go(route);
@@ -86,6 +105,46 @@ void main() {
         for (final route in _signedInRoutes) {
           await visit(route);
         }
+
+        // A running round with feedback on screen, then paused.
+        await visit(Routes.noteRound('accidentals'));
+        expect(find.byType(StaffView), findsOneWidget);
+        await tester.tapAt(
+          tester.getRect(find.byType(PianoKeyboard)).bottomLeft +
+              const Offset(8, -8),
+        );
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(tester.takeException(), isNull, reason: 'feedback');
+
+        await tester.tap(find.byType(CloseButton));
+        await pumpFrames(tester);
+        expect(tester.takeException(), isNull, reason: 'quit dialog');
+        await tester.tap(find.byType(TextButton).first);
+        await pumpFrames(tester);
+
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        await pumpFrames(tester);
+        expect(tester.takeException(), isNull, reason: 'paused');
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+
+        // Results with the longest save message and a retry button.
+        final results = containerOf(tester).read(lastRoundProvider.notifier);
+        progress.failure = DataFailure.network;
+        await results.finish(
+          CompletedRound(
+            unit: UnitId.accidentals,
+            answers: [
+              for (var i = 0; i < 120; i++)
+                const SkillAnswer('read_treble_Cs4', correct: true),
+            ],
+          ),
+          replayPath: Routes.noteRound('accidentals'),
+        );
+        await visit(Routes.results);
       });
     }
   }

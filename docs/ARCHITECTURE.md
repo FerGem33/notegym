@@ -85,6 +85,14 @@ Signed-out users can reach only Login and Registration. Signed-in users are redi
 - `PianoKeyboard` reports `onKeyDown` and `onKeyUp` (black keys as sharps), tracks raw pointers and must not sit inside a scrollable. A screen reader tap sends both at once; the audio's minimum note length keeps it audible. Keys held when the widget is removed send no `onKeyUp`, so audio also stops on leaving.
 - **Note reading (Phase 6):** the piano stays on one octave and any octave is accepted ([Product](PRODUCT.md)), so check answers with `midi % 12`, which also covers sharps, flats and spellings such as C♭. Skill IDs still use the written pitch. The sound to play comes from the written note's octave, not from `Pitch` as reported by the piano, so the audio engine must take the pitch to play as its own input.
 
+## Exercises and progress
+
+- `features/progress/` is shared by every exercise. An exercise builds a `CompletedRound` (its unit and one `SkillAnswer` per question) and calls `lastRoundProvider.notifier.finish(round, replayPath: …)`, then opens `Routes.results`. Scoring, XP, streak, dates, unit progress, skill stats, saving, retry and the results screen come with that.
+- `scoring.dart`, `progress_update.dart` and `progress_status.dart` are pure; the clock is `clockProvider`. Show stored streak, daily and weekly values only through `progress_status.dart`.
+- `ProgressRepository.saveRound` returns once the batch is queued, with a separate future for the server's answer. **Never await that future before showing results:** offline it doesn't complete.
+- `firebase-tests/fixtures/round_save.json` is a contract: a Dart test checks the app produces those writes, and the emulator tests apply them through the rules.
+- Note reading: `NoteRound` (`domain/`) is the state machine without timers; `NoteRoundController` runs its clock. Routes: `/learn/note-reading` chooses the content, `/learn/note-reading/{content}` plays it.
+
 ## Audio
 
 | File in `core/audio/` | Role |

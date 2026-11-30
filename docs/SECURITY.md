@@ -44,6 +44,9 @@ Partial evidence for the Phase 12 audit. It doesn't close any row.
 | M2 | 5 | Added `flutter_soloud` 5.4.0. Its build hook, by default, downloads prebuilt Ogg/Opus/FLAC libraries from GitHub; no checksum check was found in `hook/build.dart`. Disabled with `no_xiph_libs: true`: after test, debug and release builds no prebuilt folder existed and the release APK held no Xiph libraries. Revisit if the setting changes. |
 | M2 | 5 | Piano samples: CC BY 3.0, checked in the source repository's `LICENSE` and `README.md` at commit `3382bf9`; credit in the app, README and `assets/audio/piano/CREDITS.md`. |
 | M6, M8 | 5 | Audio adds no permissions (release APK, `aapt2 dump permissions`: the same four as in Phase 2); no microphone access. |
+| M3 | 6 | Round saving needed no rules change (`firestore.rules` unchanged since deployment). Emulator tests apply the app's writes (shared fixture), and check that another user is denied and that a rejected batch changes nothing. |
+| M4 | 6 | The app caps a round at 200 XP, matching the rules; a test shows 201 rejects the whole batch. XP is still calculated on the phone (known limit). |
+| M9 | 6 | Rounds waiting to sync are kept by Firestore's offline store; app code adds no storage of its own. |
 
 Known trade-off to review in Phase 12 (seen against the real Firebase project): Registration says when an email already has an account, because Phase 2 requires a clear duplicate message. So that screen can reveal whether an email is registered, even though Log in and Reset don't.
 

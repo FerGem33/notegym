@@ -22,7 +22,7 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 | 3 | Data model and security rules | 2 | Done |
 | 4 | Piano and staff | 2 | Done |
 | 5 | Audio engine | 3 | Done |
-| 6 | Note reading | 3 | Pending |
+| 6 | Note reading | 3 | Done |
 | 7 | Intervals | 4 | Pending |
 | 8 | Chords | 4 | Pending |
 | 9 | Home and progression | 5 | Pending |
@@ -117,6 +117,7 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 - **Tasks:** question generator without immediate repeats; 60-second timer that pauses when backgrounded; feedback; results; shared saving of XP, weekly XP, daily XP, streak, unit progress and skill stats. Phases 7 and 8 reuse it.
 - **Done when:** the sound matches the written note's octave; a full round works for each content type; quitting saves nothing; results persist after a restart; an offline round syncs later.
 - **Tests:** generator, scoring, XP, streak dates, week change, exercise states.
+- **Status:** Done (2026-11-29). `flutter analyze` clean, 238 app tests and 91 emulator rules tests passing, debug build. The deployed rules accept the app's round writes unchanged. The owner ran the listed checks on the phone and in the console (the three contents, sound, quitting, pause, restart, offline sync, stored documents, Spanish and landscape) and reported that everything works.
 
 ## Phase 7 — Intervals
 

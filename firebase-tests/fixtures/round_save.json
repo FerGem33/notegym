@@ -1,0 +1,76 @@
+{
+  "firstRound": [
+    {
+      "path": "users/alice",
+      "merge": false,
+      "data": {
+        "totalXp": { "$increment": 30 },
+        "streakCount": 1,
+        "lastPracticeDate": "2026-11-28",
+        "dailyDate": "2026-11-28",
+        "dailyXp": 30,
+        "unitProgress.treble": 1
+      }
+    },
+    {
+      "path": "publicProfiles/alice",
+      "merge": false,
+      "data": { "weekId": "2026-W48", "weeklyXp": { "$increment": 30 } }
+    },
+    {
+      "path": "users/alice/skillStats/read_treble_C4",
+      "merge": true,
+      "data": {
+        "attempts": { "$increment": 6 },
+        "correct": { "$increment": 5 },
+        "updatedAt": "$serverTimestamp"
+      }
+    },
+    {
+      "path": "users/alice/skillStats/read_treble_Fs4",
+      "merge": true,
+      "data": {
+        "attempts": { "$increment": 5 },
+        "correct": { "$increment": 5 },
+        "updatedAt": "$serverTimestamp"
+      }
+    }
+  ],
+  "sameDayRound": [
+    {
+      "path": "users/alice",
+      "merge": false,
+      "data": {
+        "totalXp": { "$increment": 2 },
+        "streakCount": 1,
+        "lastPracticeDate": "2026-11-28",
+        "dailyDate": "2026-11-28",
+        "dailyXp": { "$increment": 2 }
+      }
+    },
+    {
+      "path": "publicProfiles/alice",
+      "merge": false,
+      "data": { "weekId": "2026-W48", "weeklyXp": { "$increment": 2 } }
+    },
+    {
+      "path": "users/alice/skillStats/read_treble_C4",
+      "merge": true,
+      "data": {
+        "attempts": { "$increment": 2 },
+        "correct": { "$increment": 1 },
+        "updatedAt": "$serverTimestamp"
+      }
+    },
+    {
+      "path": "users/alice/skillStats/interval_m3",
+      "merge": true,
+      "data": {
+        "attempts": { "$increment": 3 },
+        "correct": { "$increment": 0 },
+        "confusions": { "M3": { "$increment": 2 }, "P4": { "$increment": 1 } },
+        "updatedAt": "$serverTimestamp"
+      }
+    }
+  ]
+}

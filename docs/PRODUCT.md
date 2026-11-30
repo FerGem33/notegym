@@ -38,11 +38,20 @@ Flow: signed out → Login ⇄ Registration. Signed in → bottom navigation wit
 - The right note in any octave is correct. The exercise trains note names, not octaves.
 - With sound, a pressed key must be heard in the octave of the note written on the staff, whatever octave the piano represents.
 
+**Note reading rounds** (built in Phase 6; the values are *defaults*):
+
+- Contents: **Treble clef** (C4–A5) and **Bass clef** (E2–C4) ask natural notes. **Accidentals** asks sharps and flats on black keys in both clefs; E♯, B♯, C♭ and F♭ aren't asked.
+- The same key on the same clef is never asked twice in a row.
+- Only the first key pressed for each note counts. Feedback stays 0.6 s after a right answer and 1.6 s after a mistake, while the clock runs.
+- Leaving the app pauses the clock and hides the note until the player taps Resume. Quitting asks first and pauses meanwhile.
+- If the sounds can't load, the player can retry or play without sound.
+- No content is locked yet; Phase 9 adds the unlocks.
+
 ## Progression
 
-- **XP** *(default)*: 2 per correct answer; +10 for a round with at least 80% accuracy and 10 or more answers; +40 once a day for the daily challenge. Mockup values are illustrative.
+- **XP** *(default)*: 2 per correct answer; +10 for a round with at least 80% accuracy and 10 or more answers; +40 once a day for the daily challenge. One round earns at most 200, the most the security rules accept in one write. Mockup values are illustrative.
 - **Daily goal** *(default)*: 50 XP.
-- **Streak:** consecutive days, by the phone's local date, with at least one completed round. A quit round doesn't count. Missing a day resets it.
+- **Streak:** consecutive days, by the phone's local date, with at least one completed round. A quit round doesn't count, nor does a round without any answer: neither saves anything. Missing a day resets it.
 - **Lesson path:** Treble clef → Bass clef → Accidentals → Intervals → Chords. A unit is completed after 3 rounds with at least 80% accuracy and 10 or more answers *(default)*, which unlocks the next one.
 - **Daily challenge:** 20 notes in 60 seconds, generated from the date, using only unlocked reading content.
 - **Weekly ranking:** XP earned in the current week (UTC, ISO week) among you and your accepted friends.

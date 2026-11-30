@@ -69,6 +69,8 @@ A key sounds as soon as it is touched and fades out when released, over 0.25 s, 
 
 ## Motion and feedback
 
+Note reading shows each answer with an icon, text, the note's color and the right key highlighted, plus a stronger vibration for mistakes. The XP on the results screen counts up. Both skip animation when the system asks.
+
 Short transitions (150–300 ms). Animate correct and wrong answers, XP gains and unlocks. Light haptics on key presses and answers. Reduce motion when the system asks for it.
 
 ## Accessibility

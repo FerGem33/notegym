@@ -1,35 +1,215 @@
 import 'package:final_proyect/app/routes.dart';
+import 'package:final_proyect/app/theme/app_colors.dart';
 import 'package:final_proyect/app/theme/app_dimens.dart';
 import 'package:final_proyect/core/l10n_extension.dart';
-import 'package:final_proyect/core/widgets/placeholder_view.dart';
 import 'package:final_proyect/core/widgets/primary_button.dart';
 import 'package:final_proyect/core/widgets/screen_body.dart';
+import 'package:final_proyect/core/widgets/state_views.dart';
+import 'package:final_proyect/features/progress/domain/scoring.dart';
+import 'package:final_proyect/features/progress/presentation/progress_providers.dart';
+import 'package:final_proyect/features/progress/presentation/unit_labels.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Placeholder. Phase 6 shows real round results.
-class ResultsScreen extends StatelessWidget {
+/// Score, accuracy and XP of the last round, for every exercise.
+class ResultsScreen extends ConsumerWidget {
   const ResultsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final last = ref.watch(lastRoundProvider);
+    final backButton = TextButton(
+      onPressed: () => context.go(Routes.learn),
+      child: Text(l10n.backToLearn),
+    );
+
+    if (last == null) {
+      return Scaffold(
+        body: ScreenBody(
+          centered: true,
+          children: [
+            EmptyView(
+              title: l10n.resultsEmptyTitle,
+              message: l10n.resultsEmptyMessage,
+              icon: Icons.emoji_events_outlined,
+            ),
+            backButton,
+          ],
+        ),
+      );
+    }
+
+    final textTheme = Theme.of(context).textTheme;
+    final round = last.round;
+    const gap = SizedBox(height: AppSpacing.lg);
+    final capped = round.xp == Scoring.maxXpPerRound;
+
     return Scaffold(
       body: ScreenBody(
         centered: true,
         children: [
-          PlaceholderView(
-            title: l10n.resultsTitle,
-            message: l10n.resultsPlaceholder,
-            icon: Icons.emoji_events_outlined,
+          const Icon(
+            Icons.emoji_events,
+            size: AppSizes.largeIcon,
+            color: AppColors.accent,
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            l10n.resultsTitle,
+            style: textTheme.headlineSmall,
+            textAlign: TextAlign.center,
+          ),
+          gap,
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.xl),
+              child: Column(
+                children: [
+                  _XpCounter(xp: round.xp),
+                  if (round.bonus > 0)
+                    Text(
+                      l10n.resultsBonus(round.bonus),
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: AppColors.accent,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  if (capped)
+                    Text(
+                      l10n.resultsXpCap(Scoring.maxXpPerRound),
+                      style: textTheme.bodySmall,
+                      textAlign: TextAlign.center,
+                    ),
+                  gap,
+                  Text(
+                    l10n.resultsScore(round.correct, round.answered),
+                    style: textTheme.titleMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                  Text(
+                    l10n.resultsAccuracy(round.accuracyPercent),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          gap,
+          Text(
+            !round.passes
+                ? l10n.resultsNotPassed(
+                    Scoring.passingPercent,
+                    Scoring.passingAnswers,
+                  )
+                : last.unitRounds == null
+                ? l10n.resultsPassed
+                : l10n.resultsUnit(
+                    l10n.unitName(round.unit),
+                    l10n.unitStatus(last.unitRounds!),
+                  ),
+            textAlign: TextAlign.center,
+          ),
+          gap,
+          _SaveStatusView(
+            status: last.status,
+            onRetry: ref.read(lastRoundProvider.notifier).retry,
+          ),
+          const SizedBox(height: AppSpacing.xl),
           PrimaryButton(
-            label: l10n.backToLearn,
-            onPressed: () => context.go(Routes.learn),
+            label: l10n.playAgain,
+            onPressed: () => context.pushReplacement(last.replayPath),
           ),
+          const SizedBox(height: AppSpacing.sm),
+          backButton,
         ],
       ),
+    );
+  }
+}
+
+/// Counts up to the XP earned, unless animations are turned off.
+class _XpCounter extends StatelessWidget {
+  const _XpCounter({required this.xp});
+
+  final int xp;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Semantics(
+      label: l10n.resultsXp(xp),
+      excludeSemantics: true,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: xp.toDouble()),
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 300),
+        builder: (context, value, _) => Text(
+          l10n.resultsXp(value.round()),
+          style: Theme.of(context).textTheme.displaySmall
+              ?.copyWith(color: AppColors.accent),
+          textAlign: TextAlign.center,
+        ),
+      ),
+    );
+  }
+}
+
+class _SaveStatusView extends StatelessWidget {
+  const _SaveStatusView({required this.status, required this.onRetry});
+
+  final SaveStatus status;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final (icon, color, text) = switch (status) {
+      SaveStatus.nothingToSave => (
+        Icons.info_outline,
+        AppColors.textSecondary,
+        l10n.saveNothing,
+      ),
+      SaveStatus.saving => (Icons.sync, AppColors.textSecondary, l10n.saving),
+      SaveStatus.waitingForServer => (
+        Icons.cloud_upload_outlined,
+        AppColors.accent,
+        l10n.saveWaiting,
+      ),
+      SaveStatus.synced => (
+        Icons.cloud_done_outlined,
+        AppColors.success,
+        l10n.saveSynced,
+      ),
+      SaveStatus.failed => (
+        Icons.error_outline,
+        AppColors.error,
+        l10n.saveFailed,
+      ),
+    };
+    return Column(
+      children: [
+        Semantics(
+          container: true,
+          liveRegion: true,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: color),
+              const SizedBox(width: AppSpacing.sm),
+              Flexible(child: Text(text)),
+            ],
+          ),
+        ),
+        if (status == SaveStatus.failed)
+          TextButton.icon(
+            onPressed: onRetry,
+            icon: const Icon(Icons.refresh),
+            label: Text(l10n.retry),
+          ),
+      ],
     );
   }
 }

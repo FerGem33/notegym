@@ -12,7 +12,9 @@ import 'package:final_proyect/features/chords/presentation/chords_screen.dart';
 import 'package:final_proyect/features/friends/presentation/ranking_screen.dart';
 import 'package:final_proyect/features/home/presentation/home_screen.dart';
 import 'package:final_proyect/features/intervals/presentation/intervals_screen.dart';
+import 'package:final_proyect/features/note_reading/domain/reading_content.dart';
 import 'package:final_proyect/features/note_reading/presentation/note_reading_screen.dart';
+import 'package:final_proyect/features/note_reading/presentation/note_round_screen.dart';
 import 'package:final_proyect/features/profile/presentation/component_gallery_screen.dart';
 import 'package:final_proyect/features/profile/presentation/profile_screen.dart';
 import 'package:final_proyect/features/progress/presentation/results_screen.dart';
@@ -52,10 +54,15 @@ GoRouter createRouter({
   final rootKey = GlobalKey<NavigatorState>();
 
   // Full screen, above the bottom navigation.
-  GoRoute fullScreen(String path, Widget screen) => GoRoute(
+  GoRoute fullScreen(
+    String path,
+    Widget screen, {
+    List<RouteBase> routes = const [],
+  }) => GoRoute(
     path: _child(path),
     parentNavigatorKey: rootKey,
     builder: (context, state) => screen,
+    routes: routes,
   );
 
   return GoRouter(
@@ -93,7 +100,27 @@ GoRouter createRouter({
                 path: Routes.learn,
                 builder: (context, state) => const HomeScreen(),
                 routes: [
-                  fullScreen(Routes.noteReading, const NoteReadingScreen()),
+                  fullScreen(
+                    Routes.noteReading,
+                    const NoteReadingScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':content',
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) {
+                          final content = ReadingContent.values
+                              .asNameMap()[state.pathParameters['content']];
+                          return content == null
+                              ? const NotFoundScreen()
+                              : NoteRoundScreen(
+                                  // A new round for each visit.
+                                  key: state.pageKey,
+                                  content: content,
+                                );
+                        },
+                      ),
+                    ],
+                  ),
                   fullScreen(Routes.intervals, const IntervalsScreen()),
                   fullScreen(Routes.chords, const ChordsScreen()),
                   fullScreen(Routes.results, const ResultsScreen()),
