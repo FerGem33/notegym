@@ -15,6 +15,7 @@ import 'package:final_proyect/features/home/presentation/daily_challenge_screen.
 import 'package:final_proyect/features/home/presentation/home_screen.dart';
 import 'package:final_proyect/features/intervals/presentation/interval_round_screen.dart';
 import 'package:final_proyect/features/intervals/presentation/intervals_screen.dart';
+import 'package:final_proyect/features/melody/presentation/melody_screen.dart';
 import 'package:final_proyect/features/note_reading/domain/reading_content.dart';
 import 'package:final_proyect/features/note_reading/presentation/note_reading_screen.dart';
 import 'package:final_proyect/features/note_reading/presentation/note_round_screen.dart';
@@ -184,6 +185,8 @@ GoRouter createRouter({
                       ),
                     ],
                   ),
+                  // Not a unit, so it has no gate.
+                  fullScreen(Routes.melody, const MelodyScreen()),
                   GoRoute(
                     path: _child(Routes.dailyChallenge),
                     parentNavigatorKey: rootKey,

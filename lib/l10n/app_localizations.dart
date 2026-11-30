@@ -1664,6 +1664,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account was deleted.'**
   String get accountDeleted;
+
+  /// No description provided for @freePracticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free practice'**
+  String get freePracticeTitle;
+
+  /// No description provided for @melodyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Melody'**
+  String get melodyTitle;
+
+  /// No description provided for @melodyCardSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and play a real piece. Always open; no XP.'**
+  String get melodyCardSummary;
+
+  /// No description provided for @pieceOdeToJoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ode to Joy'**
+  String get pieceOdeToJoy;
+
+  /// No description provided for @pieceOdeToJoyCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Ludwig van Beethoven · simple version'**
+  String get pieceOdeToJoyCredit;
+
+  /// No description provided for @melodyListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get melodyListen;
+
+  /// No description provided for @melodyStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get melodyStop;
+
+  /// No description provided for @melodyListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get melodyListening;
+
+  /// No description provided for @melodyPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the marked note. Take your time.'**
+  String get melodyPrompt;
+
+  /// No description provided for @melodyStaffLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Treble clef music, line {number} of {total}'**
+  String melodyStaffLine(int number, int total);
+
+  /// No description provided for @melodyStaffCurrentLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Treble clef music, line {number} of {total}, with the marked note'**
+  String melodyStaffCurrentLine(int number, int total);
+
+  /// No description provided for @melodyQuitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this piece?'**
+  String get melodyQuitTitle;
+
+  /// No description provided for @melodyQuitMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next time you\'ll start from the beginning.'**
+  String get melodyQuitMessage;
+
+  /// No description provided for @melodyDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Piece finished'**
+  String get melodyDoneTitle;
+
+  /// No description provided for @melodyFirstTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Right on the first try: {correct} of {total} notes'**
+  String melodyFirstTry(int correct, int total);
+
+  /// No description provided for @melodyMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No mistakes} =1{1 mistake} other{{count} mistakes}}'**
+  String melodyMistakes(int count);
+
+  /// No description provided for @melodyNothingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'This is free practice: nothing is saved and it doesn\'t count for your streak.'**
+  String get melodyNothingSaved;
 }
 
 class _AppLocalizationsDelegate

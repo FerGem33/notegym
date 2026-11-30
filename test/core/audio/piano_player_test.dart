@@ -256,4 +256,88 @@ void main() {
     player.detach('second');
     expect(engine.log.where((entry) => entry == 'close'), hasLength(1));
   });
+
+  group('timed playback', () {
+    const millisecond = Duration(milliseconds: 1);
+    final notes = [
+      (pitch: _c4, start: Duration.zero, length: _second),
+      (pitch: _e4, start: _second, length: _second * 2),
+      // The same pitch again must be struck again.
+      (pitch: _e4, start: _second * 3, length: _second),
+    ];
+
+    testWidgets('each note starts and ends at its own time', (tester) async {
+      final (engine, player) = _attached();
+      final heard = <int>[];
+      var ends = 0;
+
+      expect(
+        player.playTimed(notes, onNote: heard.add, onEnd: () => ends++),
+        isTrue,
+      );
+      expect(heard, [0]);
+      expect(engine.sounds, ['stop', 'play']);
+
+      await tester.pump(_second - millisecond);
+      expect(engine.plays, hasLength(1));
+      await tester.pump(millisecond);
+      expect(heard, [0, 1]);
+      expect(engine.fades, [0]);
+
+      await tester.pump(_second * 2);
+      expect(heard, [0, 1, 2]);
+      expect(engine.fades, [0, 1]);
+      expect(ends, 0);
+
+      await tester.pump(_second);
+      expect(engine.fades, [0, 1, 2]);
+      expect(ends, 1);
+      expect(engine.fadeTimes, {PianoPlayer.timedFade});
+      // Stopping afterwards doesn't report the end again.
+      player.stop();
+      expect(ends, 1);
+    });
+
+    testWidgets('stopping reports the end once and plays no more', (
+      tester,
+    ) async {
+      final (engine, player) = _attached();
+      var ends = 0;
+      player.playTimed(notes, onEnd: () => ends++);
+
+      player.stop();
+      player.stop();
+      await tester.pump(_second * 5);
+
+      expect(ends, 1);
+      expect(engine.plays, hasLength(1));
+    });
+
+    testWidgets('leaving the screen stops it', (tester) async {
+      final (engine, player) = _attached();
+      var ends = 0;
+      player.playTimed(notes, onEnd: () => ends++);
+
+      player.detach('screen');
+      await tester.pump(_second * 5);
+
+      expect(ends, 1);
+      expect(engine.plays, hasLength(1));
+    });
+
+    testWidgets('does nothing off screen or without every sample', (
+      tester,
+    ) async {
+      final (engine, player) = _attached();
+      expect(
+        player.playTimed([
+          (pitch: _tooHigh, start: Duration.zero, length: _second),
+        ]),
+        isFalse,
+      );
+      player.detach('screen');
+      expect(player.playTimed(notes), isFalse);
+      expect(engine.plays, isEmpty);
+    });
+  });
 }

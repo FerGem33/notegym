@@ -260,5 +260,22 @@
   "deleteAccountProgress": "Eliminando tu cuenta. No cierres la app.",
   "deleteAccountWrongPassword": "Contraseña incorrecta.",
   "deleteAccountPartial": "No se terminó de eliminar y puede que ya se hayan borrado algunos datos. Revisa tu conexión e inténtalo de nuevo.",
-  "accountDeleted": "Tu cuenta se eliminó."
+  "accountDeleted": "Tu cuenta se eliminó.",
+  "freePracticeTitle": "Práctica libre",
+  "melodyTitle": "Melodía",
+  "melodyCardSummary": "Lee y toca una pieza real. Siempre abierto; no da XP.",
+  "pieceOdeToJoy": "Himno a la alegría",
+  "pieceOdeToJoyCredit": "Ludwig van Beethoven · versión sencilla",
+  "melodyListen": "Escuchar",
+  "melodyStop": "Detener",
+  "melodyListening": "Escuchando…",
+  "melodyPrompt": "Toca la nota marcada. Sin prisa.",
+  "melodyStaffLine": "Música en clave de sol, línea {number} de {total}",
+  "melodyStaffCurrentLine": "Música en clave de sol, línea {number} de {total}, con la nota marcada",
+  "melodyQuitTitle": "¿Salir de esta pieza?",
+  "melodyQuitMessage": "La próxima vez empezarás desde el principio.",
+  "melodyDoneTitle": "Pieza terminada",
+  "melodyFirstTry": "Acertadas a la primera: {correct} de {total} notas",
+  "melodyMistakes": "{count, plural, =0{Sin errores} =1{1 error} other{{count} errores}}",
+  "melodyNothingSaved": "Es práctica libre: no se guarda nada ni cuenta para tu racha."
 }

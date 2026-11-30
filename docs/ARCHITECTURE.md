@@ -131,6 +131,14 @@ Signed-out users can reach only Login and Registration. Signed-in users are redi
 - **Samples:** 17 recordings, one every three semitones, so no note is shifted more than one semitone; 16-bit mono WAV, 5.7 MB. Source, license and every change are in `assets/audio/piano/CREDITS.md`; `tool/piano_samples/` rebuilds them from the originals (needs Python with numpy, and ffmpeg). The license requires visible credit: Profile → Credits and licenses.
 - **No Xiph codecs** (`hooks.user_defines` in `pubspec.yaml`). With them, each build downloads prebuilt native libraries from GitHub without a checksum. The cost: Ogg, Opus and FLAC can't be loaded, so samples are larger WAV files. SoLoud itself is compiled from the package's source.
 
+## Melody practice
+
+- `core/music/melody.dart` (pure Dart): `Melody` is bars of `MelodyNote`s; `timeline` gives each note's start and length at its tempo. 4/4 only, without rests or ties.
+- `PianoPlayer.playTimed` plays a timeline, fading each note at its end. `onEnd` runs once whether it finishes or is stopped, also by `detach`, which can happen during a build, so the screen defers its `setState`. Interval and chord playback are unchanged.
+- `core/widgets/staff/`: `MelodyStaffLayout` places lines and notes (testable), `MelodyStaffLineView` draws one line. The one-note `StaffView` is separate and unchanged.
+- `features/melody/`: the bundled catalog and `MelodyPractice` (domain), and the screen. Route `/learn/melody`, with no `UnitGate`. It uses no repository: nothing is read or saved.
+- A new piece needs a catalog entry, its names in `melody_labels.dart` (which only knows the one piece) and a row in [Melodies](MELODIES.md).
+
 ## Shared polish
 
 - `app/theme/app_motion.dart`: use `AppMotion.of(context, …)` for any new animation, so reduced motion is respected. `core/widgets/appear.dart` and `progress_bar.dart` already do.

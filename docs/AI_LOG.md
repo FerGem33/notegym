@@ -176,3 +176,31 @@ Record of how the project is built with AI (requirement: IA 100%). Tool: Claude 
 - **Not tested:** launcher and themed icon on the phone, the splash on Android 7–11, haptics and animations by hand, TalkBack, real airplane mode, large text on the phone, other screens or Spanish on the phone, installing the release APK. Rules tests weren't run, since rules didn't change.
 - **Noticed, not changed:** the release build warns that fonts for `cupertino_icons` weren't found; the AI didn't trace what references them.
 - **Owner's approval (2026-11-30):** the AI's report listed six phone checks (launcher and themed icon; haptics and animations, also with animations removed; the unlock animation; every screen in both languages with large text; airplane mode; TalkBack) and the decisions to review (title text limit, removed gallery). The owner answered "Todo aprobado". No detail per check; the AI didn't observe them. Phase 11 marked Done; docs only, no code changes, nothing committed. The release APK still hasn't been installed.
+
+## 2026-11-30 — Planning Phase 11B: melody practice
+
+- **Prompts (exact):** "Me gustaría hacer un agregar un modo de práctica: Melodía (este es libre, no se tiene que desbloqear) / Básicamente es un modo de lectura pero leyendo una pieza real, podemos incluir un catalogo con unas cuantas piezas guardadas en la db (quizas). Qué piensas?" (two lines), then "Bien. Podemos meter las melodías de Ocarina of Time?" and "Está bien".
+- **Advice given:** bundle the catalog instead of using Firestore; no timer, XP or saving; treble only; rhythm not graded; a multi-note staff is the main work. Against the Ocarina of Time melodies (no license; not legal advice), with public domain pieces and originals instead.
+- **Decision:** the AI took "Está bien" as approval of all of it, including the mix of pieces.
+- **Changed:** docs only (Phase 11B in the plan, rules in Product). No code. Nothing committed.
+
+## 2026-11-30 — Phase 11B, step 1: staff and one piece
+
+- **Prompt (exact):** "Implementa solo la Fase 11B, paso 1: modo libre Melodía según docs/PRODUCT.md, con un pentagrama de varias notas y una sola pieza (Himno a la alegría): escuchar y practicar nota por nota. No agregues el catálogo, XP ni cambies Firestore, las reglas o los otros ejercicios."
+- **Before starting:** the owner had committed Phase 11 (`fc7b411`); the 11B planning docs were uncommitted.
+- **Changed:** `core/music/melody.dart`; `PianoPlayer.playTimed` (additions only); a new multi-note staff; `features/melody/`; a Home card; the route; EN/ES text; tests; [Melodies](MELODIES.md) and other docs.
+- **Not changed:** catalog, XP, saving, Firestore, rules, other exercises, the one-note staff, dependencies. Nothing deployed or committed.
+- **Decisions the plan didn't cover:** C major, so no key signature or accidentals were built; after a wrong key the right one is shown; the piano is off while listening; the summary counts notes right on the first try; leaving midway asks first.
+- **Visual review:** temporary renderings (not committed) in Spanish and English, normal and 2× text, narrow and landscape. Found and fixed: at 2× in landscape the title pushed the first line behind the piano. The renderings used an account without a profile, so they missed that the Home card sat between the progress and the daily challenge; the phone showed it. Fixed, with an order test.
+- **Checks:** `flutter analyze`: no issues. `flutter test`: 470 passed (435 before). Debug and release APKs built. Both ARB files have the same 278 keys, none unused. Thirteen deliberate errors: twelve were caught. The one that survived was a counter against stale playback results, a case the screen can't produce; the code was removed.
+- **Phone (debug build, adb, Spanish, portrait):** the Home order after the fix, and the piece's opening screen with three readable lines; no fatal or Flutter errors in the filtered log. The AI tapped only the Melody card, plus one scroll on Home, and left the app on the piece.
+- **Not tested:** anything by ear (tune, rhythm, delay, the low G), key presses and Listen on the phone, landscape, large text and English on the phone, TalkBack, leaving during playback on the phone, installing the release APK. The tune wasn't compared with a score. Rules tests weren't run, since rules didn't change.
+
+## 2026-11-30 — Closing Phase 11B, step 1
+
+- **Prompt (exact, first line; the second was the step 2 prompt):** "Cierra el paso 1 de la fase 11b, luego haz el commit sin quedar como coautor"
+- **Changed:** status in the plan and README; this entry. No code.
+- **Checks:** `flutter analyze`: no issues. `flutter test`: 470 passed.
+- **Not confirmed:** the owner reported no result for the listed phone checks, so step 1 is closed on their request, not on observed evidence.
+- **Commit:** made at the owner's request, without a co-author line.
+

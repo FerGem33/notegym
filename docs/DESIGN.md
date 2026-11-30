@@ -92,6 +92,15 @@ Interval and chord rounds share one layout. Answers are large buttons: two colum
 - **Key states:** pressed uses `primaryAction`; highlighted uses `accent` plus a dot, so it doesn't rely on color.
 - **Touch:** several fingers can hold keys; sliding doesn't play neighboring keys; each new press gives a light haptic.
 
+## Melody staff
+
+Phase 11B. Treble clef, several notes a line: two bars, or four from 560 dp of width. The time signature is on the first line; the last bar ends with a double bar line. It draws quarter, dotted quarter, half and eighth notes, with flags or a beam, and ledger lines as far as the piece needs (down to G3 in *Ode to Joy*, below what the one-note staff draws). It has no rests, ties, key signature or accidentals yet. Like the one-note staff, it ignores the text size.
+
+- **Current note:** amber, inside a framed band with a pointer above it, so it doesn't rely on color. Notes already passed are dimmed.
+- **Following along:** each line is a card, and the one with the marked note scrolls near the top. The title stays in view only while the whole first line fits under it.
+- **Screen:** quit, progress, note count and a **Listen** / **Stop** button on top; the feedback above the piano. On screens under 500 dp tall, the feedback replaces the progress bar. At large text sizes the feedback grows to 1.4× at most.
+- **Screen readers:** each line gives its number and whether it holds the marked note, never the notes. As with note reading, the mode is visual.
+
 ## Sound
 
 A key sounds as soon as it is touched and fades out when released, over 0.25 s, like a piano without the sustain pedal (owner's decision, 2026-11-29). A note lasts at least 0.5 s before fading, so quick and screen reader taps are heard; a held note dies away within the 3.5 s sample. The note, interval and chord buttons play in full. Sound stops when its screen is covered or left, including by a dialog, and when the app leaves the foreground. If sounds fail to load, the screen stays usable and offers to try again.

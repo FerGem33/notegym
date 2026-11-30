@@ -737,5 +737,59 @@
   "deleteAccountProgress": "Deleting your account. Don't close the app.",
   "deleteAccountWrongPassword": "Incorrect password.",
   "deleteAccountPartial": "The deletion didn't finish, and some data may already be gone. Check your connection and try again.",
-  "accountDeleted": "Your account was deleted."
+  "accountDeleted": "Your account was deleted.",
+  "freePracticeTitle": "Free practice",
+  "melodyTitle": "Melody",
+  "melodyCardSummary": "Read and play a real piece. Always open; no XP.",
+  "pieceOdeToJoy": "Ode to Joy",
+  "pieceOdeToJoyCredit": "Ludwig van Beethoven · simple version",
+  "melodyListen": "Listen",
+  "melodyStop": "Stop",
+  "melodyListening": "Listening…",
+  "melodyPrompt": "Play the marked note. Take your time.",
+  "melodyStaffLine": "Treble clef music, line {number} of {total}",
+  "@melodyStaffLine": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "melodyStaffCurrentLine": "Treble clef music, line {number} of {total}, with the marked note",
+  "@melodyStaffCurrentLine": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "melodyQuitTitle": "Leave this piece?",
+  "melodyQuitMessage": "Next time you'll start from the beginning.",
+  "melodyDoneTitle": "Piece finished",
+  "melodyFirstTry": "Right on the first try: {correct} of {total} notes",
+  "@melodyFirstTry": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "melodyMistakes": "{count, plural, =0{No mistakes} =1{1 mistake} other{{count} mistakes}}",
+  "@melodyMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "melodyNothingSaved": "This is free practice: nothing is saved and it doesn't count for your streak."
 }

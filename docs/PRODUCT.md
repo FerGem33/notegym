@@ -26,6 +26,7 @@ Every exercise has: replay (ear exercises), immediate right or wrong feedback th
 | Interval training | Ear exercise | 7 |
 | Chord training | Ear exercise | 8 |
 | Round results | Score, accuracy, XP earned | 6 |
+| Melody practice | Listen to a piece and play it note by note; its summary | 11B |
 | Profile and stats | Progress, weak spots, language, log out, delete account | 10 |
 | Credits and licenses | Credit for the sounds and fonts, and package licenses; opened from Profile | 5 |
 | Friends and ranking | Friend code, requests, live weekly ranking | 10 |
@@ -67,6 +68,26 @@ Flow: signed out → Login ⇄ Registration. Signed in → bottom navigation wit
 - 10 questions, untimed. Triads in root position, with the three notes played together.
 - The root, the lowest note, is random from C3 to B4. The same quality on the same root is never asked twice in a row; the same quality on another root can be.
 - Replay, feedback, **Next**, confusion counts, quitting and sound loading work as in interval rounds.
+
+## Melody practice
+
+Phase 11B. Step 1 (one piece) is built; the catalog is step 2. The owner approved the proposal on 2026-11-30. A free mode for reading real music, **always open** and separate from the lesson path.
+
+- A **Free practice** card on Home opens a list of pieces (in step 1, the only piece directly). It doesn't need a profile or progress.
+- Treble clef, one melody line. No timer.
+- The current note is marked. The next one comes only after its key is pressed. A wrong key counts as a mistake and the same note stays; as in other exercises, the app then names the right note and highlights its key.
+- The piano and sound work as in note reading: one fixed octave, any octave accepted, and a pressed key heard in the written note's octave.
+- **Listen** plays the whole piece from the start as written, marking each note, and can be stopped. The piano ignores touches meanwhile. Afterward the mark returns to the note being practiced. Rhythm is shown and heard, not graded.
+- At the end: how many notes were right on the first try, how many wrong keys were pressed, play again and back.
+- Leaving midway asks first, because the next visit starts from the beginning.
+- If the sounds can't load, the piece can be practiced silently and loading retried.
+- **Nothing is saved:** no XP, streak, daily goal or skill stats. So it doesn't count as practice for the streak.
+- Pieces are bundled with the app, not stored in Firestore. Their origins are in [Melodies](MELODIES.md).
+- On Home, the card is below the daily challenge and above the lesson path.
+
+**Pieces.** Candidates: *Ode to Joy* (Beethoven, first), Petzold's *Minuet in G*, *Greensleeves* and Grieg's *In the Hall of the Mountain King*, plus one or two originals with an adventure feel. These are candidates: before adding one, check that the work is in the public domain and that the version fits the staff, which may need a fragment or another key. Write our own simple version; don't copy a published arrangement, edition or MIDI file. Record each origin. Originals must not imitate game or film themes or use their names.
+
+**Not included:** *Ocarina of Time* melodies, which the owner asked about. They're treated as protected music and the project has no license for them.
 
 ## Progression
 
@@ -114,7 +135,7 @@ Every screen needs loading, empty, error and offline behavior where it applies; 
 
 ## Scope
 
-**In:** the three exercises, progression, profile and stats, friends and ranking, English and Spanish, Android.
+**In:** the three exercises, melody practice (Phase 11B), progression, profile and stats, friends and ranking, English and Spanish, Android.
 
 **Stretch, only if everything else is finished:** live instrument mode (detect one note at a time with the microphone).
 

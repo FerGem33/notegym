@@ -57,6 +57,8 @@ Partial evidence for the Phase 12 audit. It doesn't close any row.
 | M2 | 10 | No new packages. |
 | M8 | 11 | The debug component gallery was removed. The debug unlock switch and the unlinked music demo route remain, both behind `kDebugMode`. A release APK built (still signed with the debug key, O2) declares the same four permissions as in Phase 2 (`aapt2 dump badging`). It wasn't installed or run. |
 | M2 | 11 | No new packages. The icon is original art drawn by `tool/app_icon/generate.py`. |
+| M2 | 11B | No new packages. The bundled melody and its origin are recorded in [Melodies](MELODIES.md). |
+| M6, M9 | 11B | Melody practice reads and stores nothing and adds no permission (release APK checked with `aapt2 dump permissions`: the same four). `firestore.rules` unchanged. |
 
 Known trade-off to review in Phase 12 (seen against the real Firebase project): Registration says when an email already has an account, because Phase 2 requires a clear duplicate message. So that screen can reveal whether an email is registered, even though Log in and Reset don't.
 

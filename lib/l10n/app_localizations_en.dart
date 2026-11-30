@@ -952,4 +952,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDeleted => 'Your account was deleted.';
+
+  @override
+  String get freePracticeTitle => 'Free practice';
+
+  @override
+  String get melodyTitle => 'Melody';
+
+  @override
+  String get melodyCardSummary =>
+      'Read and play a real piece. Always open; no XP.';
+
+  @override
+  String get pieceOdeToJoy => 'Ode to Joy';
+
+  @override
+  String get pieceOdeToJoyCredit => 'Ludwig van Beethoven · simple version';
+
+  @override
+  String get melodyListen => 'Listen';
+
+  @override
+  String get melodyStop => 'Stop';
+
+  @override
+  String get melodyListening => 'Listening…';
+
+  @override
+  String get melodyPrompt => 'Play the marked note. Take your time.';
+
+  @override
+  String melodyStaffLine(int number, int total) {
+    return 'Treble clef music, line $number of $total';
+  }
+
+  @override
+  String melodyStaffCurrentLine(int number, int total) {
+    return 'Treble clef music, line $number of $total, with the marked note';
+  }
+
+  @override
+  String get melodyQuitTitle => 'Leave this piece?';
+
+  @override
+  String get melodyQuitMessage => 'Next time you\'ll start from the beginning.';
+
+  @override
+  String get melodyDoneTitle => 'Piece finished';
+
+  @override
+  String melodyFirstTry(int correct, int total) {
+    return 'Right on the first try: $correct of $total notes';
+  }
+
+  @override
+  String melodyMistakes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mistakes',
+      one: '1 mistake',
+      zero: 'No mistakes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get melodyNothingSaved =>
+      'This is free practice: nothing is saved and it doesn\'t count for your streak.';
 }

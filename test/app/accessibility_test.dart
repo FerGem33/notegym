@@ -113,6 +113,11 @@ void main() {
         await _check(tester, route);
       }
 
+      // Melody practice has a piano, so only the labels are checked.
+      routerOf(tester).go(Routes.melody);
+      await tester.pumpAndSettle();
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+
       // An ear round, before and after answering.
       routerOf(tester).go(Routes.chordRound);
       await pumpFrames(tester);

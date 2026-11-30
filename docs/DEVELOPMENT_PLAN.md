@@ -28,10 +28,11 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 | 9 | Home and progression | 5 | Done |
 | 10 | Profile and friends | 5 | Done |
 | 11 | Polish | 6 | Done |
+| 11B | Melody practice (two steps) | before 12 | Step 1 done; step 2 pending |
 | 12 | OWASP review | 7 | Pending |
 | 13 | Stretch: live mic | none | Optional |
 
-Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The schedule is tight. If it slips, cut in this order: Phase 13, the daily challenge, extra animations. Required features, quality states and the OWASP review stay.
+Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The schedule is tight. If it slips, cut in this order: Phase 13, Phase 11B (step 2 first, then the whole phase), the daily challenge, extra animations. Required features, quality states and the OWASP review stay.
 
 ---
 
@@ -181,6 +182,40 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 - **Status:** Done (2026-11-30). Name: **NoteGym**. `flutter analyze` clean, 435 app tests passing, debug and release builds (the release build needed `flutter clean` once, after a splash resource moved). The AI reviewed temporary renderings from widget tests with fake data, not phone screenshots: English and Spanish, normal and 2× text at 384×830, with empty, missing-profile, read-error and offline-message states; plus a 2× set at 320×640 and a set at 830×384, of which it looked at a selection. It didn't render every dialog, loading state or the licenses page. On the phone (debug build) it saw only the native splash and Home, in English at the phone's own settings. Outside "May touch": haptics calls in the piano and exercises now go through one class. No game rules, data model, rules or application ID changed; `firestore.rules` is untouched, so the rules tests weren't run.
 
 **Owner's approval:** after the AI listed the phone checks (launcher icon and name, also themed; haptics and animations, also with "Remove animations" on; a lesson unlocking on return to Home; every screen in both languages with large text; airplane mode; TalkBack), the owner answered "Todo aprobado" (all approved). No detail per check; the AI didn't observe them.
+
+## Phase 11B — Melody practice
+
+Added on 2026-11-30 at the owner's request, after Phase 11. It goes before Phase 12 so the OWASP review covers it. Rules: [Product](PRODUCT.md#melody-practice). Two prompts, one per step.
+
+**Before you start:** commit Phase 11.
+
+### Step 1 — Staff and one piece
+
+**Prompt**
+> Implementa solo la Fase 11B, paso 1: modo libre Melodía según docs/PRODUCT.md, con un pentagrama de varias notas y una sola pieza (Himno a la alegría): escuchar y practicar nota por nota. No agregues el catálogo, XP ni cambies Firestore, las reglas o los otros ejercicios.
+
+- **May touch:** a new `features/melody/`, `core/music/` (durations and melodies), a new multi-note staff in `core/widgets/staff/`, `core/audio/` (a sequence with durations), a Home card, routes, EN/ES text, tests.
+- **Must not touch:** Firestore, rules, data model, XP, streak and saving, the lesson path and its locks, the other exercises' rules and how their single-note staff and sounds behave.
+- **Tasks:** melody model; treble staff with several notes, the durations the piece needs, rests if needed, bar lines, time signature, key signature or accidentals as needed, and the current note marked by more than color; moving through lines; **Listen** and stop; practice on the one-octave piano; summary; check the piece's origin and record it.
+- **Done when:** on the phone the notation is readable in portrait and landscape; what is heard matches what is written, rhythm included; the whole piece can be practiced; leaving stops the sound; nothing is saved.
+- **Tests:** melody data (length of each bar, range, a sample for every note), staff layout, timed playback, practice states, large text in both languages; earlier tests still pass.
+- **Status:** Done (2026-11-30), closed at the owner's request. `flutter analyze` clean, 470 app tests passing, debug and release builds. Origin in [Melodies](MELODIES.md). On the phone (debug build, Spanish, portrait) the AI saw the Home card and the opening screen of the piece; it pressed no keys and didn't use **Listen**, so no sound was heard. No rules, data model, dependency or other exercise changed.
+
+**Closing:** the owner asked "Cierra el paso 1 de la fase 11b" (close step 1) and for the commit. They reported no result for any of the checks below, and the AI didn't observe them. Before closing, `flutter analyze` was clean again and the 470 tests passed.
+
+**Listed phone checks (no result reported):** the notation in portrait and landscape; **Listen**: tune, rhythm and the marker following it; Stop, leaving and the home button silence it; key sounds, including the low G (bar 12); playing the whole piece; the line scrolling into view.
+
+### Step 2 — Catalog
+
+Only after the owner has checked step 1 on the phone.
+
+**Prompt**
+> Implementa solo la Fase 11B, paso 2: catálogo de Melodía dentro de la app, según docs/PRODUCT.md, con 3 o 4 piezas de dominio público y 1 o 2 originales, documentando el origen de cada una. No uses Firestore ni agregues XP.
+
+- **May touch:** `features/melody/`, its data, the multi-note staff if a piece needs more notation, EN/ES text, credits, tests, docs.
+- **Must not touch:** same as step 1.
+- **Done when:** every piece in the list can be heard and practiced on the phone, and each has a recorded origin.
+- **Tests:** the melody data tests run over every piece; list and navigation.
 
 ## Phase 12 — OWASP review
 

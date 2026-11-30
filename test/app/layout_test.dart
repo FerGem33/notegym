@@ -62,6 +62,7 @@ const _signedInRoutes = [
   '${Routes.noteReading}/bass',
   '${Routes.noteReading}/accidentals',
   '${Routes.noteReading}/unknown',
+  Routes.melody,
   Routes.intervals,
   Routes.chords,
   Routes.results,

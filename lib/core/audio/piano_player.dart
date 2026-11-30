@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:final_proyect/core/audio/audio_engine.dart';
 import 'package:final_proyect/core/audio/piano_samples.dart';
+import 'package:final_proyect/core/music/melody.dart';
 import 'package:final_proyect/core/music/pitch.dart';
 
 /// A note held down, like a key. It sounds until [release] is called.
@@ -55,6 +56,9 @@ class PianoPlayer {
   /// How long a released note takes to fade out.
   static const releaseFade = Duration(milliseconds: 250);
 
+  /// How a melody's note ends: short enough to keep the rhythm clear.
+  static const timedFade = Duration(milliseconds: 120);
+
   /// Time between the starts of two notes in a sequence.
   static const defaultInterval = Duration(milliseconds: 800);
 
@@ -62,6 +66,9 @@ class PianoPlayer {
   final _listeners = <Object>{};
   final _pending = <Timer>[];
   final _notes = <PianoNote>{};
+
+  /// Tells the caller of [playTimed] that its playback is over.
+  void Function()? _onTimedEnd;
 
   bool get isActive => _listeners.isNotEmpty;
 
@@ -115,6 +122,51 @@ class PianoPlayer {
     return true;
   }
 
+  /// Replaces whatever is sounding with [notes], each at its own time and for
+  /// its own length. [onNote] gets a note's index as it starts. [onEnd] runs
+  /// once, when the last note ends or the playback is stopped, even from
+  /// outside, such as by leaving the screen.
+  bool playTimed(
+    List<TimedNote> notes, {
+    void Function(int index)? onNote,
+    void Function()? onEnd,
+  }) {
+    if (!_canReplace([for (final note in notes) note.pitch])) return false;
+    stop();
+    _onTimedEnd = onEnd;
+
+    void at(Duration time, void Function() action) {
+      if (time == Duration.zero) {
+        action();
+      } else {
+        _pending.add(Timer(time, action));
+      }
+    }
+
+    var end = Duration.zero;
+    for (final (index, note) in notes.indexed) {
+      final voice = PianoSamples.voiceFor(note.pitch);
+      Object? sound;
+      at(note.start, () {
+        sound = _engine.play(voice);
+        onNote?.call(index);
+      });
+      final noteEnd = note.start + note.length;
+      at(noteEnd, () {
+        if (sound case final sound?) _engine.fadeOut(sound, timedFade);
+      });
+      if (noteEnd > end) end = noteEnd;
+    }
+    at(end, _endTimed);
+    return true;
+  }
+
+  void _endTimed() {
+    final onEnd = _onTimedEnd;
+    _onTimedEnd = null;
+    onEnd?.call();
+  }
+
   /// Replaces whatever is sounding with [pitches], all at once.
   bool playChord(List<Pitch> pitches) {
     if (!_canReplace(pitches)) return false;
@@ -134,6 +186,7 @@ class PianoPlayer {
     }
     _notes.clear();
     _engine.stopAll();
+    _endTimed();
   }
 
   // A chord or interval with a missing note would be a different one.

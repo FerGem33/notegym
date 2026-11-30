@@ -7,6 +7,7 @@ import 'package:final_proyect/core/widgets/screen_title.dart';
 import 'package:final_proyect/core/widgets/section_title.dart';
 import 'package:final_proyect/features/home/presentation/daily_challenge_card.dart';
 import 'package:final_proyect/features/home/presentation/lesson_card.dart';
+import 'package:final_proyect/features/melody/presentation/melody_card.dart';
 import 'package:final_proyect/features/note_reading/domain/reading_content.dart';
 import 'package:final_proyect/features/progress/domain/unit_id.dart';
 import 'package:final_proyect/features/progress/presentation/lesson_path_provider.dart';
@@ -51,17 +52,22 @@ class HomeScreen extends ConsumerWidget {
           const SizedBox(height: AppSpacing.lg),
           // Also shows loading, error and missing progress, with retry.
           const ProgressSummaryCard(),
+          // Without a profile the challenge couldn't be saved or rewarded.
+          if (path != null && user != null) ...[
+            gap,
+            DailyChallengeCard(
+              user: user,
+              path: path,
+              now: ref.watch(nowProvider),
+            ),
+          ],
+          const SizedBox(height: AppSpacing.xl),
+          // Needs no profile or progress, so it never waits.
+          SectionTitle(l10n.freePracticeTitle),
+          gap,
+          const MelodyCard(),
           // The path waits for the progress, so no lesson flashes as locked.
           if (path != null) ...[
-            // Without a profile the challenge couldn't be saved or rewarded.
-            if (user != null) ...[
-              gap,
-              DailyChallengeCard(
-                user: user,
-                path: path,
-                now: ref.watch(nowProvider),
-              ),
-            ],
             const SizedBox(height: AppSpacing.xl),
             SectionTitle(l10n.pathTitle),
             for (final unit in UnitId.values) ...[

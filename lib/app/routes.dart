@@ -10,6 +10,9 @@ abstract final class Routes {
   static const learn = '/learn';
   static const noteReading = '/learn/note-reading';
 
+  /// Free practice: never locked.
+  static const melody = '/learn/melody';
+
   /// Introduces a reading lesson; [content] is a `ReadingContent` name.
   static String readingLesson(String content) => '$noteReading/$content';
 
