@@ -1,11 +1,11 @@
 import 'package:final_proyect/app/theme/app_colors.dart';
 import 'package:final_proyect/app/theme/app_dimens.dart';
+import 'package:final_proyect/core/haptics.dart';
 import 'package:final_proyect/core/l10n_extension.dart';
 import 'package:final_proyect/core/music/pitch.dart';
 import 'package:final_proyect/core/widgets/note_names.dart';
 import 'package:final_proyect/core/widgets/piano/piano_layout.dart';
 import 'package:flutter/rendering.dart' show OrdinalSortKey;
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A multi-touch piano that fills its parent.
@@ -53,7 +53,7 @@ class _PianoKeyboardState extends State<PianoKeyboard> {
     final alreadyHeld = _held.containsValue(pitch.midi);
     setState(() => _held[pointer] = pitch.midi);
     if (alreadyHeld) return;
-    HapticFeedback.lightImpact();
+    AppHaptics.keyPress();
     widget.onKeyDown?.call(pitch);
   }
 

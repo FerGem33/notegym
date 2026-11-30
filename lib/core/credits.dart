@@ -4,9 +4,9 @@ import 'package:flutter/services.dart';
 /// License files of the bundled fonts and sounds, shown with the packages'
 /// licenses. The piano samples' license requires visible credit.
 const _assetLicenses = {
-  'Inter (font)': ['assets/fonts/Inter-LICENSE.txt'],
-  'Bravura (music font)': ['assets/fonts/Bravura-LICENSE.txt'],
-  'Salamander Grand Piano (piano samples)': [
+  'Inter': ['assets/fonts/Inter-LICENSE.txt'],
+  'Bravura': ['assets/fonts/Bravura-LICENSE.txt'],
+  'Salamander Grand Piano': [
     'assets/audio/piano/CREDITS.md',
     'assets/audio/piano/LICENSE.txt',
   ],

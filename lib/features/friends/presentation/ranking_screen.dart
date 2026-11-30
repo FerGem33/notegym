@@ -2,6 +2,7 @@ import 'package:final_proyect/app/theme/app_colors.dart';
 import 'package:final_proyect/app/theme/app_dimens.dart';
 import 'package:final_proyect/core/l10n_extension.dart';
 import 'package:final_proyect/core/widgets/screen_body.dart';
+import 'package:final_proyect/core/widgets/screen_title.dart';
 import 'package:final_proyect/core/widgets/section_title.dart';
 import 'package:final_proyect/core/widgets/state_views.dart';
 import 'package:final_proyect/features/friends/presentation/friends_providers.dart';
@@ -119,11 +120,7 @@ class RankingScreen extends ConsumerWidget {
 
     return Scaffold(
       body: ScreenBody(
-        children: [
-          Text(l10n.rankingTitle, style: textTheme.headlineSmall),
-          sectionGap,
-          ...content,
-        ],
+        children: [ScreenTitle(l10n.rankingTitle), sectionGap, ...content],
       ),
     );
   }

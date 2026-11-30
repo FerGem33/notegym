@@ -55,6 +55,8 @@ Partial evidence for the Phase 12 audit. It doesn't close any row.
 | M4 | 10 | Friend codes are normalized and checked against the alphabet before any request (`friendship_test.dart`). The rules check exact fields, sorted pair ID, names and server times. |
 | M6 | 10 | Account deletion built, with password confirmation. Tests cover the order, a failure at each step followed by a retry, and a wrong password deleting nothing (`delete_account_test.dart`, `profile_screen_test.dart`; the same operations pass the rules in the emulator). The AI didn't run it against the real project; after it listed the checks, including deleting a throwaway account and looking in the console, the owner reported that it works (2026-11-30, no detail per check). Limits (second signed-in device, local cache, friend code readable by friends) are in the [data model](DATA_MODEL.md#known-limits). |
 | M2 | 10 | No new packages. |
+| M8 | 11 | The debug component gallery was removed. The debug unlock switch and the unlinked music demo route remain, both behind `kDebugMode`. A release APK built (still signed with the debug key, O2) declares the same four permissions as in Phase 2 (`aapt2 dump badging`). It wasn't installed or run. |
+| M2 | 11 | No new packages. The icon is original art drawn by `tool/app_icon/generate.py`. |
 
 Known trade-off to review in Phase 12 (seen against the real Firebase project): Registration says when an email already has an account, because Phase 2 requires a clear duplicate message. So that screen can reveal whether an email is registered, even though Log in and Reset don't.
 

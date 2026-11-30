@@ -360,14 +360,15 @@ void main() {
       await openIntro(tester, language: 'es');
       expect(find.text('Nivel 1 de 3'), findsOneWidget);
       expect(
-        find.text('2ª mayor · 3ª mayor · 5ª justa · Octava'),
+        // Names can't wrap inside: their spaces don't break.
+        find.text('2ª\u00a0mayor · 3ª\u00a0mayor · 5ª\u00a0justa · Octava'),
         findsOneWidget,
       );
       await tapText(tester, 'Empezar ronda');
       await listen(tester);
       await tapText(tester, 'Octava');
       expect(
-        find.textContaining(RegExp('¡Correcto!|No es ese')),
+        find.textContaining(RegExp('¡Correcto!|Incorrecto')),
         findsOneWidget,
       );
       expect(find.text('Siguiente'), findsOneWidget);

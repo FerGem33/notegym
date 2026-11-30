@@ -1,5 +1,6 @@
 import 'package:final_proyect/core/l10n_extension.dart';
 import 'package:final_proyect/core/settings/locale_controller.dart';
+import 'package:final_proyect/core/widgets/screen_title.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,15 +18,20 @@ class LanguageSwitch extends ConsumerWidget {
       container: true,
       label: l10n.languageLabel,
       child: Center(
-        child: SegmentedButton<String>(
-          segments: [
-            ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
-            ButtonSegment(value: 'es', label: Text(l10n.languageSpanish)),
-          ],
-          selected: {current},
-          onSelectionChanged: (selection) => ref
-              .read(localeControllerProvider.notifier)
-              .select(Locale(selection.single)),
+        // Limited, so both names stay whole on narrow phones without making
+        // the buttons any smaller.
+        child: MediaQuery.withClampedTextScaling(
+          maxScaleFactor: ScreenTitle.maxScale,
+          child: SegmentedButton<String>(
+            segments: [
+              ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
+              ButtonSegment(value: 'es', label: Text(l10n.languageSpanish)),
+            ],
+            selected: {current},
+            onSelectionChanged: (selection) => ref
+                .read(localeControllerProvider.notifier)
+                .select(Locale(selection.single)),
+          ),
         ),
       ),
     );

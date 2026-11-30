@@ -1,6 +1,7 @@
 import 'package:final_proyect/app/theme/app_colors.dart';
 import 'package:final_proyect/app/theme/app_dimens.dart';
 import 'package:final_proyect/core/l10n_extension.dart';
+import 'package:final_proyect/core/widgets/progress_bar.dart';
 import 'package:final_proyect/core/widgets/section_title.dart';
 import 'package:final_proyect/core/widgets/state_views.dart';
 import 'package:final_proyect/features/profile/domain/practice_stats.dart';
@@ -167,13 +168,7 @@ class _KindAccuracy extends StatelessWidget {
           if (totals.attempts > 0) ...[
             const SizedBox(height: AppSpacing.xs),
             // The line above already says this to screen readers.
-            ExcludeSemantics(
-              child: LinearProgressIndicator(
-                value: totals.correct / totals.attempts,
-                minHeight: 8,
-                borderRadius: BorderRadius.circular(AppSpacing.xs),
-              ),
-            ),
+            AppProgressBar(value: totals.correct / totals.attempts),
           ],
         ],
       ),

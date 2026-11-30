@@ -1,6 +1,7 @@
 import 'package:final_proyect/app/theme/app_colors.dart';
 import 'package:final_proyect/app/theme/app_dimens.dart';
 import 'package:final_proyect/core/l10n_extension.dart';
+import 'package:final_proyect/core/widgets/progress_bar.dart';
 import 'package:final_proyect/core/widgets/state_views.dart';
 import 'package:final_proyect/features/profile/domain/profile_models.dart';
 import 'package:final_proyect/features/profile/presentation/profile_providers.dart';
@@ -127,13 +128,7 @@ class _Summary extends StatelessWidget {
               ),
             const SizedBox(height: AppSpacing.sm),
             // The line above already says this to screen readers.
-            ExcludeSemantics(
-              child: LinearProgressIndicator(
-                value: (today / Scoring.dailyGoalXp).clamp(0, 1),
-                minHeight: 8,
-                borderRadius: BorderRadius.circular(AppSpacing.xs),
-              ),
-            ),
+            AppProgressBar(value: (today / Scoring.dailyGoalXp).clamp(0, 1)),
             const SizedBox(height: AppSpacing.sm),
             Text(
               l10n.weekXp(xpThisWeek(publicProfile, now)),

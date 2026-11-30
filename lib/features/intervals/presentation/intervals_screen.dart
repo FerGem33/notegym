@@ -66,7 +66,11 @@ class IntervalsScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
-                      level.intervals.map(l10n.intervalName).join(' · '),
+                      // Non-breaking spaces keep each name on one line.
+                      level.intervals
+                          .map(l10n.intervalName)
+                          .map((name) => name.replaceAll(' ', '\u00a0'))
+                          .join(' · '),
                       style: textTheme.bodyMedium,
                     ),
                     if (level != IntervalLevel.values.last) ...[

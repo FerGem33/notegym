@@ -26,6 +26,5 @@ abstract final class Routes {
   static const deleteAccount = '/profile/delete-account';
 
   /// Debug builds only.
-  static const componentGallery = '/profile/components';
   static const musicDemo = '/profile/music-demo';
 }

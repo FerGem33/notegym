@@ -244,7 +244,7 @@ void main() {
       expect(find.textContaining("Correct! It's"), findsOneWidget);
       expect(find.byIcon(Icons.check_circle), findsOneWidget);
       expect(piano(tester).highlighted, {midi});
-      expect(find.text('Score 1 · In a row 1'), findsOneWidget);
+      expect(find.text('Correct: 1 · In a row: 1'), findsOneWidget);
       await pass(tester, const Duration(milliseconds: 700));
       expect(questionOnScreen(tester), isNot(first));
       expect(piano(tester).highlighted, isEmpty);
@@ -464,7 +464,7 @@ void main() {
       await pass(tester, const Duration(seconds: 2));
 
       expect(find.byType(NoteRoundScreen), findsOneWidget);
-      expect(find.text('Score 0 · In a row 0'), findsOneWidget);
+      expect(find.text('Correct: 0 · In a row: 0'), findsOneWidget);
       expect(staff(tester).clef.name, 'bass');
       expect(clock(tester), isNot('0:00'));
       await finishRound(tester);

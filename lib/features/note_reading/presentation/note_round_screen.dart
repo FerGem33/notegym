@@ -3,14 +3,18 @@ import 'dart:async';
 import 'package:final_proyect/app/routes.dart';
 import 'package:final_proyect/app/theme/app_colors.dart';
 import 'package:final_proyect/app/theme/app_dimens.dart';
+import 'package:final_proyect/app/theme/app_motion.dart';
 import 'package:final_proyect/core/audio/audio_providers.dart';
 import 'package:final_proyect/core/audio/piano_audio_scope.dart';
 import 'package:final_proyect/core/audio/piano_player.dart';
+import 'package:final_proyect/core/haptics.dart';
 import 'package:final_proyect/core/l10n_extension.dart';
 import 'package:final_proyect/core/music/pitch.dart';
 import 'package:final_proyect/core/widgets/note_names.dart';
 import 'package:final_proyect/core/widgets/piano/piano_keyboard.dart';
 import 'package:final_proyect/core/widgets/primary_button.dart';
+import 'package:final_proyect/core/widgets/screen_body.dart';
+import 'package:final_proyect/core/widgets/screen_title.dart';
 import 'package:final_proyect/core/widgets/staff/staff_view.dart';
 import 'package:final_proyect/core/widgets/state_views.dart';
 import 'package:final_proyect/features/home/domain/daily_challenge.dart';
@@ -19,7 +23,6 @@ import 'package:final_proyect/features/note_reading/domain/reading_content.dart'
 import 'package:final_proyect/features/note_reading/presentation/note_round_controller.dart';
 import 'package:final_proyect/features/note_reading/presentation/reading_labels.dart';
 import 'package:final_proyect/features/progress/presentation/progress_providers.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -161,7 +164,7 @@ class _NoteRoundScreenState extends ConsumerState<NoteRoundScreen> {
     final note = piano?.press(_round.question.soundFor(key));
     if (note != null) _sounding[key.midi] = note;
     final feedback = _controller.answer(key);
-    if (feedback != null && !feedback.correct) HapticFeedback.mediumImpact();
+    if (feedback != null && !feedback.correct) AppHaptics.wrongAnswer();
   }
 
   @override
@@ -275,35 +278,26 @@ class _Preparing extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final failed = piano.hasError && !piano.isLoading;
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.screenMargin),
-        child: Column(
-          children: [
-            const Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: CloseButton(),
-            ),
-            Text(
-              title,
-              style: Theme.of(context).textTheme.headlineSmall,
-              textAlign: TextAlign.center,
-            ),
-            if (failed) ...[
-              ErrorView(
-                title: l10n.audioErrorTitle,
-                message: l10n.audioErrorMessage,
-                onRetry: onRetry,
-              ),
-              TextButton(
-                onPressed: onPlaySilently,
-                child: Text(l10n.playWithoutSound),
-              ),
-            ] else
-              const LoadingView(),
-          ],
+    return ScreenBody(
+      children: [
+        const Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: CloseButton(),
         ),
-      ),
+        ScreenTitle(title, textAlign: TextAlign.center),
+        if (failed) ...[
+          ErrorView(
+            title: l10n.audioErrorTitle,
+            message: l10n.audioErrorMessage,
+            onRetry: onRetry,
+          ),
+          TextButton(
+            onPressed: onPlaySilently,
+            child: Text(l10n.playWithoutSound),
+          ),
+        ] else
+          const LoadingView(),
+      ],
     );
   }
 }
@@ -371,7 +365,12 @@ class _Question extends StatelessWidget {
         false => AppColors.error,
       },
     );
-    final title = Text(l10n.readingQuestion, style: textTheme.titleLarge);
+    // A heading, held to the same limit as screen titles so that the feedback
+    // below it stays closer to view.
+    final title = MediaQuery.withClampedTextScaling(
+      maxScaleFactor: ScreenTitle.maxScale,
+      child: Text(l10n.readingQuestion, style: textTheme.titleLarge),
+    );
     final scoreText = l10n.readingScore(round.correct, round.run);
     final score = Text(switch (round.questionCount) {
       // The note on screen: after answering it, still that one.
@@ -422,7 +421,6 @@ class _FeedbackBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final feedback = round.feedback;
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
     Widget content = const SizedBox(width: double.infinity, height: 56);
     if (feedback != null) {
@@ -457,9 +455,7 @@ class _FeedbackBanner extends StatelessWidget {
       container: true,
       liveRegion: true,
       child: AnimatedSwitcher(
-        duration: reduceMotion
-            ? Duration.zero
-            : const Duration(milliseconds: 150),
+        duration: AppMotion.of(context, AppMotion.quick),
         child: content,
       ),
     );
@@ -482,10 +478,7 @@ class _Paused extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              l10n.pausedTitle,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
+            ScreenTitle(l10n.pausedTitle),
             const SizedBox(height: AppSpacing.lg),
             PrimaryButton(label: l10n.resume, onPressed: onResume),
           ],

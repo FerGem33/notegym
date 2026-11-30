@@ -1,5 +1,8 @@
+import 'dart:math';
+
 import 'package:final_proyect/app/theme/app_colors.dart';
 import 'package:final_proyect/app/theme/app_dimens.dart';
+import 'package:final_proyect/app/theme/app_motion.dart';
 import 'package:final_proyect/core/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -66,43 +69,86 @@ class AnswerOption extends StatelessWidget {
       label: spoken == null ? label : '$label, $spoken',
       onTap: onPressed,
       excludeSemantics: true,
-      child: Material(
-        color: AppColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.button),
-          side: BorderSide(color: color, width: marked ? 2 : 1),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onPressed,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: AppSizes.buttonHeight),
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (marked) ...[
-                    Icon(icon, color: color, size: 20),
-                    const SizedBox(width: AppSpacing.sm),
-                  ],
-                  Flexible(
-                    child: Text(
-                      label,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        color: mark == AnswerMark.faded
-                            ? AppColors.textSecondary
-                            : AppColors.textPrimary,
+      child: _AnswerMotion(
+        mark: mark,
+        child: Material(
+          animationDuration: AppMotion.of(context, AppMotion.standard),
+          color: AppColors.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.button),
+            side: BorderSide(color: color, width: marked ? 2 : 1),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onPressed,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: AppSizes.buttonHeight,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (marked) ...[
+                      Icon(icon, color: color, size: 20),
+                      const SizedBox(width: AppSpacing.sm),
+                    ],
+                    Flexible(
+                      child: Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          color: mark == AnswerMark.faded
+                              ? AppColors.textSecondary
+                              : AppColors.textPrimary,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Moves an option when it's marked: a wrong choice shakes and the right
+/// answer pulses. The icon and border say the same without motion.
+class _AnswerMotion extends StatelessWidget {
+  const _AnswerMotion({required this.mark, required this.child});
+
+  final AnswerMark mark;
+  final Widget child;
+
+  static const _shake = 6.0;
+  static const _pulse = 0.04;
+
+  @override
+  Widget build(BuildContext context) {
+    final moves = mark == AnswerMark.correct || mark == AnswerMark.wrong;
+    return TweenAnimationBuilder<double>(
+      // Runs from 0 to 1 once, when the mark appears. Both effects start and
+      // end at rest.
+      tween: Tween(end: moves ? 1 : 0),
+      duration: moves ? AppMotion.of(context, AppMotion.slow) : Duration.zero,
+      child: child,
+      builder: (context, t, child) {
+        final wave = moves ? sin(t * pi) : 0.0;
+        return Transform.translate(
+          offset: Offset(
+            mark == AnswerMark.wrong ? _shake * sin(t * pi * 4) : 0,
+            0,
+          ),
+          child: Transform.scale(
+            scale: mark == AnswerMark.correct ? 1 + _pulse * wave : 1,
+            child: child,
+          ),
+        );
+      },
     );
   }
 }

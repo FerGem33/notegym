@@ -1,5 +1,8 @@
+import 'package:final_proyect/app/theme/app_dimens.dart';
 import 'package:final_proyect/core/l10n_extension.dart';
+import 'package:final_proyect/core/widgets/app_logo.dart';
 import 'package:final_proyect/core/widgets/screen_body.dart';
+import 'package:final_proyect/core/widgets/screen_title.dart';
 import 'package:final_proyect/core/widgets/state_views.dart';
 import 'package:final_proyect/features/auth/presentation/auth_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,11 +20,9 @@ class SplashScreen extends ConsumerWidget {
       body: ScreenBody(
         centered: true,
         children: [
-          Text(
-            l10n.appName,
-            style: Theme.of(context).textTheme.headlineSmall,
-            textAlign: TextAlign.center,
-          ),
+          const Center(child: AppLogo(size: 128)),
+          const SizedBox(height: AppSpacing.sm),
+          ScreenTitle(l10n.appName, textAlign: TextAlign.center),
           if (session.hasError && !session.isLoading)
             ErrorView(
               title: l10n.sessionErrorTitle,

@@ -2,6 +2,7 @@ import 'package:final_proyect/app/routes.dart';
 import 'package:final_proyect/app/theme/app_colors.dart';
 import 'package:final_proyect/app/theme/app_dimens.dart';
 import 'package:final_proyect/core/l10n_extension.dart';
+import 'package:final_proyect/core/widgets/app_logo.dart';
 import 'package:final_proyect/core/widgets/app_text_field.dart';
 import 'package:final_proyect/core/widgets/language_switch.dart';
 import 'package:final_proyect/core/widgets/primary_button.dart';
@@ -74,10 +75,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       body: ScreenBody(
         centered: true,
         children: [
-          Text(
-            l10n.appName,
-            style: textTheme.displaySmall,
-            textAlign: TextAlign.center,
+          const Center(child: AppLogo()),
+          const SizedBox(height: AppSpacing.sm),
+          Semantics(
+            header: true,
+            // Shrinks instead of breaking the name in two with large text.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(l10n.appName, style: textTheme.displaySmall),
+            ),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(

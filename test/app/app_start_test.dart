@@ -17,7 +17,7 @@ void main() {
     await pumpApp(tester);
 
     expect(find.byType(LoginScreen), findsOneWidget);
-    expect(find.text('Music Practice'), findsOneWidget);
+    expect(find.text('NoteGym'), findsOneWidget);
     final theme = Theme.of(tester.element(find.byType(LoginScreen)));
     expect(theme.brightness, Brightness.dark);
     expect(theme.textTheme.bodyLarge?.fontFamily, 'Inter');

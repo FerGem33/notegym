@@ -102,7 +102,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Music Practice'**
+  /// **'NoteGym'**
   String get appName;
 
   /// No description provided for @navLearn.
@@ -237,94 +237,10 @@ abstract class AppLocalizations {
   /// **'This screen doesn\'t exist.'**
   String get notFoundMessage;
 
-  /// No description provided for @galleryTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'UI components'**
-  String get galleryTitle;
-
-  /// No description provided for @galleryButtons.
-  ///
-  /// In en, this message translates to:
-  /// **'Buttons'**
-  String get galleryButtons;
-
-  /// No description provided for @galleryButtonDefault.
-  ///
-  /// In en, this message translates to:
-  /// **'Primary button'**
-  String get galleryButtonDefault;
-
-  /// No description provided for @galleryButtonLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading button'**
-  String get galleryButtonLoading;
-
-  /// No description provided for @galleryButtonDisabled.
-  ///
-  /// In en, this message translates to:
-  /// **'Disabled button'**
-  String get galleryButtonDisabled;
-
-  /// No description provided for @galleryFields.
-  ///
-  /// In en, this message translates to:
-  /// **'Text fields'**
-  String get galleryFields;
-
-  /// No description provided for @galleryFieldLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Sample field'**
-  String get galleryFieldLabel;
-
-  /// No description provided for @galleryFieldHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Type something'**
-  String get galleryFieldHint;
-
-  /// No description provided for @galleryFieldError.
-  ///
-  /// In en, this message translates to:
-  /// **'Sample error message'**
-  String get galleryFieldError;
-
-  /// No description provided for @galleryStates.
-  ///
-  /// In en, this message translates to:
-  /// **'State views'**
-  String get galleryStates;
-
-  /// No description provided for @galleryEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing here yet'**
-  String get galleryEmptyTitle;
-
-  /// No description provided for @galleryEmptyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Sample empty state.'**
-  String get galleryEmptyMessage;
-
-  /// No description provided for @galleryErrorTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Something went wrong'**
-  String get galleryErrorTitle;
-
-  /// No description provided for @galleryErrorMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Sample error state.'**
-  String get galleryErrorMessage;
-
   /// No description provided for @loginSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Practice reading and recognizing music'**
+  /// **'Train your music reading and your ear'**
   String get loginSubtitle;
 
   /// No description provided for @emailLabel.
@@ -822,7 +738,7 @@ abstract class AppLocalizations {
   /// No description provided for @readingScore.
   ///
   /// In en, this message translates to:
-  /// **'Score {score} · In a row {run}'**
+  /// **'Correct: {score} · In a row: {run}'**
   String readingScore(int score, int run);
 
   /// No description provided for @secondsLeft.

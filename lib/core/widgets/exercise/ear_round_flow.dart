@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:final_proyect/core/audio/piano_player.dart';
+import 'package:final_proyect/core/haptics.dart';
 import 'package:final_proyect/core/widgets/exercise/quit_round_dialog.dart';
-import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,9 +36,9 @@ mixin EarRoundFlow<T extends ConsumerStatefulWidget> on ConsumerState<T> {
 
   void answerHaptic({required bool correct}) {
     if (correct) {
-      HapticFeedback.selectionClick();
+      AppHaptics.rightAnswer();
     } else {
-      HapticFeedback.mediumImpact();
+      AppHaptics.wrongAnswer();
     }
   }
 

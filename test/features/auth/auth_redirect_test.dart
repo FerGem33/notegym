@@ -16,7 +16,6 @@ const _protected = [
   Routes.results,
   Routes.ranking,
   Routes.profile,
-  Routes.componentGallery,
   '/missing',
 ];
 const _public = [Routes.login, Routes.register, Routes.resetPassword];

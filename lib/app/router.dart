@@ -18,7 +18,6 @@ import 'package:final_proyect/features/intervals/presentation/intervals_screen.d
 import 'package:final_proyect/features/note_reading/domain/reading_content.dart';
 import 'package:final_proyect/features/note_reading/presentation/note_reading_screen.dart';
 import 'package:final_proyect/features/note_reading/presentation/note_round_screen.dart';
-import 'package:final_proyect/features/profile/presentation/component_gallery_screen.dart';
 import 'package:final_proyect/features/profile/presentation/delete_account_screen.dart';
 import 'package:final_proyect/features/profile/presentation/profile_screen.dart';
 import 'package:final_proyect/features/progress/domain/unit_id.dart';
@@ -212,13 +211,8 @@ GoRouter createRouter({
                 builder: (context, state) => const ProfileScreen(),
                 routes: [
                   fullScreen(Routes.deleteAccount, const DeleteAccountScreen()),
-                  if (kDebugMode) ...[
-                    fullScreen(
-                      Routes.componentGallery,
-                      const ComponentGalleryScreen(),
-                    ),
+                  if (kDebugMode)
                     fullScreen(Routes.musicDemo, const MusicDemoScreen()),
-                  ],
                 ],
               ),
             ],

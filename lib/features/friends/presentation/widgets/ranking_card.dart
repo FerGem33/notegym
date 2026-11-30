@@ -65,6 +65,7 @@ class _RankingRowState extends ConsumerState<_RankingRow> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
+            style: TextButton.styleFrom(foregroundColor: AppColors.error),
             child: Text(l10n.friendRemoveConfirm),
           ),
         ],
@@ -159,11 +160,14 @@ class _RankingRowState extends ConsumerState<_RankingRow> {
               ),
             if (widget.friendship != null)
               _removing
-                  ? const SizedBox.square(
+                  ? SizedBox.square(
                       dimension: AppSizes.minTouchTarget,
                       child: Padding(
-                        padding: EdgeInsets.all(AppSpacing.md),
-                        child: CircularProgressIndicator(strokeWidth: 2.5),
+                        padding: const EdgeInsets.all(AppSpacing.md),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2.5,
+                          semanticsLabel: l10n.loading,
+                        ),
                       ),
                     )
                   : IconButton(

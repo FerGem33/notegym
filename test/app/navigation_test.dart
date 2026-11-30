@@ -7,7 +7,6 @@ import 'package:final_proyect/features/friends/presentation/ranking_screen.dart'
 import 'package:final_proyect/features/home/presentation/home_screen.dart';
 import 'package:final_proyect/features/intervals/presentation/intervals_screen.dart';
 import 'package:final_proyect/features/note_reading/presentation/note_reading_screen.dart';
-import 'package:final_proyect/features/profile/presentation/component_gallery_screen.dart';
 import 'package:final_proyect/features/profile/presentation/profile_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -86,22 +85,6 @@ void main() {
       expect(find.byType(HomeScreen), findsOneWidget);
     });
   }
-
-  testWidgets('profile opens the debug component screen', (tester) async {
-    useDeviceLocale(tester, 'en');
-    await pumpSignedIn(tester);
-    await tapText(tester, 'Profile');
-
-    // The gallery has an endless spinner, so it can't "settle".
-    await tester.ensureVisible(find.text('UI components'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('UI components'));
-    await pumpFrames(tester);
-    expect(find.byType(ComponentGalleryScreen), findsOneWidget);
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-    expect(find.byType(ProfileScreen), findsOneWidget);
-  });
 
   testWidgets('profile shows the credits and licenses', (tester) async {
     useDeviceLocale(tester, 'es');

@@ -27,7 +27,7 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 | 8 | Chords | 4 | Done |
 | 9 | Home and progression | 5 | Done |
 | 10 | Profile and friends | 5 | Done |
-| 11 | Polish | 6 | Pending |
+| 11 | Polish | 6 | Done |
 | 12 | OWASP review | 7 | Pending |
 | 13 | Stretch: live mic | none | Optional |
 
@@ -178,6 +178,9 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 - **Must not touch:** data model, rules, application ID, game rules.
 - **Done when:** every screen is checked in both languages, with large text, offline and with empty data; no placeholders or dead buttons remain.
 - **Tests:** widget tests for states and large text.
+- **Status:** Done (2026-11-30). Name: **NoteGym**. `flutter analyze` clean, 435 app tests passing, debug and release builds (the release build needed `flutter clean` once, after a splash resource moved). The AI reviewed temporary renderings from widget tests with fake data, not phone screenshots: English and Spanish, normal and 2× text at 384×830, with empty, missing-profile, read-error and offline-message states; plus a 2× set at 320×640 and a set at 830×384, of which it looked at a selection. It didn't render every dialog, loading state or the licenses page. On the phone (debug build) it saw only the native splash and Home, in English at the phone's own settings. Outside "May touch": haptics calls in the piano and exercises now go through one class. No game rules, data model, rules or application ID changed; `firestore.rules` is untouched, so the rules tests weren't run.
+
+**Owner's approval:** after the AI listed the phone checks (launcher icon and name, also themed; haptics and animations, also with "Remove animations" on; a lesson unlocking on return to Home; every screen in both languages with large text; airplane mode; TalkBack), the owner answered "Todo aprobado" (all approved). No detail per check; the AI didn't observe them.
 
 ## Phase 12 — OWASP review
 

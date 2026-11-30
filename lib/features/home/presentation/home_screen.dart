@@ -1,7 +1,10 @@
 import 'package:final_proyect/app/routes.dart';
 import 'package:final_proyect/app/theme/app_dimens.dart';
 import 'package:final_proyect/core/l10n_extension.dart';
+import 'package:final_proyect/core/widgets/app_logo.dart';
 import 'package:final_proyect/core/widgets/screen_body.dart';
+import 'package:final_proyect/core/widgets/screen_title.dart';
+import 'package:final_proyect/core/widgets/section_title.dart';
 import 'package:final_proyect/features/home/presentation/daily_challenge_card.dart';
 import 'package:final_proyect/features/home/presentation/lesson_card.dart';
 import 'package:final_proyect/features/note_reading/domain/reading_content.dart';
@@ -31,7 +34,6 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final textTheme = Theme.of(context).textTheme;
     final user = ref.watch(userProgressProvider).value;
     final path = ref.watch(lessonPathProvider);
     const gap = SizedBox(height: AppSpacing.md);
@@ -39,7 +41,13 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       body: ScreenBody(
         children: [
-          Text(l10n.appName, style: textTheme.headlineSmall),
+          Row(
+            children: [
+              const AppLogo(size: 40),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(child: ScreenTitle(l10n.appName)),
+            ],
+          ),
           const SizedBox(height: AppSpacing.lg),
           // Also shows loading, error and missing progress, with retry.
           const ProgressSummaryCard(),
@@ -55,10 +63,7 @@ class HomeScreen extends ConsumerWidget {
               ),
             ],
             const SizedBox(height: AppSpacing.xl),
-            Semantics(
-              header: true,
-              child: Text(l10n.pathTitle, style: textTheme.titleMedium),
-            ),
+            SectionTitle(l10n.pathTitle),
             for (final unit in UnitId.values) ...[
               gap,
               LessonCard(

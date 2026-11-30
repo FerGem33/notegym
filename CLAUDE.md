@@ -1,6 +1,6 @@
 # Rules for the AI
 
-Flutter + Firebase class project: a music sight-reading and ear-training app. App name: pending. Plan: `docs/DEVELOPMENT_PLAN.md`.
+Flutter + Firebase class project: a music sight-reading and ear-training app. App name: NoteGym. Plan: `docs/DEVELOPMENT_PLAN.md`.
 
 - Act as a senior developer and UI/UX expert.
 - Implement only the phase requested. Respect its "May touch" and "Must not touch". Stop when it's done.

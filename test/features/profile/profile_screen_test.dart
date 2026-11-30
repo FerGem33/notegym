@@ -106,7 +106,7 @@ void main() {
     testWidgets('names are in Spanish', (tester) async {
       await _open(tester, language: 'es');
 
-      expect(find.text('Fa sostenido 4 · clave de Sol'), findsOneWidget);
+      expect(find.text('Fa sostenido 4 · clave de sol'), findsOneWidget);
       expect(find.textContaining('Sueles responder'), findsNWidgets(2));
     });
 

@@ -6,7 +6,9 @@ import 'package:final_proyect/core/l10n_extension.dart';
 import 'package:final_proyect/core/widgets/exercise/answer_banner.dart';
 import 'package:final_proyect/core/widgets/exercise/answer_option.dart';
 import 'package:final_proyect/core/widgets/primary_button.dart';
+import 'package:final_proyect/core/widgets/progress_bar.dart';
 import 'package:final_proyect/core/widgets/screen_body.dart';
+import 'package:final_proyect/core/widgets/screen_title.dart';
 import 'package:final_proyect/core/widgets/state_views.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -173,11 +175,7 @@ class _Preparing extends StatelessWidget {
           alignment: AlignmentDirectional.centerStart,
           child: CloseButton(),
         ),
-        Text(
-          title,
-          style: Theme.of(context).textTheme.headlineSmall,
-          textAlign: TextAlign.center,
-        ),
+        ScreenTitle(title, textAlign: TextAlign.center),
         if (failed)
           ErrorView(
             title: l10n.audioErrorTitle,
@@ -213,15 +211,7 @@ class _QuestionBar extends StatelessWidget {
         children: [
           CloseButton(onPressed: onClose),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: ExcludeSemantics(
-              child: LinearProgressIndicator(
-                value: answered / length,
-                minHeight: 10,
-                borderRadius: BorderRadius.circular(AppSpacing.xs),
-              ),
-            ),
-          ),
+          Expanded(child: AppProgressBar(value: answered / length, height: 10)),
           const SizedBox(width: AppSpacing.md),
           Semantics(
             label: l10n.questionOf(number, length),

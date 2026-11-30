@@ -4,7 +4,15 @@ Chosen style: **A, dark indigo with amber accents**. Dark theme only.
 
 ![Style A mockup](../design/concepts/A-clef.png)
 
-The images in `design/concepts/` are drawings, not app screenshots. They compare the three concepts; B and C were not chosen. "Clef" is only the mockup label. The name is pending, so the logo is not final either. The mockup text, XP values and "Lesson 3 of 5" are illustrative; [Product](PRODUCT.md) has the rules.
+The images in `design/concepts/` are drawings, not app screenshots. They compare the three concepts; B and C were not chosen. "Clef" is only the mockup label; the app is **NoteGym** and its mark is below. The mockup text, XP values and "Lesson 3 of 5" are illustrative; [Product](PRODUCT.md) has the rules.
+
+## Logo, icon and splash
+
+The mark is two beamed eighth notes whose beam is a barbell: off-white notes, amber weights. Its shapes were drawn for this app. `tool/app_icon/generate.py` is the single source: it writes the Android adaptive icon (with a themed, one-color version), PNG icons for Android 7, the splash drawing, `assets/brand/logo.png` and the SVG master `design/icon/notegym.svg`. Edit the script, not its output.
+
+- **Icon:** the mark on `surface`, inside the area every launcher mask shows.
+- **Native splash:** the mark on `background`, in light and dark phone modes. Android 12 and later use the system splash screen.
+- **In the app:** the mark with the name on the session splash, Log in and Home. It's decorative, so screen readers hear only the name.
 
 ## Colors
 
@@ -54,7 +62,7 @@ The images in `design/concepts/` are drawings, not app screenshots. They compare
 
 Primary button (with loading and disabled states), text field (label and error text), lesson card (completed, current, locked), progress bar, streak chip, staff panel, piano, answer option, feedback banner, and empty, error and loading views. Build each one once in `lib/core/widgets/` or its feature, and reuse it.
 
-Built in Phase 1, in `lib/core/widgets/`: primary button, text field, empty, error and loading views, and the language switch. Phase 2 added a password field with show/hide and a success or error banner in `features/auth/presentation/widgets/`. In debug builds, Profile → UI components shows them. Phase 4 added the staff (`widgets/staff/`) and piano (`widgets/piano/`); the debug-only demo of them (`/profile/music-demo`) has had no button since Phase 9. Phase 9 added the lesson card and daily challenge card (`features/home/presentation/`) and the progress card (`features/progress/presentation/`). The rest are built with the phases that need them. Tokens are in `lib/app/theme/`.
+Built in Phase 1, in `lib/core/widgets/`: primary button, text field, empty, error and loading views, and the language switch. Phase 2 added a password field with show/hide and a success or error banner in `features/auth/presentation/widgets/`. Phase 11 added the logo, screen title, progress bar and entrance animation, and removed the debug component gallery, which showed sample text and buttons that did nothing. Phase 4 added the staff (`widgets/staff/`) and piano (`widgets/piano/`); the debug-only demo of them (`/profile/music-demo`) has had no button since Phase 9. Phase 9 added the lesson card and daily challenge card (`features/home/presentation/`) and the progress card (`features/progress/presentation/`). The rest are built with the phases that need them. Tokens are in `lib/app/theme/`.
 
 ## Ranking and Profile
 
@@ -90,9 +98,18 @@ A key sounds as soon as it is touched and fades out when released, over 0.25 s, 
 
 ## Motion and feedback
 
-Note reading shows each answer with an icon, text, the note's color and the right key highlighted, plus a stronger vibration for mistakes. The XP on the results screen counts up. Both skip animation when the system asks.
+Short transitions (150–300 ms), with lengths in `lib/app/theme/app_motion.dart`. Every animation the app adds takes its length from there, so it stops when the system asks to reduce motion. Spinners and Material's own transitions are Flutter's.
 
-Short transitions (150–300 ms). Animate correct and wrong answers, XP gains and unlocks. Light haptics on key presses and answers. Reduce motion when the system asks for it.
+| Moment | Motion |
+|---|---|
+| Note reading answer | Banner cross-fades; note changes color; right key highlighted |
+| Ear exercise answer | Banner fades and grows in; a wrong choice shakes, the right answer pulses |
+| Results | Trophy pops in; XP counts up |
+| Lesson unlocked or completed | Its circle changes with a pop, held until Home can be seen |
+| Progress bars | Glide to the new value |
+| Empty and error views | Fade in |
+
+**Haptics** (`lib/core/haptics.dart`): light on each piano key press; in ear exercises a tick for a right answer and a stronger one for a wrong one; in note reading the stronger one for mistakes, on top of the key press; one when the results of a passed round or completed challenge appear. Android skips them if touch feedback is off.
 
 ## Accessibility
 
@@ -101,6 +118,10 @@ Short transitions (150–300 ms). Animate correct and wrong answers, XP gains an
 - A staff question announces enough to be navigable without giving away the answer: the staff says its clef and that it has a note, never which one. **Limit:** note reading is inherently visual, so a screen reader user can't answer it.
 - Each piano key has a spoken name with its octave; black keys give both names, such as "C sharp 4 or D flat 4".
 - Layouts must hold at large text sizes without clipping.
+- Screen titles, the note question and the language switch follow the system text size only up to 1.4×: they're large already, and beyond that words broke in the middle on narrow phones. All other text follows it fully. The name on Log in and the XP earned shrink to stay on one line.
+- Screen titles and section headings are headings for screen readers. Error views and answer results are announced when they appear; busy indicators have labels.
+- `test/app/accessibility_test.dart` runs Flutter's touch target, label and contrast checks on the screens in both languages. The piano and note reading aren't covered by it, nor is the contrast of Registration (the check samples the wrong spot for a field's helper text; the test checks that text's color instead).
+- **Known at 2× text:** on a 320 dp screen a long app bar title ends in "…", and an email in Profile can wrap inside the address. In landscape, the note reading feedback text can need scrolling; the note's color and the highlighted key stay visible.
 
 ## Languages
 

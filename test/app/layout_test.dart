@@ -5,12 +5,11 @@ import 'package:final_proyect/core/widgets/piano/piano_keyboard.dart';
 import 'package:final_proyect/core/widgets/staff/staff_view.dart';
 import 'package:final_proyect/features/auth/domain/auth_failure.dart';
 import 'package:final_proyect/features/friends/domain/friendship.dart';
-import 'package:final_proyect/features/progress/domain/skill_stat.dart';
 import 'package:final_proyect/features/profile/domain/profile_models.dart';
 import 'package:final_proyect/features/progress/domain/completed_round.dart';
+import 'package:final_proyect/features/progress/domain/skill_stat.dart';
 import 'package:final_proyect/features/progress/domain/unit_id.dart';
 import 'package:final_proyect/features/progress/presentation/progress_providers.dart';
-import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,6 +18,7 @@ import '../helpers/fake_friends_repository.dart';
 import '../helpers/fake_profile_repository.dart';
 import '../helpers/fake_progress_repository.dart';
 import '../helpers/fake_skill_stats_repository.dart';
+import '../helpers/load_fonts.dart';
 import '../helpers/pump_app.dart';
 
 /// The longest name allowed.
@@ -68,7 +68,6 @@ const _signedInRoutes = [
   Routes.ranking,
   Routes.profile,
   Routes.deleteAccount,
-  Routes.componentGallery,
   Routes.musicDemo,
   '/missing',
 ];
@@ -82,20 +81,8 @@ Future<void> _showFormErrors(WidgetTester tester) async {
   await pumpFrames(tester);
 }
 
-/// Loads the bundled font so text is measured as on the phone.
-Future<void> _loadFont() async {
-  final music = FontLoader('Bravura')
-    ..addFont(rootBundle.load('assets/fonts/Bravura.otf'));
-  await music.load();
-  final loader = FontLoader('Inter');
-  for (final weight in ['Regular', 'SemiBold', 'Bold']) {
-    loader.addFont(rootBundle.load('assets/fonts/Inter-$weight.ttf'));
-  }
-  await loader.load();
-}
-
 void main() {
-  setUpAll(_loadFont);
+  setUpAll(loadAppFonts);
   setUp(useEmptyPreferences);
 
   const sizes = {'narrow': Size(320, 640), 'landscape': Size(740, 360)};
@@ -142,7 +129,7 @@ void main() {
 
         Future<void> visit(String route) async {
           routerOf(tester).go(route);
-          // Not pumpAndSettle: the gallery spinner never stops.
+          // Not pumpAndSettle: some screens keep a spinner.
           await pumpFrames(tester);
           expect(tester.takeException(), isNull, reason: route);
         }

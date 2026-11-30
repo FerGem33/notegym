@@ -12,7 +12,7 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appName => 'Práctica Musical';
+  String get appName => 'NoteGym';
 
   @override
   String get navLearn => 'Aprender';
@@ -81,49 +81,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notFoundMessage => 'Esta pantalla no existe.';
 
   @override
-  String get galleryTitle => 'Componentes de interfaz';
-
-  @override
-  String get galleryButtons => 'Botones';
-
-  @override
-  String get galleryButtonDefault => 'Botón principal';
-
-  @override
-  String get galleryButtonLoading => 'Botón cargando';
-
-  @override
-  String get galleryButtonDisabled => 'Botón desactivado';
-
-  @override
-  String get galleryFields => 'Campos de texto';
-
-  @override
-  String get galleryFieldLabel => 'Campo de ejemplo';
-
-  @override
-  String get galleryFieldHint => 'Escribe algo';
-
-  @override
-  String get galleryFieldError => 'Mensaje de error de ejemplo';
-
-  @override
-  String get galleryStates => 'Vistas de estado';
-
-  @override
-  String get galleryEmptyTitle => 'Aún no hay nada';
-
-  @override
-  String get galleryEmptyMessage => 'Ejemplo de estado vacío.';
-
-  @override
-  String get galleryErrorTitle => 'Algo salió mal';
-
-  @override
-  String get galleryErrorMessage => 'Ejemplo de estado de error.';
-
-  @override
-  String get loginSubtitle => 'Practica leer y reconocer música';
+  String get loginSubtitle => 'Entrena tu lectura musical y tu oído';
 
   @override
   String get emailLabel => 'Correo electrónico';
@@ -181,7 +139,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resetSent =>
-      'Si existe una cuenta con ese correo, pronto recibirás un enlace. Revisa también la carpeta de spam.';
+      'Si existe una cuenta con ese correo, pronto recibirás un enlace. Revisa también la carpeta de correo no deseado.';
 
   @override
   String get logOut => 'Cerrar sesión';
@@ -310,10 +268,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get staffBassEmpty => 'Pentagrama en clave de fa vacío';
 
   @override
-  String get clefTreble => 'Sol';
+  String get clefTreble => 'sol';
 
   @override
-  String get clefBass => 'Fa';
+  String get clefBass => 'fa';
 
   @override
   String get musicDemoTitle => 'Demo de pentagrama y piano';
@@ -407,7 +365,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String readingScore(int score, int run) {
-    return 'Aciertos $score · Seguidos $run';
+    return 'Aciertos: $score · Seguidos: $run';
   }
 
   @override
@@ -428,7 +386,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String answerWrong(String note) {
-    return 'No es esa. Era $note.';
+    return 'Incorrecto. Era $note.';
   }
 
   @override
@@ -483,14 +441,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get progressErrorMessage =>
-      'Aún puedes practicar. Reintenta para ver tu progreso.';
+      'Aún puedes practicar. Vuelve a intentarlo para ver tu progreso.';
 
   @override
   String get progressMissingTitle => 'Aún no hay progreso';
 
   @override
   String get progressMissingMessage =>
-      'Tu perfil no está listo. Revisa tu conexión y reintenta.';
+      'Tu perfil no está listo. Revisa tu conexión y vuelve a intentarlo.';
 
   @override
   String get resultsEmptyTitle => 'Aún no hay resultados';
@@ -620,12 +578,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String intervalCorrect(String interval) {
-    return '¡Correcto! Es $interval.';
+    return '¡Correcto! Respuesta: $interval.';
   }
 
   @override
   String intervalWrong(String interval) {
-    return 'No es ese. Era $interval.';
+    return 'Incorrecto. La respuesta era: $interval.';
   }
 
   @override
@@ -675,7 +633,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String chordWrong(String quality) {
-    return 'No es ese. El acorde era $quality.';
+    return 'Incorrecto. El acorde era $quality.';
   }
 
   @override
@@ -853,7 +811,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get friendRemoveMessage => 'Ya no verán el XP semanal del otro.';
+  String get friendRemoveMessage => 'Dejarán de ver el XP semanal del otro.';
 
   @override
   String get friendRemoveConfirm => 'Eliminar';

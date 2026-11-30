@@ -81,7 +81,7 @@ class _RequestCardState extends ConsumerState<RequestCard> {
               ),
             const SizedBox(height: AppSpacing.sm),
             if (_busy)
-              const LinearProgressIndicator()
+              LinearProgressIndicator(semanticsLabel: l10n.loading)
             else
               Wrap(
                 alignment: WrapAlignment.end,

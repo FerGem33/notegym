@@ -1,6 +1,6 @@
 # Product
 
-A short-session practice app for people learning to read music and recognize it by ear. **Name: pending.** It should be chosen before Phase 11.
+**NoteGym** is a short-session practice app for people learning to read music and recognize it by ear. The name was chosen by the owner for Phase 11, who left the spelling ("NoteGym" or "Note Gym") to the AI; it's written as one word, so a launcher doesn't split it. It is the same in both languages.
 
 Numbers marked *(default)* are proposals that can be tuned during development. If one changes, update this document and, if it affects limits, the [data model](DATA_MODEL.md).
 

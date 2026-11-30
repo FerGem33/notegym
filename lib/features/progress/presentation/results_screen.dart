@@ -1,9 +1,13 @@
 import 'package:final_proyect/app/routes.dart';
 import 'package:final_proyect/app/theme/app_colors.dart';
 import 'package:final_proyect/app/theme/app_dimens.dart';
+import 'package:final_proyect/app/theme/app_motion.dart';
+import 'package:final_proyect/core/haptics.dart';
 import 'package:final_proyect/core/l10n_extension.dart';
+import 'package:final_proyect/core/widgets/appear.dart';
 import 'package:final_proyect/core/widgets/primary_button.dart';
 import 'package:final_proyect/core/widgets/screen_body.dart';
+import 'package:final_proyect/core/widgets/screen_title.dart';
 import 'package:final_proyect/core/widgets/state_views.dart';
 import 'package:final_proyect/features/progress/domain/scoring.dart';
 import 'package:final_proyect/features/progress/presentation/progress_providers.dart';
@@ -51,17 +55,9 @@ class ResultsScreen extends ConsumerWidget {
       body: ScreenBody(
         centered: true,
         children: [
-          const Icon(
-            Icons.emoji_events,
-            size: AppSizes.largeIcon,
-            color: AppColors.accent,
-          ),
+          _Trophy(celebrate: round.passes || round.completesChallenge),
           const SizedBox(height: AppSpacing.sm),
-          Text(
-            l10n.resultsTitle,
-            style: textTheme.headlineSmall,
-            textAlign: TextAlign.center,
-          ),
+          ScreenTitle(l10n.resultsTitle, textAlign: TextAlign.center),
           gap,
           Card(
             child: Padding(
@@ -141,6 +137,36 @@ class ResultsScreen extends ConsumerWidget {
   }
 }
 
+/// Pops in. After a passed round or a completed challenge it also vibrates,
+/// once.
+class _Trophy extends StatefulWidget {
+  const _Trophy({required this.celebrate});
+
+  final bool celebrate;
+
+  @override
+  State<_Trophy> createState() => _TrophyState();
+}
+
+class _TrophyState extends State<_Trophy> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.celebrate) AppHaptics.roundPassed();
+  }
+
+  @override
+  Widget build(BuildContext context) => const Appear(
+    duration: AppMotion.slow,
+    from: 0.4,
+    child: Icon(
+      Icons.emoji_events,
+      size: AppSizes.largeIcon,
+      color: AppColors.accent,
+    ),
+  );
+}
+
 /// Whether the daily challenge was completed and rewarded.
 class _ChallengeOutcome extends StatelessWidget {
   const _ChallengeOutcome({required this.last});
@@ -179,14 +205,15 @@ class _XpCounter extends StatelessWidget {
       excludeSemantics: true,
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: xp.toDouble()),
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : const Duration(milliseconds: 300),
-        builder: (context, value, _) => Text(
-          l10n.resultsXp(value.round()),
-          style: Theme.of(context).textTheme.displaySmall
-              ?.copyWith(color: AppColors.accent),
-          textAlign: TextAlign.center,
+        duration: AppMotion.of(context, AppMotion.slow),
+        // Shrinks instead of splitting "XP" onto a second line.
+        builder: (context, value, _) => FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            l10n.resultsXp(value.round()),
+            style: Theme.of(context).textTheme.displaySmall
+                ?.copyWith(color: AppColors.accent),
+          ),
         ),
       ),
     );

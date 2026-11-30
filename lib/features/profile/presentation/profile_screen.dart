@@ -5,6 +5,7 @@ import 'package:final_proyect/core/l10n_extension.dart';
 import 'package:final_proyect/core/widgets/language_switch.dart';
 import 'package:final_proyect/core/widgets/primary_button.dart';
 import 'package:final_proyect/core/widgets/screen_body.dart';
+import 'package:final_proyect/core/widgets/screen_title.dart';
 import 'package:final_proyect/core/widgets/section_title.dart';
 import 'package:final_proyect/features/auth/presentation/auth_messages.dart';
 import 'package:final_proyect/features/auth/presentation/auth_providers.dart';
@@ -14,7 +15,6 @@ import 'package:final_proyect/features/profile/presentation/widgets/lesson_progr
 import 'package:final_proyect/features/profile/presentation/widgets/stats_section.dart';
 import 'package:final_proyect/features/progress/presentation/progress_providers.dart';
 import 'package:final_proyect/features/progress/presentation/progress_summary_card.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,7 +35,7 @@ class ProfileScreen extends ConsumerWidget {
     return Scaffold(
       body: ScreenBody(
         children: [
-          Text(l10n.profileTitle, style: textTheme.headlineSmall),
+          ScreenTitle(l10n.profileTitle),
           sectionGap,
           const AccountCard(),
           gap,
@@ -82,11 +82,6 @@ class ProfileScreen extends ConsumerWidget {
             ),
             child: Text(l10n.creditsButton),
           ),
-          if (kDebugMode)
-            TextButton(
-              onPressed: () => context.push(Routes.componentGallery),
-              child: Text(l10n.galleryTitle),
-            ),
         ],
       ),
     );

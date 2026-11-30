@@ -1,5 +1,6 @@
 import 'package:final_proyect/app/theme/app_colors.dart';
 import 'package:final_proyect/app/theme/app_dimens.dart';
+import 'package:final_proyect/app/theme/app_motion.dart';
 import 'package:final_proyect/core/l10n_extension.dart';
 import 'package:final_proyect/features/note_reading/domain/reading_content.dart';
 import 'package:final_proyect/features/note_reading/presentation/reading_labels.dart';
@@ -44,29 +45,6 @@ class LessonCard extends StatelessWidget {
     final locked = status == LessonStatus.locked;
     final current = status == LessonStatus.current;
 
-    final (icon, circle, iconColor) = switch (status) {
-      LessonStatus.completed => (
-        Icons.check,
-        AppColors.success,
-        AppColors.background,
-      ),
-      LessonStatus.current => (
-        Icons.play_arrow,
-        AppColors.accent,
-        AppColors.onAccent,
-      ),
-      LessonStatus.open => (
-        Icons.music_note,
-        AppColors.primaryAction,
-        AppColors.textPrimary,
-      ),
-      LessonStatus.locked => (
-        Icons.lock_outline,
-        AppColors.outlineSubtle,
-        AppColors.textSecondary,
-      ),
-    };
-
     final String? detail;
     if (locked) {
       final required = LessonPath.requiredFor(unit)!;
@@ -94,16 +72,7 @@ class LessonCard extends StatelessWidget {
               padding: const EdgeInsets.all(AppSpacing.lg),
               child: Row(
                 children: [
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: circle,
-                      shape: BoxShape.circle,
-                    ),
-                    child: SizedBox.square(
-                      dimension: AppSizes.minTouchTarget,
-                      child: Icon(icon, color: iconColor),
-                    ),
-                  ),
+                  _StatusBadge(status),
                   const SizedBox(width: AppSpacing.lg),
                   Expanded(
                     child: Column(
@@ -143,6 +112,66 @@ class LessonCard extends StatelessWidget {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The lesson's state as a colored circle with an icon. A change made while
+/// another screen covers Home is held back, so the unlock is seen on return.
+class _StatusBadge extends StatefulWidget {
+  const _StatusBadge(this.status);
+
+  final LessonStatus status;
+
+  @override
+  State<_StatusBadge> createState() => _StatusBadgeState();
+}
+
+class _StatusBadgeState extends State<_StatusBadge> {
+  late LessonStatus _shown = widget.status;
+
+  @override
+  Widget build(BuildContext context) {
+    // Off while this screen can't be seen.
+    if (TickerMode.valuesOf(context).enabled) _shown = widget.status;
+
+    final (icon, circle, iconColor) = switch (_shown) {
+      LessonStatus.completed => (
+        Icons.check,
+        AppColors.success,
+        AppColors.background,
+      ),
+      LessonStatus.current => (
+        Icons.play_arrow,
+        AppColors.accent,
+        AppColors.onAccent,
+      ),
+      LessonStatus.open => (
+        Icons.music_note,
+        AppColors.primaryAction,
+        AppColors.textPrimary,
+      ),
+      LessonStatus.locked => (
+        Icons.lock_outline,
+        AppColors.outlineSubtle,
+        AppColors.textSecondary,
+      ),
+    };
+
+    return AnimatedSwitcher(
+      duration: AppMotion.of(context, AppMotion.slow),
+      transitionBuilder: (child, animation) => ScaleTransition(
+        scale: CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
+        child: FadeTransition(opacity: animation, child: child),
+      ),
+      child: DecoratedBox(
+        key: ValueKey(_shown),
+        decoration: BoxDecoration(color: circle, shape: BoxShape.circle),
+        child: SizedBox.square(
+          dimension: AppSizes.minTouchTarget,
+          child: Icon(icon, color: iconColor),
         ),
       ),
     );

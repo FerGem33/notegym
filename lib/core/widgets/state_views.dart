@@ -1,6 +1,7 @@
 import 'package:final_proyect/app/theme/app_colors.dart';
 import 'package:final_proyect/app/theme/app_dimens.dart';
 import 'package:final_proyect/core/l10n_extension.dart';
+import 'package:final_proyect/core/widgets/appear.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoadingView extends StatelessWidget {
@@ -65,6 +66,7 @@ class ErrorView extends StatelessWidget {
     message: message,
     icon: Icons.error_outline,
     iconColor: AppColors.error,
+    announce: true,
     action: onRetry == null
         ? action
         : TextButton.icon(
@@ -82,6 +84,7 @@ class _MessageView extends StatelessWidget {
     required this.icon,
     required this.iconColor,
     this.action,
+    this.announce = false,
   });
 
   final String title;
@@ -90,35 +93,48 @@ class _MessageView extends StatelessWidget {
   final Color iconColor;
   final Widget? action;
 
+  /// Screen readers read the message when it appears.
+  final bool announce;
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: AppSizes.largeIcon, color: iconColor),
-            const SizedBox(height: AppSpacing.lg),
-            Text(
-              title,
-              style: textTheme.titleMedium,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              message,
-              style: textTheme.bodyMedium?.copyWith(
-                color: AppColors.textSecondary,
+        child: Appear(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: AppSizes.largeIcon, color: iconColor),
+              const SizedBox(height: AppSpacing.lg),
+              Semantics(
+                container: true,
+                liveRegion: announce,
+                child: Column(
+                  children: [
+                    Text(
+                      title,
+                      style: textTheme.titleMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      message,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
               ),
-              textAlign: TextAlign.center,
-            ),
-            if (action != null) ...[
-              const SizedBox(height: AppSpacing.xl),
-              action!,
+              if (action != null) ...[
+                const SizedBox(height: AppSpacing.xl),
+                action!,
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

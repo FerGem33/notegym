@@ -12,7 +12,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Music Practice';
+  String get appName => 'NoteGym';
 
   @override
   String get navLearn => 'Learn';
@@ -81,49 +81,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notFoundMessage => 'This screen doesn\'t exist.';
 
   @override
-  String get galleryTitle => 'UI components';
-
-  @override
-  String get galleryButtons => 'Buttons';
-
-  @override
-  String get galleryButtonDefault => 'Primary button';
-
-  @override
-  String get galleryButtonLoading => 'Loading button';
-
-  @override
-  String get galleryButtonDisabled => 'Disabled button';
-
-  @override
-  String get galleryFields => 'Text fields';
-
-  @override
-  String get galleryFieldLabel => 'Sample field';
-
-  @override
-  String get galleryFieldHint => 'Type something';
-
-  @override
-  String get galleryFieldError => 'Sample error message';
-
-  @override
-  String get galleryStates => 'State views';
-
-  @override
-  String get galleryEmptyTitle => 'Nothing here yet';
-
-  @override
-  String get galleryEmptyMessage => 'Sample empty state.';
-
-  @override
-  String get galleryErrorTitle => 'Something went wrong';
-
-  @override
-  String get galleryErrorMessage => 'Sample error state.';
-
-  @override
-  String get loginSubtitle => 'Practice reading and recognizing music';
+  String get loginSubtitle => 'Train your music reading and your ear';
 
   @override
   String get emailLabel => 'Email';
@@ -407,7 +365,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String readingScore(int score, int run) {
-    return 'Score $score · In a row $run';
+    return 'Correct: $score · In a row: $run';
   }
 
   @override
