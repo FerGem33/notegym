@@ -23,7 +23,7 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 | 4 | Piano and staff | 2 | Done |
 | 5 | Audio engine | 3 | Done |
 | 6 | Note reading | 3 | Done |
-| 7 | Intervals | 4 | Pending |
+| 7 | Intervals | 4 | Done |
 | 8 | Chords | 4 | Pending |
 | 9 | Home and progression | 5 | Pending |
 | 10 | Profile and friends | 5 | Pending |
@@ -128,6 +128,7 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 - **Must not touch:** note-reading behavior, chords, rules (same exception as Phase 6).
 - **Done when:** sounds match the correct answer, replay works, wrong answers show the right one, and confusion stats are saved.
 - **Tests:** interval math and range, generator, confusion counts, exercise states.
+- **Status:** Done (2026-11-29). `flutter analyze` clean, 275 app tests and 94 emulator rules tests passing, debug build; no rules change needed. After the AI listed the phone and console checks (sound, replay, levels, confusion counts, leaving and offline), the owner reported that it works.
 
 ## Phase 8 — Chords
 

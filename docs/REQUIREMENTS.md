@@ -31,7 +31,7 @@ Phases refer to the [development plan](DEVELOPMENT_PLAN.md). Update **Status** o
 | R1 | Firebase | 1–3 | App initializes Firebase and uses Auth and Firestore | Done: the app initializes Firebase and uses Auth and Firestore; the owner confirmed on the phone and in the console |
 | R2 | Email/password authentication | 2 | Register, log in and log out on a real phone | Done: on the phone, the owner confirmed log in and log out; a screenshot shows the registered account with its display name in Profile |
 | R3 | Firestore in real time | 3, 6–10 | A leaderboard change on one account appears on another without refreshing | In progress: note reading saves to Firestore and shows progress from a live stream (confirmed by the owner); the two-account ranking is Phase 10 |
-| R4 | At least 3 working screens | 2, 6–10 | Login, Registration and the exercises work | Done: Log in, Registration and note reading work on the phone (owner's checks). Interval and chord training are still to come |
+| R4 | At least 3 working screens | 2, 6–10 | Login, Registration and the exercises work | Done: Log in, Registration and note reading work on the phone (owner's checks). Interval training works too (owner's report). Chord training is still to come |
 | R5 | 100% AI | All | [AI log](AI_LOG.md) and Git history | In progress |
 | P1 | Not a single prompt | All | One log entry per phase | In progress |
 | P2 | Constrain the AI | All | Each phase lists what may and must not be touched; [AI rules](../CLAUDE.md) | In progress |

@@ -1,8 +1,10 @@
 import 'package:final_proyect/app/routes.dart';
 import 'package:final_proyect/core/domain/data_failure.dart';
+import 'package:final_proyect/core/widgets/exercise/answer_option.dart';
 import 'package:final_proyect/core/widgets/piano/piano_keyboard.dart';
 import 'package:final_proyect/core/widgets/staff/staff_view.dart';
 import 'package:final_proyect/features/auth/domain/auth_failure.dart';
+import 'package:final_proyect/features/profile/domain/profile_models.dart';
 import 'package:final_proyect/features/progress/domain/completed_round.dart';
 import 'package:final_proyect/features/progress/domain/unit_id.dart';
 import 'package:final_proyect/features/progress/presentation/progress_providers.dart';
@@ -21,7 +23,6 @@ const _signedInRoutes = [
   Routes.learn,
   Routes.noteReading,
   '${Routes.noteReading}/unknown',
-  Routes.intervals,
   Routes.chords,
   Routes.results,
   Routes.ranking,
@@ -71,7 +72,12 @@ void main() {
         final progress = FakeProgressRepository();
         // Real-looking values for the progress card.
         final profiles = FakeProfileRepository()
-          ..user = emptyUser
+          // The intervals unit done: all twelve answers are offered.
+          ..user = const UserProfile(
+            displayName: 'Ana',
+            language: 'en',
+            unitProgress: {UnitId.intervals: 3},
+          )
           ..publicProfile = emptyPublicProfile;
         await pumpApp(
           tester,
@@ -130,6 +136,22 @@ void main() {
         tester.binding.handleAppLifecycleStateChanged(
           AppLifecycleState.resumed,
         );
+
+        // Interval training with all twelve answers, answered, and quitting.
+        await visit(Routes.intervals);
+        await visit(Routes.intervalRound);
+        expect(find.byType(AnswerOption), findsNWidgets(12));
+        final choice = find.byType(AnswerOption).first;
+        await tester.ensureVisible(choice);
+        await pumpFrames(tester);
+        await tester.tap(choice);
+        await pumpFrames(tester);
+        expect(tester.takeException(), isNull, reason: 'interval feedback');
+        await tester.tap(find.byType(CloseButton));
+        await pumpFrames(tester);
+        expect(tester.takeException(), isNull, reason: 'interval quit');
+        await tester.tap(find.byType(TextButton).last);
+        await pumpFrames(tester);
 
         // Results with the longest save message and a retry button.
         final results = containerOf(tester).read(lastRoundProvider.notifier);

@@ -18,7 +18,6 @@
   "noteReadingSummary": "Read notes on the staff",
   "intervalsTitle": "Intervals",
   "intervalsSummary": "Recognize intervals by ear",
-  "intervalsPlaceholder": "You will hear two notes and name the interval.",
   "chordsTitle": "Chords",
   "chordsSummary": "Recognize chord quality by ear",
   "chordsPlaceholder": "You will hear a chord and name its quality.",
@@ -384,5 +383,75 @@
   "saveSynced": "Progress saved",
   "saveWaiting": "Saved on this phone. It will sync when you're online.",
   "saveFailed": "Couldn't save this round.",
-  "saveNothing": "No answers, so nothing was saved."
+  "saveNothing": "No answers, so nothing was saved.",
+  "intervalMinorSecond": "Minor 2nd",
+  "intervalMajorSecond": "Major 2nd",
+  "intervalMinorThird": "Minor 3rd",
+  "intervalMajorThird": "Major 3rd",
+  "intervalPerfectFourth": "Perfect 4th",
+  "intervalTritone": "Tritone",
+  "intervalPerfectFifth": "Perfect 5th",
+  "intervalMinorSixth": "Minor 6th",
+  "intervalMajorSixth": "Major 6th",
+  "intervalMinorSeventh": "Minor 7th",
+  "intervalMajorSeventh": "Major 7th",
+  "intervalOctave": "Octave",
+  "intervalsRules": "Each round has {questions} intervals, with the lower note first. It passes with {percent}% or more.",
+  "@intervalsRules": {
+    "placeholders": {
+      "questions": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "intervalsLevel": "Level {level} of {total}",
+  "@intervalsLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "intervalsMore": "Pass a round to add more intervals.",
+  "startRound": "Start round",
+  "intervalQuestion": "Which interval is this?",
+  "intervalHint": "Turn up your media volume. Listen as often as you need.",
+  "replay": "Replay",
+  "intervalCorrect": "Correct! It's the {interval}.",
+  "@intervalCorrect": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      }
+    }
+  },
+  "intervalWrong": "Not quite. It was the {interval}.",
+  "@intervalWrong": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      }
+    }
+  },
+  "nextQuestion": "Next",
+  "seeResults": "See results",
+  "questionOf": "Question {number} of {total}",
+  "@questionOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "optionCorrect": "right answer",
+  "optionWrong": "your answer, wrong"
 }

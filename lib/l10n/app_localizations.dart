@@ -207,12 +207,6 @@ abstract class AppLocalizations {
   /// **'Recognize intervals by ear'**
   String get intervalsSummary;
 
-  /// No description provided for @intervalsPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'You will hear two notes and name the interval.'**
-  String get intervalsPlaceholder;
-
   /// No description provided for @chordsTitle.
   ///
   /// In en, this message translates to:
@@ -1082,6 +1076,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No answers, so nothing was saved.'**
   String get saveNothing;
+
+  /// No description provided for @intervalMinorSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor 2nd'**
+  String get intervalMinorSecond;
+
+  /// No description provided for @intervalMajorSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Major 2nd'**
+  String get intervalMajorSecond;
+
+  /// No description provided for @intervalMinorThird.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor 3rd'**
+  String get intervalMinorThird;
+
+  /// No description provided for @intervalMajorThird.
+  ///
+  /// In en, this message translates to:
+  /// **'Major 3rd'**
+  String get intervalMajorThird;
+
+  /// No description provided for @intervalPerfectFourth.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect 4th'**
+  String get intervalPerfectFourth;
+
+  /// No description provided for @intervalTritone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tritone'**
+  String get intervalTritone;
+
+  /// No description provided for @intervalPerfectFifth.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect 5th'**
+  String get intervalPerfectFifth;
+
+  /// No description provided for @intervalMinorSixth.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor 6th'**
+  String get intervalMinorSixth;
+
+  /// No description provided for @intervalMajorSixth.
+  ///
+  /// In en, this message translates to:
+  /// **'Major 6th'**
+  String get intervalMajorSixth;
+
+  /// No description provided for @intervalMinorSeventh.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor 7th'**
+  String get intervalMinorSeventh;
+
+  /// No description provided for @intervalMajorSeventh.
+  ///
+  /// In en, this message translates to:
+  /// **'Major 7th'**
+  String get intervalMajorSeventh;
+
+  /// No description provided for @intervalOctave.
+  ///
+  /// In en, this message translates to:
+  /// **'Octave'**
+  String get intervalOctave;
+
+  /// No description provided for @intervalsRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Each round has {questions} intervals, with the lower note first. It passes with {percent}% or more.'**
+  String intervalsRules(int questions, int percent);
+
+  /// No description provided for @intervalsLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} of {total}'**
+  String intervalsLevel(int level, int total);
+
+  /// No description provided for @intervalsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass a round to add more intervals.'**
+  String get intervalsMore;
+
+  /// No description provided for @startRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Start round'**
+  String get startRound;
+
+  /// No description provided for @intervalQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Which interval is this?'**
+  String get intervalQuestion;
+
+  /// No description provided for @intervalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn up your media volume. Listen as often as you need.'**
+  String get intervalHint;
+
+  /// No description provided for @replay.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay'**
+  String get replay;
+
+  /// No description provided for @intervalCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct! It\'s the {interval}.'**
+  String intervalCorrect(String interval);
+
+  /// No description provided for @intervalWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite. It was the {interval}.'**
+  String intervalWrong(String interval);
+
+  /// No description provided for @nextQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextQuestion;
+
+  /// No description provided for @seeResults.
+  ///
+  /// In en, this message translates to:
+  /// **'See results'**
+  String get seeResults;
+
+  /// No description provided for @questionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number} of {total}'**
+  String questionOf(int number, int total);
+
+  /// No description provided for @optionCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'right answer'**
+  String get optionCorrect;
+
+  /// No description provided for @optionWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'your answer, wrong'**
+  String get optionWrong;
 }
 
 class _AppLocalizationsDelegate

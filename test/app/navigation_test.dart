@@ -74,7 +74,19 @@ void main() {
     expect(find.byType(HomeScreen), findsOneWidget);
   });
 
-  const exercises = {'Intervals': IntervalsScreen, 'Chords': ChordsScreen};
+  testWidgets('Intervals opens full screen from Learn', (tester) async {
+    useDeviceLocale(tester, 'en');
+    await pumpSignedIn(tester);
+
+    await tapText(tester, 'Intervals');
+    expect(find.byType(IntervalsScreen), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+
+    await systemBack(tester);
+    expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
+  const exercises = {'Chords': ChordsScreen};
 
   for (final MapEntry(key: title, value: screen) in exercises.entries) {
     testWidgets('$title opens full screen and leads to results', (

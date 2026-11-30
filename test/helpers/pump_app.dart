@@ -5,6 +5,7 @@ import 'package:final_proyect/app/router.dart';
 import 'package:final_proyect/core/audio/audio_providers.dart';
 import 'package:final_proyect/core/settings/language_store.dart';
 import 'package:final_proyect/core/settings/locale_controller.dart';
+import 'package:final_proyect/features/intervals/presentation/interval_providers.dart';
 import 'package:final_proyect/features/auth/presentation/auth_providers.dart';
 import 'package:final_proyect/features/note_reading/presentation/note_round_controller.dart';
 import 'package:final_proyect/features/profile/presentation/profile_providers.dart';
@@ -55,6 +56,7 @@ Future<void> pumpApp(
           () => now ?? DateTime(2026, 11, 28, 12),
         ),
         roundRandomProvider.overrideWithValue(Random(1)),
+        intervalRandomProvider.overrideWithValue(Random(1)),
         profileRepositoryProvider.overrideWithValue(
           profiles ?? FakeProfileRepository(),
         ),

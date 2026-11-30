@@ -13,6 +13,7 @@ abstract final class Routes {
   /// A note reading round; [content] is a `ReadingContent` name.
   static String noteRound(String content) => '$noteReading/$content';
   static const intervals = '/learn/intervals';
+  static const intervalRound = '/learn/intervals/round';
   static const chords = '/learn/chords';
   static const results = '/learn/results';
 

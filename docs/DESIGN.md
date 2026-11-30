@@ -56,6 +56,10 @@ Primary button (with loading and disabled states), text field (label and error t
 
 Built in Phase 1, in `lib/core/widgets/`: primary button, text field, empty, error and loading views, and the language switch. Phase 2 added a password field with show/hide and a success or error banner in `features/auth/presentation/widgets/`. In debug builds, Profile → UI components shows them. Phase 4 added the staff (`widgets/staff/`) and piano (`widgets/piano/`); in debug builds, Profile → Staff and piano demo shows them. The rest are built with the phases that need them. Tokens are in `lib/app/theme/`.
 
+## Ear exercises
+
+Answers are large buttons: two columns on phones, four on wide screens and one if large text needs it. After answering, the right one gets a green border and check, a wrong choice a red border and cross, and the others fade; screen readers hear "right answer" or "your answer, wrong". The result and **Next** appear above the options, so they're visible without scrolling.
+
 ## Staff and piano
 
 - **Staff:** one note, shown as a quarter note with its stem up below the middle line and down otherwise, with ledger lines and a sharp or flat. Naturals show no sign. It draws two steps beyond each reading range, up to two ledger lines. The system text scale doesn't move or resize notes.

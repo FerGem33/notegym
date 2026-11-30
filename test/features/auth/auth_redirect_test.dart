@@ -10,6 +10,7 @@ const _protected = [
   Routes.learn,
   Routes.noteReading,
   Routes.intervals,
+  Routes.intervalRound,
   Routes.chords,
   Routes.results,
   Routes.ranking,

@@ -2,7 +2,7 @@
 
 A Duolingo-style app for practicing **sight-reading** and **ear training**, built with Flutter and Firebase. Final project for a mobile development class, 100% AI-coded.
 
-> **Status (2026-11-28):** Phases 1–3 done: the app has email/password accounts, creates Firestore profiles and is protected by deployed security rules. Phase 4 (staff and piano, in a debug-only demo) is done. Phase 5 (piano audio) is done. Phase 6 (timed note reading with XP and saved progress) is done. Other screens are placeholders; there is no Firestore data, audio or exercises yet. See the [development plan](docs/DEVELOPMENT_PLAN.md) for progress.
+> **Status (2026-11-28):** Phases 1–3 done: the app has email/password accounts, creates Firestore profiles and is protected by deployed security rules. Phase 4 (staff and piano, in a debug-only demo) is done. Phase 5 (piano audio) is done. Phase 6 (timed note reading with XP and saved progress) is done. Phase 7 (interval ear training) is done. Other screens are placeholders; there is no Firestore data, audio or exercises yet. See the [development plan](docs/DEVELOPMENT_PLAN.md) for progress.
 
 ## Planned features
 

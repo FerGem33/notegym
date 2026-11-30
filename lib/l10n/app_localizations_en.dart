@@ -66,10 +66,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get intervalsSummary => 'Recognize intervals by ear';
 
   @override
-  String get intervalsPlaceholder =>
-      'You will hear two notes and name the interval.';
-
-  @override
   String get chordsTitle => 'Chords';
 
   @override
@@ -584,4 +580,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveNothing => 'No answers, so nothing was saved.';
+
+  @override
+  String get intervalMinorSecond => 'Minor 2nd';
+
+  @override
+  String get intervalMajorSecond => 'Major 2nd';
+
+  @override
+  String get intervalMinorThird => 'Minor 3rd';
+
+  @override
+  String get intervalMajorThird => 'Major 3rd';
+
+  @override
+  String get intervalPerfectFourth => 'Perfect 4th';
+
+  @override
+  String get intervalTritone => 'Tritone';
+
+  @override
+  String get intervalPerfectFifth => 'Perfect 5th';
+
+  @override
+  String get intervalMinorSixth => 'Minor 6th';
+
+  @override
+  String get intervalMajorSixth => 'Major 6th';
+
+  @override
+  String get intervalMinorSeventh => 'Minor 7th';
+
+  @override
+  String get intervalMajorSeventh => 'Major 7th';
+
+  @override
+  String get intervalOctave => 'Octave';
+
+  @override
+  String intervalsRules(int questions, int percent) {
+    return 'Each round has $questions intervals, with the lower note first. It passes with $percent% or more.';
+  }
+
+  @override
+  String intervalsLevel(int level, int total) {
+    return 'Level $level of $total';
+  }
+
+  @override
+  String get intervalsMore => 'Pass a round to add more intervals.';
+
+  @override
+  String get startRound => 'Start round';
+
+  @override
+  String get intervalQuestion => 'Which interval is this?';
+
+  @override
+  String get intervalHint =>
+      'Turn up your media volume. Listen as often as you need.';
+
+  @override
+  String get replay => 'Replay';
+
+  @override
+  String intervalCorrect(String interval) {
+    return 'Correct! It\'s the $interval.';
+  }
+
+  @override
+  String intervalWrong(String interval) {
+    return 'Not quite. It was the $interval.';
+  }
+
+  @override
+  String get nextQuestion => 'Next';
+
+  @override
+  String get seeResults => 'See results';
+
+  @override
+  String questionOf(int number, int total) {
+    return 'Question $number of $total';
+  }
+
+  @override
+  String get optionCorrect => 'right answer';
+
+  @override
+  String get optionWrong => 'your answer, wrong';
 }

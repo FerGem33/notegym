@@ -11,6 +11,7 @@ import 'package:final_proyect/features/auth/presentation/splash_screen.dart';
 import 'package:final_proyect/features/chords/presentation/chords_screen.dart';
 import 'package:final_proyect/features/friends/presentation/ranking_screen.dart';
 import 'package:final_proyect/features/home/presentation/home_screen.dart';
+import 'package:final_proyect/features/intervals/presentation/interval_round_screen.dart';
 import 'package:final_proyect/features/intervals/presentation/intervals_screen.dart';
 import 'package:final_proyect/features/note_reading/domain/reading_content.dart';
 import 'package:final_proyect/features/note_reading/presentation/note_reading_screen.dart';
@@ -121,7 +122,19 @@ GoRouter createRouter({
                       ),
                     ],
                   ),
-                  fullScreen(Routes.intervals, const IntervalsScreen()),
+                  fullScreen(
+                    Routes.intervals,
+                    const IntervalsScreen(),
+                    routes: [
+                      GoRoute(
+                        path: _child(Routes.intervalRound),
+                        parentNavigatorKey: rootKey,
+                        // A new round for each visit.
+                        builder: (context, state) =>
+                            IntervalRoundScreen(key: state.pageKey),
+                      ),
+                    ],
+                  ),
                   fullScreen(Routes.chords, const ChordsScreen()),
                   fullScreen(Routes.results, const ResultsScreen()),
                 ],

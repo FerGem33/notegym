@@ -47,6 +47,20 @@ Flow: signed out → Login ⇄ Registration. Signed in → bottom navigation wit
 - If the sounds can't load, the player can retry or play without sound.
 - No content is locked yet; Phase 9 adds the unlocks.
 
+**Interval rounds** (built in Phase 7; the values are *defaults*):
+
+| Passing rounds of the unit | Intervals offered |
+|---|---|
+| 0 (level 1) | Major 2nd, major 3rd, perfect 5th, octave |
+| 1 (level 2) | Adds minor 2nd, minor 3rd, perfect 4th |
+| 2 or more (level 3) | All twelve, including the tritone and the 6ths and 7ths |
+
+- 10 questions, untimed. The lower note plays first, then the upper one 0.8 s later. Only ascending intervals.
+- The lower note is random from C3 to B4. The same interval on the same note is never asked twice in a row; the same interval on another note can be.
+- The interval plays by itself; **Replay** works any time, also after answering. The player moves on with **Next**.
+- A wrong answer marks both the right one and the chosen one, and counts as a confusion for the interval asked.
+- A round can't be played without sound: if loading fails, only retry is offered.
+
 ## Progression
 
 - **XP** *(default)*: 2 per correct answer; +10 for a round with at least 80% accuracy and 10 or more answers; +40 once a day for the daily challenge. One round earns at most 200, the most the security rules accept in one write. Mockup values are illustrative.
