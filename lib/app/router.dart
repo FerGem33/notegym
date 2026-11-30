@@ -11,6 +11,7 @@ import 'package:final_proyect/features/auth/presentation/splash_screen.dart';
 import 'package:final_proyect/features/chords/presentation/chord_round_screen.dart';
 import 'package:final_proyect/features/chords/presentation/chords_screen.dart';
 import 'package:final_proyect/features/friends/presentation/ranking_screen.dart';
+import 'package:final_proyect/features/home/presentation/daily_challenge_screen.dart';
 import 'package:final_proyect/features/home/presentation/home_screen.dart';
 import 'package:final_proyect/features/intervals/presentation/interval_round_screen.dart';
 import 'package:final_proyect/features/intervals/presentation/intervals_screen.dart';
@@ -19,7 +20,9 @@ import 'package:final_proyect/features/note_reading/presentation/note_reading_sc
 import 'package:final_proyect/features/note_reading/presentation/note_round_screen.dart';
 import 'package:final_proyect/features/profile/presentation/component_gallery_screen.dart';
 import 'package:final_proyect/features/profile/presentation/profile_screen.dart';
+import 'package:final_proyect/features/progress/domain/unit_id.dart';
 import 'package:final_proyect/features/progress/presentation/results_screen.dart';
+import 'package:final_proyect/features/progress/presentation/unit_gate.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -48,6 +51,21 @@ final routerProvider = Provider<GoRouter>((ref) {
 
 /// Child paths are the part of each [Routes] value after its parent.
 String _child(String path) => path.substring(path.lastIndexOf('/') + 1);
+
+Widget _readingRoute(
+  GoRouterState state,
+  Widget Function(ReadingContent content) screen,
+) {
+  final content = ReadingContent.values
+      .asNameMap()[state.pathParameters['content']];
+  return content == null
+      ? const NotFoundScreen()
+      : UnitGate(
+          key: state.pageKey,
+          unit: content.unit,
+          child: screen(content),
+        );
+}
 
 GoRouter createRouter({
   Listenable? refreshListenable,
@@ -102,52 +120,76 @@ GoRouter createRouter({
                 path: Routes.learn,
                 builder: (context, state) => const HomeScreen(),
                 routes: [
-                  fullScreen(
-                    Routes.noteReading,
-                    const NoteReadingScreen(),
+                  // Every route of a unit is gated, so a locked one can't
+                  // be opened however it's reached.
+                  GoRoute(
+                    path: '${_child(Routes.noteReading)}/:content',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => _readingRoute(
+                      state,
+                      (content) => NoteReadingScreen(content: content),
+                    ),
                     routes: [
                       GoRoute(
-                        path: ':content',
+                        path: 'round',
                         parentNavigatorKey: rootKey,
-                        builder: (context, state) {
-                          final content = ReadingContent.values
-                              .asNameMap()[state.pathParameters['content']];
-                          return content == null
-                              ? const NotFoundScreen()
-                              : NoteRoundScreen(
-                                  // A new round for each visit.
-                                  key: state.pageKey,
-                                  content: content,
-                                );
-                        },
+                        builder: (context, state) => _readingRoute(
+                          state,
+                          (content) => NoteRoundScreen(
+                            // A new round for each visit.
+                            key: state.pageKey,
+                            content: content,
+                          ),
+                        ),
                       ),
                     ],
                   ),
-                  fullScreen(
-                    Routes.intervals,
-                    const IntervalsScreen(),
+                  GoRoute(
+                    path: _child(Routes.intervals),
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => const UnitGate(
+                      unit: UnitId.intervals,
+                      child: IntervalsScreen(),
+                    ),
                     routes: [
                       GoRoute(
                         path: _child(Routes.intervalRound),
                         parentNavigatorKey: rootKey,
                         // A new round for each visit.
-                        builder: (context, state) =>
-                            IntervalRoundScreen(key: state.pageKey),
+                        builder: (context, state) => UnitGate(
+                          key: state.pageKey,
+                          unit: UnitId.intervals,
+                          child: IntervalRoundScreen(key: state.pageKey),
+                        ),
                       ),
                     ],
                   ),
-                  fullScreen(
-                    Routes.chords,
-                    const ChordsScreen(),
+                  GoRoute(
+                    path: _child(Routes.chords),
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => const UnitGate(
+                      unit: UnitId.chords,
+                      child: ChordsScreen(),
+                    ),
                     routes: [
                       GoRoute(
                         path: _child(Routes.chordRound),
                         parentNavigatorKey: rootKey,
                         // A new round for each visit.
-                        builder: (context, state) =>
-                            ChordRoundScreen(key: state.pageKey),
+                        builder: (context, state) => UnitGate(
+                          key: state.pageKey,
+                          unit: UnitId.chords,
+                          child: ChordRoundScreen(key: state.pageKey),
+                        ),
                       ),
                     ],
+                  ),
+                  GoRoute(
+                    path: _child(Routes.dailyChallenge),
+                    parentNavigatorKey: rootKey,
+                    // A new round for each visit.
+                    builder: (context, state) =>
+                        DailyChallengeScreen(key: state.pageKey),
                   ),
                   fullScreen(Routes.results, const ResultsScreen()),
                 ],

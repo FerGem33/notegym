@@ -13,9 +13,7 @@
   "loginTitle": "Log in",
   "loginCreateAccount": "Create an account",
   "registerTitle": "Create account",
-  "learnSubtitle": "Choose a practice mode",
   "noteReadingTitle": "Note reading",
-  "noteReadingSummary": "Read notes on the staff",
   "intervalsTitle": "Intervals",
   "intervalsSummary": "Recognize intervals by ear",
   "chordsTitle": "Chords",
@@ -208,7 +206,6 @@
       }
     }
   },
-  "readingChoose": "Choose what to practice",
   "readingRules": "Rounds last {seconds} seconds. A round passes with {percent}% or more and at least {answers} answers.",
   "@readingRules": {
     "placeholders": {
@@ -484,5 +481,79 @@
         "type": "String"
       }
     }
-  }
+  },
+  "pathTitle": "Lesson path",
+  "lessonCurrent": "Continue here",
+  "lessonLocked": "Complete {unit} to unlock",
+  "@lessonLocked": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "lockedTitle": "Lesson locked",
+  "lockedMessage": "Complete {unit} to unlock this lesson.",
+  "@lockedMessage": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "lockedUnknownMessage": "Your progress is needed to open this lesson. Check your connection and try again.",
+  "dailyGoalReached": "Daily goal reached",
+  "challengeTitle": "Daily challenge",
+  "challengeRules": "{notes} notes in {seconds} seconds. Answer them all with {percent}% or more for +{xp} XP.",
+  "@challengeRules": {
+    "placeholders": {
+      "notes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "challengeStart": "Start challenge",
+  "challengeDone": "Completed today. Come back tomorrow for a new one.",
+  "challengeNoteOf": "Note {number} of {total}",
+  "@challengeNoteOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "challengeCompleted": "Daily challenge completed!",
+  "challengeAlreadyRewarded": "Today's challenge reward was already earned.",
+  "challengeNotCompleted": "To earn the reward, answer all {notes} notes with {percent}% or more.",
+  "@challengeNotCompleted": {
+    "placeholders": {
+      "notes": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsChallengeReward": "Includes the {xp} XP daily challenge reward",
+  "@resultsChallengeReward": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "debugUnlockAll": "Debug: unlock all lessons"
 }

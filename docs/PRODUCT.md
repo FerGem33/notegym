@@ -45,7 +45,7 @@ Flow: signed out → Login ⇄ Registration. Signed in → bottom navigation wit
 - Only the first key pressed for each note counts. Feedback stays 0.6 s after a right answer and 1.6 s after a mistake, while the clock runs.
 - Leaving the app pauses the clock and hides the note until the player taps Resume. Quitting asks first and pauses meanwhile.
 - If the sounds can't load, the player can retry or play without sound.
-- No content is locked yet; Phase 9 adds the unlocks.
+- Each reading unit has its own introduction with **Start round**, opened from the lesson path.
 
 **Interval rounds** (built in Phase 7; the values are *defaults*):
 
@@ -75,6 +75,18 @@ Flow: signed out → Login ⇄ Registration. Signed in → bottom navigation wit
 - **Streak:** consecutive days, by the phone's local date, with at least one completed round. A quit round doesn't count, nor does a round without any answer: neither saves anything. Missing a day resets it.
 - **Lesson path:** Treble clef → Bass clef → Accidentals → Intervals → Chords. A unit is completed after 3 rounds with at least 80% accuracy and 10 or more answers *(default)*, which unlocks the next one.
 - **Daily challenge:** 20 notes in 60 seconds, generated from the date, using only unlocked reading content.
+
+**Lesson path and challenge** (built in Phase 9; the values are *defaults*):
+
+- Only the first unit starts open. A locked unit says what to complete and can't be opened, also by its route. The first unfinished open unit is marked **Continue here**.
+- A unit with at least one passing round stays open. This keeps progress made before there were locks.
+- Without a profile, or if progress can't be read, only the first unit opens and there is no challenge.
+- The challenge reward needs all 20 notes answered within the time with at least 80% right. The round ends after the 20th note's feedback.
+- A rewarded round earns its normal XP plus 40 (90 at most). Failed attempts can be repeated and earn normal XP. After the reward, Home shows the challenge as done; playing again from the results earns no second reward.
+- A challenge round counts toward the streak, daily and weekly XP and skill stats, but toward no unit.
+- The notes are the same for every attempt on a local date with the same unlocked reading units; unlocking another one changes them. A challenge started before midnight is the earlier day's.
+- Streak, daily goal and challenge refresh when the day changes with the app open, and when it returns to the foreground.
+- Debug builds have a switch on Home that opens every unit. It isn't saved and changes no progress, but rounds played that way are saved normally.
 - **Weekly ranking:** XP earned in the current week (UTC, ISO week) among you and your accepted friends.
 
 ## Social

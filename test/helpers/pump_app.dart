@@ -39,6 +39,7 @@ Future<void> pumpApp(
   FakeAudioEngine? audio,
   FakeProgressRepository? progress,
   DateTime? now,
+  DateTime Function()? clock,
   bool settle = true,
 }) async {
   final languageStore = store ?? await PreferencesLanguageStore.load();
@@ -54,7 +55,7 @@ Future<void> pumpApp(
           progress ?? FakeProgressRepository(),
         ),
         clockProvider.overrideWithValue(
-          () => now ?? DateTime(2026, 11, 28, 12),
+          clock ?? () => now ?? DateTime(2026, 11, 28, 12),
         ),
         roundRandomProvider.overrideWithValue(Random(1)),
         intervalRandomProvider.overrideWithValue(Random(1)),

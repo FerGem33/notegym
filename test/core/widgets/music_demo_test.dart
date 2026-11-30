@@ -38,8 +38,10 @@ Future<FakeAudioEngine> _openDemo(
     auth: FakeAuthRepository(user: testUser),
     audio: audio,
   );
+  // No button leads here any more; only the debug route.
   await tapText(tester, 'Profile');
-  await tapText(tester, 'Staff and piano demo');
+  routerOf(tester).go(Routes.musicDemo);
+  await tester.pumpAndSettle();
   return audio;
 }
 
@@ -48,7 +50,7 @@ SampleVoice _voice(String code) => PianoSamples.voiceFor(Pitch.parse(code));
 void main() {
   setUp(useEmptyPreferences);
 
-  testWidgets('opens from Profile, full screen', (tester) async {
+  testWidgets('the debug route opens full screen', (tester) async {
     await _openDemo(tester);
 
     expect(find.byType(MusicDemoScreen), findsOneWidget);

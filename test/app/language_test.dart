@@ -48,7 +48,7 @@ void main() {
       expect(find.text(label), findsOneWidget);
     }
 
-    await tapText(tester, 'Acordes');
+    await tapText(tester, 'Clave de sol');
     final context = tester.element(find.byType(BackButton));
     expect(MaterialLocalizations.of(context).backButtonTooltip, 'Atrás');
   });

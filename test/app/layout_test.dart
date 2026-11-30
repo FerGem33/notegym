@@ -21,8 +21,11 @@ const _signedOutRoutes = [Routes.login, Routes.register, Routes.resetPassword];
 
 const _signedInRoutes = [
   Routes.learn,
-  Routes.noteReading,
+  '${Routes.noteReading}/treble',
+  '${Routes.noteReading}/bass',
+  '${Routes.noteReading}/accidentals',
   '${Routes.noteReading}/unknown',
+  Routes.intervals,
   Routes.chords,
   Routes.results,
   Routes.ranking,
@@ -76,7 +79,18 @@ void main() {
           ..user = const UserProfile(
             displayName: 'Ana',
             language: 'en',
-            unitProgress: {UnitId.intervals: 3, UnitId.chords: 3},
+            totalXp: 123456,
+            streakCount: 365,
+            lastPracticeDate: '2026-11-28',
+            dailyDate: '2026-11-28',
+            dailyXp: 250,
+            unitProgress: {
+              UnitId.treble: 3,
+              UnitId.bass: 3,
+              UnitId.accidentals: 3,
+              UnitId.intervals: 3,
+              UnitId.chords: 3,
+            },
           )
           ..publicProfile = emptyPublicProfile;
         await pumpApp(
@@ -114,6 +128,8 @@ void main() {
 
         // A running round with feedback on screen, then paused.
         await visit(Routes.noteRound('accidentals'));
+        // One more frame: the lock check waits for the progress first.
+        await tester.pump();
         expect(find.byType(StaffView), findsOneWidget);
         await tester.tapAt(
           tester.getRect(find.byType(PianoKeyboard)).bottomLeft +
@@ -136,6 +152,21 @@ void main() {
         tester.binding.handleAppLifecycleStateChanged(
           AppLifecycleState.resumed,
         );
+
+        // The daily challenge, running with feedback.
+        await visit(Routes.dailyChallenge);
+        await tester.pump();
+        expect(find.byType(StaffView), findsOneWidget);
+        await tester.tapAt(
+          tester.getRect(find.byType(PianoKeyboard)).bottomLeft +
+              const Offset(8, -8),
+        );
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(tester.takeException(), isNull, reason: 'challenge feedback');
+        await tester.tap(find.byType(CloseButton));
+        await pumpFrames(tester);
+        await tester.tap(find.byType(TextButton).last);
+        await pumpFrames(tester);
 
         // Interval training with all twelve answers, answered, and quitting.
         await visit(Routes.intervals);
@@ -183,6 +214,37 @@ void main() {
           replayPath: Routes.noteRound('accidentals'),
         );
         await visit(Routes.results);
+
+        // The longest results: a completed daily challenge.
+        progress.failure = null;
+        await results.finish(
+          CompletedRound.dailyChallenge(
+            date: '2026-11-28',
+            answers: [
+              for (var i = 0; i < 20; i++)
+                const SkillAnswer('read_treble_C4', correct: true),
+            ],
+          ),
+          replayPath: Routes.dailyChallenge,
+        );
+        await pumpFrames(tester);
+        expect(tester.takeException(), isNull, reason: 'challenge results');
+        // Stops the timer that waits for the server.
+        progress.accept();
+        await pumpFrames(tester);
+
+        // A Home with locked lessons and the challenge still to do.
+        profiles.user = emptyUser;
+        containerOf(tester).invalidate(userProgressProvider);
+        await visit(Routes.learn);
+        await tester.drag(
+          find.byType(SingleChildScrollView).first,
+          const Offset(0, -3000),
+        );
+        await pumpFrames(tester);
+        expect(tester.takeException(), isNull, reason: 'new account Home');
+        await visit(Routes.chords);
+        expect(find.byIcon(Icons.lock_outline), findsOneWidget);
       });
     }
   }

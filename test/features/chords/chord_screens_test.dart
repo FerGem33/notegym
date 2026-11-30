@@ -24,7 +24,12 @@ class Fakes {
   final audio = FakeAudioEngine();
   final progress = FakeProgressRepository();
   final profiles = FakeProfileRepository()
-    ..user = emptyUser
+    // The previous unit is completed, so chords is unlocked.
+    ..user = const UserProfile(
+      displayName: 'Ana',
+      language: 'en',
+      unitProgress: {UnitId.intervals: 3},
+    )
     ..publicProfile = emptyPublicProfile;
 }
 
@@ -151,18 +156,6 @@ void main() {
       await openIntro(tester, fakes: fakes);
 
       expect(find.text('Completed'), findsOneWidget);
-    });
-
-    testWidgets('without a profile, practice is still possible', (
-      tester,
-    ) async {
-      final fakes = Fakes()..profiles.user = null;
-      await openIntro(tester, fakes: fakes);
-
-      expect(find.textContaining('Passing rounds'), findsNothing);
-      await tapText(tester, 'Start round');
-      await listen(tester);
-      expect(find.byType(AnswerOption), findsNWidgets(4));
     });
   });
 

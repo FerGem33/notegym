@@ -88,6 +88,22 @@ describe('saving a round', () => {
     ]).commit());
   });
 
+  test('a daily challenge round with its reward is accepted', async () => {
+    await assertSucceeds(batchOf(db, fixture.challengeRound).commit());
+
+    const user = await read(`users/${ALICE}`);
+    assert.equal(user.challengeDate, '2026-11-28');
+    assert.equal(user.totalXp, 86);
+    // It counts toward no unit.
+    assert.deepEqual(user.unitProgress, {});
+  });
+
+  test('a challenge date must be a date', async () => {
+    const writes = structuredClone(fixture.challengeRound);
+    writes[0].data.challengeDate = 'today';
+    await assertFails(batchOf(db, writes).commit());
+  });
+
   test('a large accidentals round fits in one batch', async () => {
     const skills = [];
     for (const [clef, octaves] of [['treble', [4, 5]], ['bass', [2, 3]]]) {

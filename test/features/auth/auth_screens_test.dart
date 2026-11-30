@@ -316,7 +316,7 @@ void main() {
       useDeviceLocale(tester, 'en');
       final auth = FakeAuthRepository(user: testUser);
       await pumpApp(tester, auth: auth);
-      await tapText(tester, 'Chords');
+      await tapText(tester, 'Treble clef');
 
       auth.emit(null);
       await tester.pumpAndSettle();

@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:final_proyect/core/music/pitch.dart';
 import 'package:final_proyect/features/note_reading/domain/note_round.dart';
-import 'package:final_proyect/features/note_reading/domain/reading_content.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,8 +12,7 @@ final roundRandomProvider = Provider<Random>((ref) => Random());
 /// Runs a [NoteRound] against a real timer. The timer only exists while the
 /// round is playing.
 class NoteRoundController extends ChangeNotifier {
-  NoteRoundController(ReadingContent content, Random random)
-    : round = NoteRound(content, random);
+  NoteRoundController(this.round);
 
   static const tick = Duration(milliseconds: 100);
 

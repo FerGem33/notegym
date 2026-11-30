@@ -177,23 +177,11 @@ abstract class AppLocalizations {
   /// **'Create account'**
   String get registerTitle;
 
-  /// No description provided for @learnSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a practice mode'**
-  String get learnSubtitle;
-
   /// No description provided for @noteReadingTitle.
   ///
   /// In en, this message translates to:
   /// **'Note reading'**
   String get noteReadingTitle;
-
-  /// No description provided for @noteReadingSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'Read notes on the staff'**
-  String get noteReadingSummary;
 
   /// No description provided for @intervalsTitle.
   ///
@@ -819,12 +807,6 @@ abstract class AppLocalizations {
   /// **'Passing rounds: {done} of {total}'**
   String unitRounds(int done, int total);
 
-  /// No description provided for @readingChoose.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what to practice'**
-  String get readingChoose;
-
   /// No description provided for @readingRules.
   ///
   /// In en, this message translates to:
@@ -1274,6 +1256,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not quite. The chord was {quality}.'**
   String chordWrong(String quality);
+
+  /// No description provided for @pathTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson path'**
+  String get pathTitle;
+
+  /// No description provided for @lessonCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue here'**
+  String get lessonCurrent;
+
+  /// No description provided for @lessonLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete {unit} to unlock'**
+  String lessonLocked(String unit);
+
+  /// No description provided for @lockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson locked'**
+  String get lockedTitle;
+
+  /// No description provided for @lockedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete {unit} to unlock this lesson.'**
+  String lockedMessage(String unit);
+
+  /// No description provided for @lockedUnknownMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is needed to open this lesson. Check your connection and try again.'**
+  String get lockedUnknownMessage;
+
+  /// No description provided for @dailyGoalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal reached'**
+  String get dailyGoalReached;
+
+  /// No description provided for @challengeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily challenge'**
+  String get challengeTitle;
+
+  /// No description provided for @challengeRules.
+  ///
+  /// In en, this message translates to:
+  /// **'{notes} notes in {seconds} seconds. Answer them all with {percent}% or more for +{xp} XP.'**
+  String challengeRules(int notes, int seconds, int percent, int xp);
+
+  /// No description provided for @challengeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start challenge'**
+  String get challengeStart;
+
+  /// No description provided for @challengeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed today. Come back tomorrow for a new one.'**
+  String get challengeDone;
+
+  /// No description provided for @challengeNoteOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Note {number} of {total}'**
+  String challengeNoteOf(int number, int total);
+
+  /// No description provided for @challengeCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily challenge completed!'**
+  String get challengeCompleted;
+
+  /// No description provided for @challengeAlreadyRewarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s challenge reward was already earned.'**
+  String get challengeAlreadyRewarded;
+
+  /// No description provided for @challengeNotCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'To earn the reward, answer all {notes} notes with {percent}% or more.'**
+  String challengeNotCompleted(int notes, int percent);
+
+  /// No description provided for @resultsChallengeReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes the {xp} XP daily challenge reward'**
+  String resultsChallengeReward(int xp);
+
+  /// No description provided for @debugUnlockAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Debug: unlock all lessons'**
+  String get debugUnlockAll;
 }
 
 class _AppLocalizationsDelegate

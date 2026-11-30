@@ -28,11 +28,20 @@ class Fakes {
   final audio = FakeAudioEngine();
   final progress = FakeProgressRepository();
   final profiles = FakeProfileRepository()
-    ..user = emptyUser
+    // The two clefs are completed, so all three reading lessons are unlocked.
+    ..user = const UserProfile(
+      displayName: 'Ana',
+      language: 'en',
+      unitProgress: {UnitId.treble: 3, UnitId.bass: 3},
+    )
     ..publicProfile = emptyPublicProfile;
 }
 
-Future<Fakes> openPicker(WidgetTester tester, {Fakes? fakes}) async {
+Future<Fakes> openLesson(
+  WidgetTester tester, {
+  String lesson = 'Treble clef',
+  Fakes? fakes,
+}) async {
   final f = fakes ?? Fakes();
   useDeviceLocale(tester, 'en');
   tester.view.devicePixelRatio = 1;
@@ -45,7 +54,8 @@ Future<Fakes> openPicker(WidgetTester tester, {Fakes? fakes}) async {
     profiles: f.profiles,
     progress: f.progress,
   );
-  await tapText(tester, 'Note reading');
+  // Home opens the lesson's introduction.
+  await tapText(tester, lesson);
   return f;
 }
 
@@ -62,10 +72,10 @@ Future<Fakes> openRound(
   String content = 'Treble clef',
   Fakes? fakes,
 }) async {
-  final f = await openPicker(tester, fakes: fakes);
-  await tester.ensureVisible(find.text(content));
+  final f = await openLesson(tester, lesson: content, fakes: fakes);
+  await tester.ensureVisible(find.text('Start round'));
   await tester.pump();
-  await tester.tap(find.text(content));
+  await tester.tap(find.text('Start round'));
   await pass(tester, const Duration(seconds: 1));
   return f;
 }
@@ -116,8 +126,8 @@ Future<void> lifecycle(WidgetTester tester, AppLifecycleState state) async {
 void main() {
   setUp(useEmptyPreferences);
 
-  group('picker', () {
-    testWidgets('shows live progress and each unit', (tester) async {
+  group('lesson', () {
+    testWidgets('shows live progress and the unit', (tester) async {
       final fakes = Fakes()
         ..profiles.user = const UserProfile(
           displayName: 'Ana',
@@ -129,33 +139,32 @@ void main() {
           dailyXp: 30,
           unitProgress: {UnitId.treble: 3, UnitId.bass: 1},
         );
-      await openPicker(tester, fakes: fakes);
+      await openLesson(tester, lesson: 'Bass clef', fakes: fakes);
 
       expect(find.text('120 XP'), findsOneWidget);
       expect(find.text('4-day streak'), findsOneWidget);
       expect(find.text('Today: 30 of 50 XP'), findsOneWidget);
-      expect(find.text('Completed'), findsOneWidget);
+      expect(find.text('Notes from E2 to C4'), findsOneWidget);
       expect(find.text('Passing rounds: 1 of 3'), findsOneWidget);
-      expect(find.text('Passing rounds: 0 of 3'), findsOneWidget);
     });
 
     testWidgets('loads the sounds before a round', (tester) async {
-      final fakes = await openPicker(tester);
+      final fakes = await openLesson(tester);
       expect(fakes.audio.loads, hasLength(1));
     });
 
-    testWidgets('can still practice without a profile', (tester) async {
+    testWidgets('the first lesson is open without a profile', (tester) async {
       final fakes = Fakes()..profiles.user = null;
-      await openPicker(tester, fakes: fakes);
+      await openLesson(tester, fakes: fakes);
 
       expect(find.text('No progress yet'), findsOneWidget);
       expect(find.textContaining('Passing rounds'), findsNothing);
-      expect(find.text('Bass clef'), findsOneWidget);
+      expect(find.text('Start round'), findsOneWidget);
     });
 
     testWidgets('a progress error can be retried', (tester) async {
       final fakes = Fakes()..profiles.watchFails = true;
-      await openPicker(tester, fakes: fakes);
+      await openLesson(tester, fakes: fakes);
       expect(find.text("Couldn't load your progress"), findsOneWidget);
 
       fakes.profiles.watchFails = false;
@@ -333,8 +342,8 @@ void main() {
       tester,
     ) async {
       final fakes = Fakes()..audio.loadGate = Completer();
-      await openPicker(tester, fakes: fakes);
-      await tester.tap(find.text('Treble clef'));
+      await openLesson(tester, fakes: fakes);
+      await tester.tap(find.text('Start round'));
       await pass(tester, const Duration(seconds: 2));
       expect(find.byType(StaffView), findsNothing);
 
@@ -464,7 +473,7 @@ void main() {
       expect(find.byType(HomeScreen), findsOneWidget);
     });
 
-    testWidgets('system back from results goes to the picker', (tester) async {
+    testWidgets('system back from results goes to the lesson', (tester) async {
       await openRound(tester);
       await finishRound(tester);
 
@@ -490,7 +499,7 @@ void main() {
     });
 
     testWidgets('results without a round offer a way back', (tester) async {
-      await openPicker(tester);
+      await openLesson(tester);
       routerOf(tester).go(Routes.results);
       await tester.pumpAndSettle();
 

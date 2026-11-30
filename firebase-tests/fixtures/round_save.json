@@ -72,5 +72,10 @@
         "updatedAt": "$serverTimestamp"
       }
     }
+  ],
+  "challengeRound": [
+    {"path": "users/alice", "merge": false, "data": {"totalXp": {"$increment": 86}, "streakCount": 1, "lastPracticeDate": "2026-11-28", "dailyDate": "2026-11-28", "dailyXp": 86, "challengeDate": "2026-11-28"}},
+    {"path": "publicProfiles/alice", "merge": false, "data": {"weekId": "2026-W48", "weeklyXp": {"$increment": 86}}},
+    {"path": "users/alice/skillStats/read_treble_C4", "merge": true, "data": {"attempts": {"$increment": 20}, "correct": {"$increment": 18}, "updatedAt": "$serverTimestamp"}}
   ]
 }

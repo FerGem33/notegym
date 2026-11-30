@@ -87,7 +87,7 @@ One batch, so it applies completely or not at all (`planProgress` and `roundWrit
 
 | Document | Change |
 |---|---|
-| `users/{uid}` | `totalXp` increment; `streakCount` and `lastPracticeDate` set; `dailyXp` increment on the same date, otherwise set; `unitProgress.{unit}` set when a passing round advances it |
+| `users/{uid}` | `totalXp` increment; `streakCount` and `lastPracticeDate` set; `dailyXp` increment on the same date, otherwise set; `unitProgress.{unit}` set when a passing round advances it; `challengeDate` set when the round earns the daily challenge reward, whose XP is part of the increments |
 | `publicProfiles/{uid}` | `weeklyXp` increment in the same week, otherwise set with the new `weekId` |
 | `skillStats/{skillId}` | One merge per skill asked: `attempts`, `correct` and any `confusions` incremented; `updatedAt` server time |
 
@@ -103,6 +103,7 @@ Whether to add or start over is decided from the phone's copy of the profile, wh
 
 - **XP can be faked.** XP is calculated on the phone. Rules limit who can write, types and the size of each increase, but a modified app can repeat valid writes. Preventing that needs trusted server code (Cloud Functions). Accepted for this project.
 - **Streak dates** come from the phone, so changing its date can affect a streak.
+- **Once-a-day challenge reward** is enforced by the app, by comparing `challengeDate`. The rules only check its format. Changing the phone's date, a modified app, or two devices rewarding the same day while offline can earn it again.
 - The **30-friendship limit** is enforced by the app only; rules can't count documents.
 - **Friend-code lookups** can't be rate limited by rules. Long random codes make guessing impractical, and a request still needs acceptance.
 - **Friendship checks** in rules and each ranking listener use document reads from the Firebase quota.

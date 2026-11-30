@@ -13,6 +13,7 @@ import 'package:final_proyect/core/widgets/piano/piano_keyboard.dart';
 import 'package:final_proyect/core/widgets/primary_button.dart';
 import 'package:final_proyect/core/widgets/staff/staff_view.dart';
 import 'package:final_proyect/core/widgets/state_views.dart';
+import 'package:final_proyect/features/home/domain/daily_challenge.dart';
 import 'package:final_proyect/features/note_reading/domain/note_round.dart';
 import 'package:final_proyect/features/note_reading/domain/reading_content.dart';
 import 'package:final_proyect/features/note_reading/presentation/note_round_controller.dart';
@@ -29,11 +30,19 @@ const _keyboardStart = Pitch(NoteLetter.c, 4);
 /// Screens shorter than this put the staff beside the question.
 const _compactHeight = 500.0;
 
-/// A timed note reading round.
+/// A timed note reading round: one reading unit, or the daily challenge.
 class NoteRoundScreen extends ConsumerStatefulWidget {
-  const NoteRoundScreen({super.key, required this.content});
+  const NoteRoundScreen({super.key, required ReadingContent this.content})
+    : challenge = null;
 
-  final ReadingContent content;
+  const NoteRoundScreen.dailyChallenge({
+    super.key,
+    required DailyChallenge this.challenge,
+  }) : content = null;
+
+  /// Null in the daily challenge.
+  final ReadingContent? content;
+  final DailyChallenge? challenge;
 
   @override
   ConsumerState<NoteRoundScreen> createState() => _NoteRoundScreenState();
@@ -58,10 +67,13 @@ class _NoteRoundScreenState extends ConsumerState<NoteRoundScreen> {
   @override
   void initState() {
     super.initState();
-    _controller = NoteRoundController(
-      widget.content,
-      ref.read(roundRandomProvider),
-    )..addListener(_onRoundChanged);
+    _controller = NoteRoundController(switch (widget.challenge) {
+      final challenge? => NoteRound.dailyChallenge(
+        date: challenge.date,
+        questions: challenge.questions,
+      ),
+      null => NoteRound(widget.content!, ref.read(roundRandomProvider)),
+    })..addListener(_onRoundChanged);
     // The clock stops as soon as the app leaves the foreground, and waits for
     // the player to resume.
     _lifecycle = AppLifecycleListener(
@@ -90,7 +102,10 @@ class _NoteRoundScreenState extends ConsumerState<NoteRoundScreen> {
             .read(lastRoundProvider.notifier)
             .finish(
               _round.result,
-              replayPath: Routes.noteRound(widget.content.name),
+              replayPath: switch (widget.content) {
+                final content? => Routes.noteRound(content.name),
+                null => Routes.dailyChallenge,
+              },
             ),
       );
       context.pushReplacement(Routes.results);
@@ -164,7 +179,10 @@ class _NoteRoundScreenState extends ConsumerState<NoteRoundScreen> {
         builder: (context, piano, retry) => Scaffold(
           body: switch (_round.phase) {
             RoundPhase.ready => _Preparing(
-              content: widget.content,
+              title: switch (widget.content) {
+                final content? => context.l10n.readingTitle(content),
+                null => context.l10n.challengeTitle,
+              },
               piano: piano,
               onRetry: retry,
               onPlaySilently: _start,
@@ -242,13 +260,13 @@ class _NoteRoundScreenState extends ConsumerState<NoteRoundScreen> {
 
 class _Preparing extends StatelessWidget {
   const _Preparing({
-    required this.content,
+    required this.title,
     required this.piano,
     required this.onRetry,
     required this.onPlaySilently,
   });
 
-  final ReadingContent content;
+  final String title;
   final AsyncValue<PianoPlayer> piano;
   final VoidCallback onRetry;
   final VoidCallback onPlaySilently;
@@ -267,7 +285,7 @@ class _Preparing extends StatelessWidget {
               child: CloseButton(),
             ),
             Text(
-              l10n.readingTitle(content),
+              title,
               style: Theme.of(context).textTheme.headlineSmall,
               textAlign: TextAlign.center,
             ),
@@ -354,10 +372,14 @@ class _Question extends StatelessWidget {
       },
     );
     final title = Text(l10n.readingQuestion, style: textTheme.titleLarge);
-    final score = Text(
-      l10n.readingScore(round.correct, round.run),
-      style: textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
-    );
+    final scoreText = l10n.readingScore(round.correct, round.run);
+    final score = Text(switch (round.questionCount) {
+      // The note on screen: after answering it, still that one.
+      final total? =>
+        '${l10n.challengeNoteOf(round.answered + (feedback == null ? 1 : 0), total)}'
+            ' · $scoreText',
+      null => scoreText,
+    }, style: textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary));
     final banner = _FeedbackBanner(round: round);
 
     if (compact) {

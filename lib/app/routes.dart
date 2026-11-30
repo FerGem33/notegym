@@ -10,8 +10,11 @@ abstract final class Routes {
   static const learn = '/learn';
   static const noteReading = '/learn/note-reading';
 
-  /// A note reading round; [content] is a `ReadingContent` name.
-  static String noteRound(String content) => '$noteReading/$content';
+  /// Introduces a reading lesson; [content] is a `ReadingContent` name.
+  static String readingLesson(String content) => '$noteReading/$content';
+
+  static String noteRound(String content) => '${readingLesson(content)}/round';
+  static const dailyChallenge = '/learn/daily-challenge';
   static const intervals = '/learn/intervals';
   static const intervalRound = '/learn/intervals/round';
   static const chords = '/learn/chords';

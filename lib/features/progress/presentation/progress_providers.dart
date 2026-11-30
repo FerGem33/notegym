@@ -58,6 +58,8 @@ class LastRound {
     required this.status,
     this.unitRounds,
     this.unitAdvanced = false,
+    this.savedXp,
+    this.challengeRewarded = false,
   });
 
   final CompletedRound round;
@@ -70,16 +72,27 @@ class LastRound {
   final int? unitRounds;
   final bool unitAdvanced;
 
+  /// The XP saved, including any daily challenge reward; null until known.
+  final int? savedXp;
+  final bool challengeRewarded;
+
+  /// What the round earned, as far as it's known.
+  int get xp => savedXp ?? round.xp;
+
   LastRound copyWith({
     SaveStatus? status,
     int? unitRounds,
     bool? unitAdvanced,
+    int? savedXp,
+    bool? challengeRewarded,
   }) => LastRound(
     round: round,
     replayPath: replayPath,
     status: status ?? this.status,
     unitRounds: unitRounds ?? this.unitRounds,
     unitAdvanced: unitAdvanced ?? this.unitAdvanced,
+    savedXp: savedXp ?? this.savedXp,
+    challengeRewarded: challengeRewarded ?? this.challengeRewarded,
   );
 }
 
@@ -159,6 +172,8 @@ class LastRoundController extends Notifier<LastRound?> {
     state = state!.copyWith(
       unitRounds: queued.update.unitRounds,
       unitAdvanced: queued.update.unitAdvanced,
+      savedXp: queued.update.xp,
+      challengeRewarded: queued.update.rewardsChallenge,
     );
 
     // The results don't wait for this.

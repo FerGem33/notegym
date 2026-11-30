@@ -44,7 +44,8 @@ class ResultsScreen extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     final round = last.round;
     const gap = SizedBox(height: AppSpacing.lg);
-    final capped = round.xp == Scoring.maxXpPerRound;
+    final capped = last.xp == Scoring.maxXpPerRound;
+    final unit = round.unit;
 
     return Scaffold(
       body: ScreenBody(
@@ -67,10 +68,18 @@ class ResultsScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(AppSpacing.xl),
               child: Column(
                 children: [
-                  _XpCounter(xp: round.xp),
+                  _XpCounter(xp: last.xp),
                   if (round.bonus > 0)
                     Text(
                       l10n.resultsBonus(round.bonus),
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: AppColors.accent,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  if (last.challengeRewarded)
+                    Text(
+                      l10n.resultsChallengeReward(Scoring.challengeXp),
                       style: textTheme.bodyMedium?.copyWith(
                         color: AppColors.accent,
                       ),
@@ -97,20 +106,23 @@ class ResultsScreen extends ConsumerWidget {
             ),
           ),
           gap,
-          Text(
-            !round.passes
-                ? l10n.resultsNotPassed(
-                    Scoring.passingPercent,
-                    Scoring.passingAnswers,
-                  )
-                : last.unitRounds == null
-                ? l10n.resultsPassed
-                : l10n.resultsUnit(
-                    l10n.unitName(round.unit),
-                    l10n.unitStatus(last.unitRounds!),
-                  ),
-            textAlign: TextAlign.center,
-          ),
+          if (unit == null)
+            _ChallengeOutcome(last: last)
+          else
+            Text(
+              !round.passes
+                  ? l10n.resultsNotPassed(
+                      Scoring.passingPercent,
+                      Scoring.passingAnswers,
+                    )
+                  : last.unitRounds == null
+                  ? l10n.resultsPassed
+                  : l10n.resultsUnit(
+                      l10n.unitName(unit),
+                      l10n.unitStatus(last.unitRounds!),
+                    ),
+              textAlign: TextAlign.center,
+            ),
           gap,
           _SaveStatusView(
             status: last.status,
@@ -126,6 +138,30 @@ class ResultsScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+}
+
+/// Whether the daily challenge was completed and rewarded.
+class _ChallengeOutcome extends StatelessWidget {
+  const _ChallengeOutcome({required this.last});
+
+  final LastRound last;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final String text;
+    if (!last.round.completesChallenge) {
+      text = l10n.challengeNotCompleted(
+        Scoring.challengeNotes,
+        Scoring.passingPercent,
+      );
+    } else if (last.savedXp != null && !last.challengeRewarded) {
+      text = l10n.challengeAlreadyRewarded;
+    } else {
+      text = l10n.challengeCompleted;
+    }
+    return Text(text, textAlign: TextAlign.center);
   }
 }
 

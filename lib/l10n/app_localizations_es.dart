@@ -51,13 +51,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get registerTitle => 'Crear cuenta';
 
   @override
-  String get learnSubtitle => 'Elige un modo de práctica';
-
-  @override
   String get noteReadingTitle => 'Lectura de notas';
-
-  @override
-  String get noteReadingSummary => 'Lee notas en el pentagrama';
 
   @override
   String get intervalsTitle => 'Intervalos';
@@ -405,9 +399,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get readingChoose => 'Elige qué practicar';
-
-  @override
   String readingRules(int seconds, int percent, int answers) {
     return 'Cada ronda dura $seconds segundos. Se aprueba con $percent% o más y al menos $answers respuestas.';
   }
@@ -697,4 +688,69 @@ class AppLocalizationsEs extends AppLocalizations {
   String chordWrong(String quality) {
     return 'No es ese. El acorde era $quality.';
   }
+
+  @override
+  String get pathTitle => 'Ruta de lecciones';
+
+  @override
+  String get lessonCurrent => 'Continúa aquí';
+
+  @override
+  String lessonLocked(String unit) {
+    return 'Completa $unit para desbloquearla';
+  }
+
+  @override
+  String get lockedTitle => 'Lección bloqueada';
+
+  @override
+  String lockedMessage(String unit) {
+    return 'Completa $unit para desbloquear esta lección.';
+  }
+
+  @override
+  String get lockedUnknownMessage =>
+      'Se necesita tu progreso para abrir esta lección. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get dailyGoalReached => 'Meta diaria cumplida';
+
+  @override
+  String get challengeTitle => 'Reto diario';
+
+  @override
+  String challengeRules(int notes, int seconds, int percent, int xp) {
+    return '$notes notas en $seconds segundos. Respóndelas todas con $percent% o más y gana +$xp XP.';
+  }
+
+  @override
+  String get challengeStart => 'Empezar reto';
+
+  @override
+  String get challengeDone => 'Completado hoy. Vuelve mañana por uno nuevo.';
+
+  @override
+  String challengeNoteOf(int number, int total) {
+    return 'Nota $number de $total';
+  }
+
+  @override
+  String get challengeCompleted => '¡Reto diario completado!';
+
+  @override
+  String get challengeAlreadyRewarded =>
+      'Ya ganaste la recompensa del reto de hoy.';
+
+  @override
+  String challengeNotCompleted(int notes, int percent) {
+    return 'Para ganar la recompensa, responde las $notes notas con $percent% o más.';
+  }
+
+  @override
+  String resultsChallengeReward(int xp) {
+    return 'Incluye la recompensa de $xp XP del reto diario';
+  }
+
+  @override
+  String get debugUnlockAll => 'Depuración: desbloquear todas las lecciones';
 }

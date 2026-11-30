@@ -5,8 +5,22 @@ import 'package:final_proyect/features/profile/domain/profile_models.dart';
 import 'package:final_proyect/features/progress/domain/completed_round.dart';
 import 'package:final_proyect/features/progress/domain/progress_repository.dart';
 import 'package:final_proyect/features/progress/domain/progress_update.dart';
+import 'package:final_proyect/features/progress/domain/unit_id.dart';
 
 const emptyUser = UserProfile(displayName: 'Ana', language: 'en');
+
+/// Every lesson unlocked.
+const unlockedUser = UserProfile(
+  displayName: 'Ana',
+  language: 'en',
+  unitProgress: {
+    UnitId.treble: 3,
+    UnitId.bass: 3,
+    UnitId.accidentals: 3,
+    UnitId.intervals: 3,
+    UnitId.chords: 3,
+  },
+);
 const emptyPublicProfile = PublicProfile(
   displayName: 'Ana',
   friendCode: 'ABCD2345',

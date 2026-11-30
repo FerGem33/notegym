@@ -7,16 +7,20 @@ import 'package:final_proyect/features/progress/domain/completed_round.dart';
 /// Picks questions at random, never asking for the same key on the same clef
 /// twice in a row.
 class QuestionGenerator {
-  QuestionGenerator(this.content, this._random);
+  QuestionGenerator(ReadingContent content, Random random)
+    : this.from(content.questions, random);
 
-  final ReadingContent content;
+  /// Picks from any set of questions.
+  QuestionGenerator.from(this._pool, this._random);
+
+  final List<ReadingQuestion> _pool;
   final Random _random;
   ReadingQuestion? _previous;
 
   ReadingQuestion next() {
     final previous = _previous;
     final choices = [
-      for (final question in content.questions)
+      for (final question in _pool)
         if (previous == null ||
             question.clef != previous.clef ||
             question.pitch.midi != previous.pitch.midi)
@@ -46,9 +50,32 @@ class AnswerFeedback {
 /// A timed round, without timers: something else reports time passing with
 /// [advance].
 class NoteRound {
-  NoteRound(this.content, Random random)
-    : _generator = QuestionGenerator(content, random) {
-    _question = _generator.next();
+  NoteRound(ReadingContent this.content, Random random)
+    : challengeDate = null,
+      questionCount = null,
+      _nextQuestion = QuestionGenerator(content, random).next {
+    _question = _nextQuestion();
+  }
+
+  /// The daily challenge: these [questions] in order. It also ends once all
+  /// are answered.
+  NoteRound.dailyChallenge({
+    required String date,
+    required List<ReadingQuestion> questions,
+  }) : content = null,
+       challengeDate = date,
+       questionCount = questions.length,
+       _nextQuestion = _inOrder(questions) {
+    _question = _nextQuestion();
+  }
+
+  static ReadingQuestion Function() _inOrder(List<ReadingQuestion> questions) {
+    final iterator = List.of(questions).iterator;
+    return () {
+      final more = iterator.moveNext();
+      assert(more, 'No questions left');
+      return iterator.current;
+    };
   }
 
   static const length = Duration(seconds: 60);
@@ -58,8 +85,13 @@ class NoteRound {
   static const correctPause = Duration(milliseconds: 600);
   static const wrongPause = Duration(milliseconds: 1600);
 
-  final ReadingContent content;
-  final QuestionGenerator _generator;
+  /// Null in the daily challenge.
+  final ReadingContent? content;
+  final String? challengeDate;
+
+  /// How many notes the round asks; null for as many as fit in the time.
+  final int? questionCount;
+  final ReadingQuestion Function() _nextQuestion;
   final _answers = <SkillAnswer>[];
   late ReadingQuestion _question;
   AnswerFeedback? _feedback;
@@ -115,14 +147,24 @@ class NoteRound {
     }
     if (_feedback == null) return;
     _feedbackLeft -= time;
-    if (_feedbackLeft <= Duration.zero) {
-      _feedback = null;
-      _question = _generator.next();
+    if (_feedbackLeft > Duration.zero) return;
+    // The last note stays on screen with its feedback until now.
+    if (answered == questionCount) {
+      _phase = RoundPhase.finished;
+      return;
     }
+    _feedback = null;
+    _question = _nextQuestion();
   }
 
   CompletedRound get result {
     assert(_phase == RoundPhase.finished, 'The round is still running');
-    return CompletedRound(unit: content.unit, answers: _answers);
+    return switch (content) {
+      final content? => CompletedRound(unit: content.unit, answers: _answers),
+      null => CompletedRound.dailyChallenge(
+        date: challengeDate!,
+        answers: _answers,
+      ),
+    };
   }
 }

@@ -25,7 +25,7 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 | 6 | Note reading | 3 | Done |
 | 7 | Intervals | 4 | Done |
 | 8 | Chords | 4 | Done |
-| 9 | Home and progression | 5 | Pending |
+| 9 | Home and progression | 5 | Done |
 | 10 | Profile and friends | 5 | Pending |
 | 11 | Polish | 6 | Pending |
 | 12 | OWASP review | 7 | Pending |
@@ -151,6 +151,7 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 - **Tasks:** follow [Product](PRODUCT.md); remove temporary entries and the debug demo link; add a debug-only way to unlock units for testing.
 - **Done when:** Home updates live after a round; locked units can't be opened; an expired streak shows as 0; the daily challenge rewards once a day.
 - **Tests:** unlocks, streak and date boundaries, daily goal reset, challenge generation.
+- **Status:** Done (2026-11-29). `flutter analyze` clean, 349 app tests and 99 emulator rules tests passing, debug build; no rules change. Note reading changed only to select content: one introduction per reading unit, and the challenge's 20 set notes. The debug demo's button was removed; its debug-only route and screen remain. On the phone the AI saw Home, opened and quit the challenge without answering, and tried the debug unlock. The AI finished no round there. After the AI listed the pending checks (Home updating after a round, the once-a-day challenge reward, the saved `challengeDate`, portrait, English, a locked lesson, offline sync and sound), the owner reported that everything worked. A real day change, TalkBack and the release build weren't on that list.
 
 ## Phase 10 — Profile, stats and friends
 

@@ -48,16 +48,11 @@ class ProfileScreen extends StatelessWidget {
             ),
             child: Text(l10n.creditsButton),
           ),
-          if (kDebugMode) ...[
+          if (kDebugMode)
             TextButton(
               onPressed: () => context.push(Routes.componentGallery),
               child: Text(l10n.galleryTitle),
             ),
-            TextButton(
-              onPressed: () => context.push(Routes.musicDemo),
-              child: Text(l10n.musicDemoTitle),
-            ),
-          ],
         ],
       ),
     );

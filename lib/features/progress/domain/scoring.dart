@@ -16,6 +16,18 @@ abstract final class Scoring {
 
   static const dailyGoalXp = 50;
 
+  /// The daily challenge asks this many notes. Answering all of them and
+  /// passing earns [challengeXp] on top of the round's XP, once a day.
+  static const challengeNotes = 20;
+  static const challengeXp = 40;
+
+  static bool completesChallenge({
+    required int correct,
+    required int answered,
+  }) =>
+      answered >= challengeNotes &&
+      passes(correct: correct, answered: answered);
+
   static bool passes({required int correct, required int answered}) =>
       answered >= passingAnswers &&
       // Integers, so exactly 80% can't be lost to rounding.

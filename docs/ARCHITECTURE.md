@@ -1,6 +1,6 @@
 # Architecture
 
-> This describes the **planned** structure. So far: `app/`, `core/music/` (pitches, clefs, intervals and chords), `core/settings/`, `core/widgets/`, `l10n/`, `core/domain/` and `core/data/` (data errors), a complete `features/auth/`, the `data/` and `domain/` of `features/profile/` and `features/progress/`, `firestore.rules`, `firebase-tests/` the three exercises, and placeholder views in the unfinished Home, friends and profile features. `core/audio/` holds the audio engine.
+> This describes the **planned** structure. So far: `app/`, `core/music/` (pitches, clefs, intervals and chords), `core/settings/`, `core/widgets/`, `l10n/`, `core/domain/` and `core/data/` (data errors), a complete `features/auth/`, the `data/` and `domain/` of `features/profile/` and `features/progress/`, `firestore.rules`, `firebase-tests/`, the three exercises, Home with the lesson path and daily challenge, and placeholder views in the unfinished friends and profile features. `core/audio/` holds the audio engine.
 
 ## Folders
 
@@ -94,7 +94,16 @@ Signed-out users can reach only Login and Registration. Signed-in users are redi
 - Interval training: `MusicInterval` (`core/music/`, not named `Interval`, which Flutter already uses), `IntervalRound` and `IntervalLevel` (`features/intervals/domain/`). `intervalRoundsProvider` takes the larger of the live profile and the last result, so the level is right immediately after a passed round. Routes: `/learn/intervals` and `/learn/intervals/round`.
 - Chord training: `ChordQuality` (`core/music/chord.dart`), `ChordRound` (`features/chords/domain/`). Routes: `/learn/chords` and `/learn/chords/round`.
 - Shared by ear exercises, in `core/widgets/exercise/`: `EarRoundScaffold` and `EarRoundView` (layout, loading and sound error), the `EarRoundFlow` mixin (automatic play, replay, moving on, quitting), `AnswerOption`, `AnswerGrid`, `answerMarkFor`, `AnswerBanner` and `confirmQuitRound`. Each exercise keeps its own questions and rules; `IntervalRound` and `ChordRound` are deliberately separate. Note reading keeps its own banner and quit dialog, since Phase 7 mustn't change it.
-- Note reading: `NoteRound` (`domain/`) is the state machine without timers; `NoteRoundController` runs its clock. Routes: `/learn/note-reading` chooses the content, `/learn/note-reading/{content}` plays it.
+- Note reading: `NoteRound` (`domain/`) is the state machine without timers; `NoteRoundController` runs its clock. Routes: `/learn/note-reading/{content}` introduces a lesson, `…/{content}/round` plays it.
+
+## Lesson path and daily challenge
+
+- `LessonPath` (`progress/domain/`) is the only place that decides what is unlocked. `lessonPathProvider` builds it from the live profile plus the last round, ignoring a failed save; it's null while loading.
+- Every unit route is wrapped in `UnitGate` in the router, so exercise screens know nothing about locks. Once open, a gate stays open, so a progress change can't remove a running round. The first unit never waits. A new unit route must be gated.
+- Day-dependent displays read `nowProvider`, not the clock: it refreshes at local and UTC midnight and on resume.
+- `DailyChallenge` (`home/domain/`) seeds `Random` with the date. `NoteRound.dailyChallenge` asks its notes in order; only the question source and the 20-note end differ from a unit round. `DailyChallengeScreen` fixes the challenge when it opens. Route: `/learn/daily-challenge`.
+- A challenge is a `CompletedRound` without a unit. `planProgress` decides the reward from the stored `challengeDate`, so results learn about it when the save is queued.
+- `debugUnlockAllProvider` is read only when `kDebugMode` is true.
 
 ## Audio
 

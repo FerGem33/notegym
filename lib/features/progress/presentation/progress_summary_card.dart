@@ -6,11 +6,12 @@ import 'package:final_proyect/features/profile/domain/profile_models.dart';
 import 'package:final_proyect/features/profile/presentation/profile_providers.dart';
 import 'package:final_proyect/features/progress/domain/progress_status.dart';
 import 'package:final_proyect/features/progress/domain/scoring.dart';
+import 'package:final_proyect/features/progress/presentation/now_provider.dart';
 import 'package:final_proyect/features/progress/presentation/progress_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// XP, streak and today's goal, live. Phase 9 builds the full Home screen.
+/// XP, streak and today's goal, live. Shown on Home and on lesson screens.
 class ProgressSummaryCard extends ConsumerWidget {
   const ProgressSummaryCard({super.key});
 
@@ -51,7 +52,7 @@ class ProgressSummaryCard extends ConsumerWidget {
     return _Summary(
       user: user.value!,
       publicProfile: publicProfile.value!,
-      now: ref.watch(clockProvider)(),
+      now: ref.watch(nowProvider),
     );
   }
 }
@@ -102,6 +103,28 @@ class _Summary extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             Text(l10n.dailyGoal(today, Scoring.dailyGoalXp)),
+            if (today >= Scoring.dailyGoalXp)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.xs),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.check_circle,
+                      size: 20,
+                      color: AppColors.success,
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Flexible(
+                      child: Text(
+                        l10n.dailyGoalReached,
+                        style: textTheme.labelMedium?.copyWith(
+                          color: AppColors.success,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             const SizedBox(height: AppSpacing.sm),
             // The line above already says this to screen readers.
             ExcludeSemantics(

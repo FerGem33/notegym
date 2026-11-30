@@ -25,14 +25,19 @@ class Fakes {
   final audio = FakeAudioEngine();
   final progress = FakeProgressRepository();
   final profiles = FakeProfileRepository()
-    ..user = emptyUser
+    // The previous unit is completed, so intervals is unlocked.
+    ..user = const UserProfile(
+      displayName: 'Ana',
+      language: 'en',
+      unitProgress: {UnitId.accidentals: 3},
+    )
     ..publicProfile = emptyPublicProfile;
 
   void passedRounds(int rounds) {
     final user = UserProfile(
       displayName: 'Ana',
       language: 'en',
-      unitProgress: {UnitId.intervals: rounds},
+      unitProgress: {UnitId.accidentals: 3, UnitId.intervals: rounds},
     );
     profiles.user = user;
     progress.user = user;
@@ -165,13 +170,6 @@ void main() {
       final fakes = await openIntro(tester);
       expect(fakes.audio.loads, hasLength(1));
       expect(fakes.audio.plays, isEmpty);
-    });
-
-    testWidgets('without a profile, starts at the first level', (tester) async {
-      final fakes = Fakes()..profiles.user = null;
-      await openIntro(tester, fakes: fakes);
-
-      expect(find.text('Level 1 of 3'), findsOneWidget);
     });
   });
 

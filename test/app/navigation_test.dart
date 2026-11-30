@@ -13,6 +13,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/fake_auth_repository.dart';
+import '../helpers/fake_profile_repository.dart';
+import '../helpers/fake_progress_repository.dart';
 import '../helpers/pump_app.dart';
 
 Future<void> systemBack(WidgetTester tester) async {
@@ -61,41 +63,29 @@ void main() {
     expect(find.byType(HomeScreen), findsOneWidget);
   });
 
-  testWidgets('Note reading opens full screen from Learn', (tester) async {
-    useDeviceLocale(tester, 'en');
-    await pumpSignedIn(tester);
+  for (final (title, screen) in [
+    ('Treble clef', NoteReadingScreen),
+    ('Intervals', IntervalsScreen),
+    ('Chords', ChordsScreen),
+  ]) {
+    testWidgets('$title opens full screen from Learn', (tester) async {
+      useDeviceLocale(tester, 'en');
+      await pumpApp(
+        tester,
+        auth: FakeAuthRepository(user: testUser),
+        profiles: FakeProfileRepository()
+          ..user = unlockedUser
+          ..publicProfile = emptyPublicProfile,
+      );
 
-    await tapText(tester, 'Note reading');
-    expect(find.byType(NoteReadingScreen), findsOneWidget);
-    expect(find.byType(NavigationBar), findsNothing);
+      await tapText(tester, title);
+      expect(find.byType(screen), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
 
-    await systemBack(tester);
-    expect(find.byType(HomeScreen), findsOneWidget);
-  });
-
-  testWidgets('Intervals opens full screen from Learn', (tester) async {
-    useDeviceLocale(tester, 'en');
-    await pumpSignedIn(tester);
-
-    await tapText(tester, 'Intervals');
-    expect(find.byType(IntervalsScreen), findsOneWidget);
-    expect(find.byType(NavigationBar), findsNothing);
-
-    await systemBack(tester);
-    expect(find.byType(HomeScreen), findsOneWidget);
-  });
-
-  testWidgets('Chords opens full screen from Learn', (tester) async {
-    useDeviceLocale(tester, 'en');
-    await pumpSignedIn(tester);
-
-    await tapText(tester, 'Chords');
-    expect(find.byType(ChordsScreen), findsOneWidget);
-    expect(find.byType(NavigationBar), findsNothing);
-
-    await systemBack(tester);
-    expect(find.byType(HomeScreen), findsOneWidget);
-  });
+      await systemBack(tester);
+      expect(find.byType(HomeScreen), findsOneWidget);
+    });
+  }
 
   testWidgets('profile opens the debug component screen', (tester) async {
     useDeviceLocale(tester, 'en');

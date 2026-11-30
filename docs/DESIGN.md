@@ -54,7 +54,18 @@ The images in `design/concepts/` are drawings, not app screenshots. They compare
 
 Primary button (with loading and disabled states), text field (label and error text), lesson card (completed, current, locked), progress bar, streak chip, staff panel, piano, answer option, feedback banner, and empty, error and loading views. Build each one once in `lib/core/widgets/` or its feature, and reuse it.
 
-Built in Phase 1, in `lib/core/widgets/`: primary button, text field, empty, error and loading views, and the language switch. Phase 2 added a password field with show/hide and a success or error banner in `features/auth/presentation/widgets/`. In debug builds, Profile → UI components shows them. Phase 4 added the staff (`widgets/staff/`) and piano (`widgets/piano/`); in debug builds, Profile → Staff and piano demo shows them. The rest are built with the phases that need them. Tokens are in `lib/app/theme/`.
+Built in Phase 1, in `lib/core/widgets/`: primary button, text field, empty, error and loading views, and the language switch. Phase 2 added a password field with show/hide and a success or error banner in `features/auth/presentation/widgets/`. In debug builds, Profile → UI components shows them. Phase 4 added the staff (`widgets/staff/`) and piano (`widgets/piano/`); the debug-only demo of them (`/profile/music-demo`) has had no button since Phase 9. Phase 9 added the lesson card and daily challenge card (`features/home/presentation/`) and the progress card (`features/progress/presentation/`). The rest are built with the phases that need them. Tokens are in `lib/app/theme/`.
+
+## Home
+
+From the top: the progress card (XP, streak, daily goal with "Daily goal reached", weekly XP), the daily challenge card and the lesson path. A lesson's state never relies on color alone:
+
+| State | Mark |
+|---|---|
+| Completed | Green circle with a check, "Completed" |
+| Continue here | Amber circle with a play icon, amber border and that label |
+| Open | Indigo circle with a note |
+| Locked | Grey circle with a lock and "Complete … to unlock"; announced as disabled and not tappable |
 
 ## Ear exercises
 

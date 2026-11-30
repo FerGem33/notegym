@@ -15,11 +15,26 @@ class SkillAnswer {
 
 /// A finished round of any exercise. A quit round never becomes one.
 class CompletedRound {
-  CompletedRound({required this.unit, required List<SkillAnswer> answers})
-    : answers = List.unmodifiable(answers);
+  CompletedRound({
+    required UnitId this.unit,
+    required List<SkillAnswer> answers,
+  }) : challengeDate = null,
+       answers = List.unmodifiable(answers);
 
-  /// The lesson path unit this round practices.
-  final UnitId unit;
+  /// A daily challenge round. [date] is the day it was generated for.
+  CompletedRound.dailyChallenge({
+    required String date,
+    required List<SkillAnswer> answers,
+  }) : unit = null,
+       challengeDate = date,
+       answers = List.unmodifiable(answers);
+
+  /// The lesson path unit this round practices. Null for the daily challenge,
+  /// which mixes units and counts toward none.
+  final UnitId? unit;
+
+  /// Set only for the daily challenge.
+  final String? challengeDate;
   final List<SkillAnswer> answers;
 
   int get answered => answers.length;
@@ -30,7 +45,13 @@ class CompletedRound {
 
   bool get passes => Scoring.passes(correct: correct, answered: answered);
   int get bonus => Scoring.bonus(correct: correct, answered: answered);
+
+  /// Without the daily challenge reward, which depends on what's stored.
   int get xp => Scoring.xp(correct: correct, answered: answered);
+
+  bool get completesChallenge =>
+      challengeDate != null &&
+      Scoring.completesChallenge(correct: correct, answered: answered);
 
   /// A round with no answers isn't practice: it saves nothing, so it can't
   /// keep a streak alive.

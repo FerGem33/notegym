@@ -37,7 +37,8 @@ List<DocumentWrite> roundWrites(
       'dailyXp': added(update.xp, toExisting: update.sameDay),
       // A set value, not an increment: it must never pass the rules' limit.
       if (update.unitAdvanced)
-        'unitProgress.${update.unit.name}': update.unitRounds,
+        'unitProgress.${update.unit!.name}': update.unitRounds!,
+      'challengeDate': ?update.challengeDate,
     }),
     DocumentWrite.update('publicProfiles/$uid', {
       'weekId': update.week,
