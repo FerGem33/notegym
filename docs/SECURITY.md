@@ -48,6 +48,7 @@ Partial evidence for the Phase 12 audit. It doesn't close any row.
 | M4 | 6 | The app caps a round at 200 XP, matching the rules; a test shows 201 rejects the whole batch. XP is still calculated on the phone (known limit). |
 | M9 | 6 | Rounds waiting to sync are kept by Firestore's offline store; app code adds no storage of its own. |
 | M3, M4 | 7 | No rules change (`firestore.rules` unchanged since deployment). New emulator tests save the heaviest interval round (ten skills with all twelve confusion counts), both new and updated, and check that a chord can't be counted as an interval confusion. On the real database, the owner reported that the listed checks, including the confusion counts, work; the AI didn't see the console. |
+| M3, M4 | 8 | No rules change (`firestore.rules` unchanged) and no new packages. New emulator tests save a chord round (four skills with all four confusion counts), both new and updated, and check that an interval can't be counted as a chord confusion. On the real database, the owner reported that it works after the AI listed the checks, including the confusion counts; the AI didn't see the console. |
 
 Known trade-off to review in Phase 12 (seen against the real Firebase project): Registration says when an email already has an account, because Phase 2 requires a clear duplicate message. So that screen can reveal whether an email is registered, even though Log in and Reset don't.
 

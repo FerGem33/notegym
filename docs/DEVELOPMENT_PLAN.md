@@ -24,7 +24,7 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 | 5 | Audio engine | 3 | Done |
 | 6 | Note reading | 3 | Done |
 | 7 | Intervals | 4 | Done |
-| 8 | Chords | 4 | Pending |
+| 8 | Chords | 4 | Done |
 | 9 | Home and progression | 5 | Pending |
 | 10 | Profile and friends | 5 | Pending |
 | 11 | Polish | 6 | Pending |
@@ -139,6 +139,7 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 - **Must not touch:** other exercise rules, friends.
 - **Done when:** same checks as Phase 7, for chords.
 - **Tests:** chord construction, generator, stats; Phase 7 tests still pass.
+- **Status:** Done (2026-11-29). `flutter analyze` clean, 303 app tests and 97 emulator rules tests passing, debug build; the Phase 7 tests pass unmodified; no rules change. On the phone the AI opened a round, answered wrong once, tapped Replay and quit. After the AI listed the pending checks (sound, replay, a finished round, confusion counts, leaving, offline and an interval round), the owner reported that it works.
 
 ## Phase 9 — Home and progression
 

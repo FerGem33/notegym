@@ -20,8 +20,6 @@
   "intervalsSummary": "Recognize intervals by ear",
   "chordsTitle": "Chords",
   "chordsSummary": "Recognize chord quality by ear",
-  "chordsPlaceholder": "You will hear a chord and name its quality.",
-  "previewResults": "Preview results screen",
   "resultsTitle": "Round results",
   "backToLearn": "Back to Learn",
   "rankingTitle": "Friends and ranking",
@@ -421,7 +419,7 @@
   "intervalsMore": "Pass a round to add more intervals.",
   "startRound": "Start round",
   "intervalQuestion": "Which interval is this?",
-  "intervalHint": "Turn up your media volume. Listen as often as you need.",
+  "earHint": "Turn up your media volume. Listen as often as you need.",
   "replay": "Replay",
   "intervalCorrect": "Correct! It's the {interval}.",
   "@intervalCorrect": {
@@ -453,5 +451,38 @@
     }
   },
   "optionCorrect": "right answer",
-  "optionWrong": "your answer, wrong"
+  "optionWrong": "your answer, wrong",
+  "chordMajor": "Major",
+  "chordMinor": "Minor",
+  "chordDiminished": "Diminished",
+  "chordAugmented": "Augmented",
+  "chordsRules": "Each round has {questions} chords, with their three notes played together. It passes with {percent}% or more.",
+  "@chordsRules": {
+    "placeholders": {
+      "questions": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "chordsQualities": "Chord qualities",
+  "chordQuestion": "Which chord quality is this?",
+  "chordCorrect": "Correct! The chord is {quality}.",
+  "@chordCorrect": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "chordWrong": "Not quite. The chord was {quality}.",
+  "@chordWrong": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  }
 }

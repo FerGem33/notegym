@@ -58,7 +58,7 @@ Built in Phase 1, in `lib/core/widgets/`: primary button, text field, empty, err
 
 ## Ear exercises
 
-Answers are large buttons: two columns on phones, four on wide screens and one if large text needs it. After answering, the right one gets a green border and check, a wrong choice a red border and cross, and the others fade; screen readers hear "right answer" or "your answer, wrong". The result and **Next** appear above the options, so they're visible without scrolling.
+Interval and chord rounds share one layout. Answers are large buttons: two columns on phones, four on wide screens and one if large text needs it. After answering, the right one gets a green border and check, a wrong choice a red border and cross, and the others fade; screen readers hear "right answer" or "your answer, wrong". The result and **Next** appear above the options, so they're visible without scrolling.
 
 ## Staff and piano
 

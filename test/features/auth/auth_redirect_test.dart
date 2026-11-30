@@ -12,6 +12,7 @@ const _protected = [
   Routes.intervals,
   Routes.intervalRound,
   Routes.chords,
+  Routes.chordRound,
   Routes.results,
   Routes.ranking,
   Routes.profile,

@@ -17,6 +17,18 @@ enum AnswerMark {
   faded,
 }
 
+/// How to show [option]. [expected] and [chosen] are null until answered.
+AnswerMark answerMarkFor<T extends Object>(
+  T option, {
+  required T? expected,
+  required T? chosen,
+}) {
+  if (expected == null) return AnswerMark.none;
+  if (option == expected) return AnswerMark.correct;
+  if (option == chosen) return AnswerMark.wrong;
+  return AnswerMark.faded;
+}
+
 /// One choice in a multiple-choice question. The result is shown with an icon
 /// and announced in words, not only with color.
 class AnswerOption extends StatelessWidget {

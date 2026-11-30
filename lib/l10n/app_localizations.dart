@@ -219,18 +219,6 @@ abstract class AppLocalizations {
   /// **'Recognize chord quality by ear'**
   String get chordsSummary;
 
-  /// No description provided for @chordsPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'You will hear a chord and name its quality.'**
-  String get chordsPlaceholder;
-
-  /// No description provided for @previewResults.
-  ///
-  /// In en, this message translates to:
-  /// **'Preview results screen'**
-  String get previewResults;
-
   /// No description provided for @resultsTitle.
   ///
   /// In en, this message translates to:
@@ -1179,11 +1167,11 @@ abstract class AppLocalizations {
   /// **'Which interval is this?'**
   String get intervalQuestion;
 
-  /// No description provided for @intervalHint.
+  /// No description provided for @earHint.
   ///
   /// In en, this message translates to:
   /// **'Turn up your media volume. Listen as often as you need.'**
-  String get intervalHint;
+  String get earHint;
 
   /// No description provided for @replay.
   ///
@@ -1232,6 +1220,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'your answer, wrong'**
   String get optionWrong;
+
+  /// No description provided for @chordMajor.
+  ///
+  /// In en, this message translates to:
+  /// **'Major'**
+  String get chordMajor;
+
+  /// No description provided for @chordMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor'**
+  String get chordMinor;
+
+  /// No description provided for @chordDiminished.
+  ///
+  /// In en, this message translates to:
+  /// **'Diminished'**
+  String get chordDiminished;
+
+  /// No description provided for @chordAugmented.
+  ///
+  /// In en, this message translates to:
+  /// **'Augmented'**
+  String get chordAugmented;
+
+  /// No description provided for @chordsRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Each round has {questions} chords, with their three notes played together. It passes with {percent}% or more.'**
+  String chordsRules(int questions, int percent);
+
+  /// No description provided for @chordsQualities.
+  ///
+  /// In en, this message translates to:
+  /// **'Chord qualities'**
+  String get chordsQualities;
+
+  /// No description provided for @chordQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Which chord quality is this?'**
+  String get chordQuestion;
+
+  /// No description provided for @chordCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct! The chord is {quality}.'**
+  String chordCorrect(String quality);
+
+  /// No description provided for @chordWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite. The chord was {quality}.'**
+  String chordWrong(String quality);
 }
 
 class _AppLocalizationsDelegate

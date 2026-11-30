@@ -72,13 +72,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chordsSummary => 'Reconoce el tipo de acorde de oído';
 
   @override
-  String get chordsPlaceholder =>
-      'Escucharás un acorde e identificarás su tipo.';
-
-  @override
-  String get previewResults => 'Ver pantalla de resultados';
-
-  @override
   String get resultsTitle => 'Resultados de la ronda';
 
   @override
@@ -639,7 +632,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get intervalQuestion => '¿Qué intervalo es?';
 
   @override
-  String get intervalHint =>
+  String get earHint =>
       'Sube el volumen multimedia. Escúchalo las veces que necesites.';
 
   @override
@@ -671,4 +664,37 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get optionWrong => 'tu respuesta, incorrecta';
+
+  @override
+  String get chordMajor => 'Mayor';
+
+  @override
+  String get chordMinor => 'Menor';
+
+  @override
+  String get chordDiminished => 'Disminuido';
+
+  @override
+  String get chordAugmented => 'Aumentado';
+
+  @override
+  String chordsRules(int questions, int percent) {
+    return 'Cada ronda tiene $questions acordes, con sus tres notas a la vez. Se aprueba con $percent% o más.';
+  }
+
+  @override
+  String get chordsQualities => 'Tipos de acorde';
+
+  @override
+  String get chordQuestion => '¿Qué tipo de acorde es?';
+
+  @override
+  String chordCorrect(String quality) {
+    return '¡Correcto! El acorde es $quality.';
+  }
+
+  @override
+  String chordWrong(String quality) {
+    return 'No es ese. El acorde era $quality.';
+  }
 }

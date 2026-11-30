@@ -61,6 +61,13 @@ Flow: signed out → Login ⇄ Registration. Signed in → bottom navigation wit
 - A wrong answer marks both the right one and the chosen one, and counts as a confusion for the interval asked.
 - A round can't be played without sound: if loading fails, only retry is offered.
 
+**Chord rounds** (built in Phase 8; the values are *defaults*):
+
+- All four qualities are offered from the first round; there are no levels.
+- 10 questions, untimed. Triads in root position, with the three notes played together.
+- The root, the lowest note, is random from C3 to B4. The same quality on the same root is never asked twice in a row; the same quality on another root can be.
+- Replay, feedback, **Next**, confusion counts, quitting and sound loading work as in interval rounds.
+
 ## Progression
 
 - **XP** *(default)*: 2 per correct answer; +10 for a round with at least 80% accuracy and 10 or more answers; +40 once a day for the daily challenge. One round earns at most 200, the most the security rules accept in one write. Mockup values are illustrative.

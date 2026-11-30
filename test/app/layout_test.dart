@@ -76,7 +76,7 @@ void main() {
           ..user = const UserProfile(
             displayName: 'Ana',
             language: 'en',
-            unitProgress: {UnitId.intervals: 3},
+            unitProgress: {UnitId.intervals: 3, UnitId.chords: 3},
           )
           ..publicProfile = emptyPublicProfile;
         await pumpApp(
@@ -150,6 +150,22 @@ void main() {
         await tester.tap(find.byType(CloseButton));
         await pumpFrames(tester);
         expect(tester.takeException(), isNull, reason: 'interval quit');
+        await tester.tap(find.byType(TextButton).last);
+        await pumpFrames(tester);
+
+        // Chord training, answered, and quitting.
+        await visit(Routes.chords);
+        await visit(Routes.chordRound);
+        expect(find.byType(AnswerOption), findsNWidgets(4));
+        final chord = find.byType(AnswerOption).first;
+        await tester.ensureVisible(chord);
+        await pumpFrames(tester);
+        await tester.tap(chord);
+        await pumpFrames(tester);
+        expect(tester.takeException(), isNull, reason: 'chord feedback');
+        await tester.tap(find.byType(CloseButton));
+        await pumpFrames(tester);
+        expect(tester.takeException(), isNull, reason: 'chord quit');
         await tester.tap(find.byType(TextButton).last);
         await pumpFrames(tester);
 

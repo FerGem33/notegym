@@ -72,12 +72,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chordsSummary => 'Recognize chord quality by ear';
 
   @override
-  String get chordsPlaceholder => 'You will hear a chord and name its quality.';
-
-  @override
-  String get previewResults => 'Preview results screen';
-
-  @override
   String get resultsTitle => 'Round results';
 
   @override
@@ -637,7 +631,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get intervalQuestion => 'Which interval is this?';
 
   @override
-  String get intervalHint =>
+  String get earHint =>
       'Turn up your media volume. Listen as often as you need.';
 
   @override
@@ -669,4 +663,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get optionWrong => 'your answer, wrong';
+
+  @override
+  String get chordMajor => 'Major';
+
+  @override
+  String get chordMinor => 'Minor';
+
+  @override
+  String get chordDiminished => 'Diminished';
+
+  @override
+  String get chordAugmented => 'Augmented';
+
+  @override
+  String chordsRules(int questions, int percent) {
+    return 'Each round has $questions chords, with their three notes played together. It passes with $percent% or more.';
+  }
+
+  @override
+  String get chordsQualities => 'Chord qualities';
+
+  @override
+  String get chordQuestion => 'Which chord quality is this?';
+
+  @override
+  String chordCorrect(String quality) {
+    return 'Correct! The chord is $quality.';
+  }
+
+  @override
+  String chordWrong(String quality) {
+    return 'Not quite. The chord was $quality.';
+  }
 }

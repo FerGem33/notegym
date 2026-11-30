@@ -49,8 +49,8 @@ void main() {
     }
 
     await tapText(tester, 'Acordes');
-    final context = tester.element(find.byType(CloseButton));
-    expect(MaterialLocalizations.of(context).closeButtonTooltip, 'Cerrar');
+    final context = tester.element(find.byType(BackButton));
+    expect(MaterialLocalizations.of(context).backButtonTooltip, 'Atrás');
   });
 
   testWidgets('the choice survives a restart and beats the phone language', (

@@ -20,8 +20,6 @@
   "intervalsSummary": "Reconoce intervalos de oído",
   "chordsTitle": "Acordes",
   "chordsSummary": "Reconoce el tipo de acorde de oído",
-  "chordsPlaceholder": "Escucharás un acorde e identificarás su tipo.",
-  "previewResults": "Ver pantalla de resultados",
   "resultsTitle": "Resultados de la ronda",
   "backToLearn": "Volver a Aprender",
   "rankingTitle": "Amigos y clasificación",
@@ -180,7 +178,7 @@
   "intervalsMore": "Aprueba una ronda para agregar más intervalos.",
   "startRound": "Empezar ronda",
   "intervalQuestion": "¿Qué intervalo es?",
-  "intervalHint": "Sube el volumen multimedia. Escúchalo las veces que necesites.",
+  "earHint": "Sube el volumen multimedia. Escúchalo las veces que necesites.",
   "replay": "Repetir",
   "intervalCorrect": "¡Correcto! Es {interval}.",
   "intervalWrong": "No es ese. Era {interval}.",
@@ -188,5 +186,14 @@
   "seeResults": "Ver resultados",
   "questionOf": "Pregunta {number} de {total}",
   "optionCorrect": "respuesta correcta",
-  "optionWrong": "tu respuesta, incorrecta"
+  "optionWrong": "tu respuesta, incorrecta",
+  "chordMajor": "Mayor",
+  "chordMinor": "Menor",
+  "chordDiminished": "Disminuido",
+  "chordAugmented": "Aumentado",
+  "chordsRules": "Cada ronda tiene {questions} acordes, con sus tres notas a la vez. Se aprueba con {percent}% o más.",
+  "chordsQualities": "Tipos de acorde",
+  "chordQuestion": "¿Qué tipo de acorde es?",
+  "chordCorrect": "¡Correcto! El acorde es {quality}.",
+  "chordWrong": "No es ese. El acorde era {quality}."
 }

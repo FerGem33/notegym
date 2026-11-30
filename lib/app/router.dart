@@ -8,6 +8,7 @@ import 'package:final_proyect/features/auth/presentation/login_screen.dart';
 import 'package:final_proyect/features/auth/presentation/register_screen.dart';
 import 'package:final_proyect/features/auth/presentation/reset_password_screen.dart';
 import 'package:final_proyect/features/auth/presentation/splash_screen.dart';
+import 'package:final_proyect/features/chords/presentation/chord_round_screen.dart';
 import 'package:final_proyect/features/chords/presentation/chords_screen.dart';
 import 'package:final_proyect/features/friends/presentation/ranking_screen.dart';
 import 'package:final_proyect/features/home/presentation/home_screen.dart';
@@ -135,7 +136,19 @@ GoRouter createRouter({
                       ),
                     ],
                   ),
-                  fullScreen(Routes.chords, const ChordsScreen()),
+                  fullScreen(
+                    Routes.chords,
+                    const ChordsScreen(),
+                    routes: [
+                      GoRoute(
+                        path: _child(Routes.chordRound),
+                        parentNavigatorKey: rootKey,
+                        // A new round for each visit.
+                        builder: (context, state) =>
+                            ChordRoundScreen(key: state.pageKey),
+                      ),
+                    ],
+                  ),
                   fullScreen(Routes.results, const ResultsScreen()),
                 ],
               ),

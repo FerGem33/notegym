@@ -1,6 +1,6 @@
 # Architecture
 
-> This describes the **planned** structure. So far: `app/`, `core/music/` (pitches, clefs and intervals), `core/settings/`, `core/widgets/`, `l10n/`, `core/domain/` and `core/data/` (data errors), a complete `features/auth/`, the `data/` and `domain/` of `features/profile/` and `features/progress/`, `firestore.rules`, `firebase-tests/` and placeholder screens in the unfinished features. `core/audio/` holds the audio engine.
+> This describes the **planned** structure. So far: `app/`, `core/music/` (pitches, clefs, intervals and chords), `core/settings/`, `core/widgets/`, `l10n/`, `core/domain/` and `core/data/` (data errors), a complete `features/auth/`, the `data/` and `domain/` of `features/profile/` and `features/progress/`, `firestore.rules`, `firebase-tests/` the three exercises, and placeholder views in the unfinished Home, friends and profile features. `core/audio/` holds the audio engine.
 
 ## Folders
 
@@ -92,7 +92,8 @@ Signed-out users can reach only Login and Registration. Signed-in users are redi
 - `ProgressRepository.saveRound` returns once the batch is queued, with a separate future for the server's answer. **Never await that future before showing results:** offline it doesn't complete.
 - `firebase-tests/fixtures/round_save.json` is a contract: a Dart test checks the app produces those writes, and the emulator tests apply them through the rules.
 - Interval training: `MusicInterval` (`core/music/`, not named `Interval`, which Flutter already uses), `IntervalRound` and `IntervalLevel` (`features/intervals/domain/`). `intervalRoundsProvider` takes the larger of the live profile and the last result, so the level is right immediately after a passed round. Routes: `/learn/intervals` and `/learn/intervals/round`.
-- Shared by ear exercises, for Phase 8, in `core/widgets/exercise/`: `AnswerOption` and `AnswerGrid`, `AnswerBanner` and `confirmQuitRound`. Note reading keeps its own banner and quit dialog, since Phase 7 mustn't change it.
+- Chord training: `ChordQuality` (`core/music/chord.dart`), `ChordRound` (`features/chords/domain/`). Routes: `/learn/chords` and `/learn/chords/round`.
+- Shared by ear exercises, in `core/widgets/exercise/`: `EarRoundScaffold` and `EarRoundView` (layout, loading and sound error), the `EarRoundFlow` mixin (automatic play, replay, moving on, quitting), `AnswerOption`, `AnswerGrid`, `answerMarkFor`, `AnswerBanner` and `confirmQuitRound`. Each exercise keeps its own questions and rules; `IntervalRound` and `ChordRound` are deliberately separate. Note reading keeps its own banner and quit dialog, since Phase 7 mustn't change it.
 - Note reading: `NoteRound` (`domain/`) is the state machine without timers; `NoteRoundController` runs its clock. Routes: `/learn/note-reading` chooses the content, `/learn/note-reading/{content}` plays it.
 
 ## Audio

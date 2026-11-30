@@ -15,6 +15,7 @@ abstract final class Routes {
   static const intervals = '/learn/intervals';
   static const intervalRound = '/learn/intervals/round';
   static const chords = '/learn/chords';
+  static const chordRound = '/learn/chords/round';
   static const results = '/learn/results';
 
   static const ranking = '/ranking';
