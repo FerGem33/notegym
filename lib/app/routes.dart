@@ -23,6 +23,7 @@ abstract final class Routes {
 
   static const ranking = '/ranking';
   static const profile = '/profile';
+  static const deleteAccount = '/profile/delete-account';
 
   /// Debug builds only.
   static const componentGallery = '/profile/components';

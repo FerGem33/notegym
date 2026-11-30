@@ -26,7 +26,7 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 | 7 | Intervals | 4 | Done |
 | 8 | Chords | 4 | Done |
 | 9 | Home and progression | 5 | Done |
-| 10 | Profile and friends | 5 | Pending |
+| 10 | Profile and friends | 5 | Done |
 | 11 | Polish | 6 | Pending |
 | 12 | OWASP review | 7 | Pending |
 | 13 | Stretch: live mic | none | Optional |
@@ -165,6 +165,7 @@ Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The s
 - **Tasks:** stats with weak spots; language and log out; add, accept, decline, cancel and remove; live ranking with empty state; account deletion with password confirmation.
 - **Done when:** a change on one account appears on the other without refreshing; strangers and pending requesters can't read a public profile; only the recipient can accept; deletion removes the data listed in the data model.
 - **Tests:** friendship and public-profile rules, ranking order and stale weeks, deletion retry.
+- **Status:** Done (2026-11-30). `flutter analyze` clean, 422 app tests and 156 emulator rules tests passing, debug build. Rules deployed on 2026-11-30 after the owner's approval. After the AI listed the two-account and console checks (requests, live ranking, changes on both accounts, profile stats, offline and deleting a throwaway account), the owner reported: "Funciona". No detail per check, nor whether two devices or the console method was used; the AI didn't observe them. Outside "May touch": password confirmation and account deletion in `features/auth/` (and removal of its temporary account card), a destructive style on the shared button, the delete-account route, a timeout in data error handling, and the skill stats read now reporting an offline empty answer as an error. No exercise logic or audio changed.
 
 ## Phase 11 — Polish
 

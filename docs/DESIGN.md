@@ -56,6 +56,12 @@ Primary button (with loading and disabled states), text field (label and error t
 
 Built in Phase 1, in `lib/core/widgets/`: primary button, text field, empty, error and loading views, and the language switch. Phase 2 added a password field with show/hide and a success or error banner in `features/auth/presentation/widgets/`. In debug builds, Profile → UI components shows them. Phase 4 added the staff (`widgets/staff/`) and piano (`widgets/piano/`); the debug-only demo of them (`/profile/music-demo`) has had no button since Phase 9. Phase 9 added the lesson card and daily challenge card (`features/home/presentation/`) and the progress card (`features/progress/presentation/`). The rest are built with the phases that need them. Tokens are in `lib/app/theme/`.
 
+## Ranking and Profile
+
+Built in Phase 10. The ranking is one card with a row per person: position, name above weekly XP, and a remove button on friends. Your row says "(you)" and has an amber tint. The friend code is large, spaced and shrinks instead of wrapping; screen readers spell it. Requests are cards with **Decline** and **Accept**, or **Cancel request**.
+
+Destructive actions use `error`: the **Delete account** link, and the filled button on its screen (`PrimaryButton.isDestructive`, with `background` text). Section headings use `SectionTitle`, which screen readers can jump between. Lessons in Profile pair a check or empty circle with text.
+
 ## Home
 
 From the top: the progress card (XP, streak, daily goal with "Daily goal reached", weekly XP), the daily challenge card and the lesson path. A lesson's state never relies on color alone:

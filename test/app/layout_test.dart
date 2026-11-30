@@ -4,6 +4,8 @@ import 'package:final_proyect/core/widgets/exercise/answer_option.dart';
 import 'package:final_proyect/core/widgets/piano/piano_keyboard.dart';
 import 'package:final_proyect/core/widgets/staff/staff_view.dart';
 import 'package:final_proyect/features/auth/domain/auth_failure.dart';
+import 'package:final_proyect/features/friends/domain/friendship.dart';
+import 'package:final_proyect/features/progress/domain/skill_stat.dart';
 import 'package:final_proyect/features/profile/domain/profile_models.dart';
 import 'package:final_proyect/features/progress/domain/completed_round.dart';
 import 'package:final_proyect/features/progress/domain/unit_id.dart';
@@ -13,9 +15,44 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/fake_auth_repository.dart';
+import '../helpers/fake_friends_repository.dart';
 import '../helpers/fake_profile_repository.dart';
 import '../helpers/fake_progress_repository.dart';
+import '../helpers/fake_skill_stats_repository.dart';
 import '../helpers/pump_app.dart';
+
+/// The longest name allowed.
+const _longName = 'Maximiliana Wolfeschlege';
+
+/// Friends and requests with long names, and one friend who can't be read.
+FakeFriendsRepository _friends() => FakeFriendsRepository()
+  ..add(friendshipWith('2', _longName))
+  ..add(friendshipWith('3', 'WWWWWWWWWWWWWWWWWWWWWWWW'))
+  ..add(
+    friendshipWith(
+      '4',
+      _longName,
+      status: FriendshipStatus.pending,
+      incoming: true,
+    ),
+  )
+  ..add(friendshipWith('5', _longName, status: FriendshipStatus.pending));
+
+const _weakStats = [
+  SkillStat(skillId: 'read_treble_Cs4', attempts: 9999, correct: 1),
+  SkillStat(
+    skillId: 'interval_m7',
+    attempts: 120,
+    correct: 3,
+    confusions: {'M7': 90},
+  ),
+  SkillStat(
+    skillId: 'chord_aug',
+    attempts: 12,
+    correct: 3,
+    confusions: {'dim': 9},
+  ),
+];
 
 const _signedOutRoutes = [Routes.login, Routes.register, Routes.resetPassword];
 
@@ -30,6 +67,7 @@ const _signedInRoutes = [
   Routes.results,
   Routes.ranking,
   Routes.profile,
+  Routes.deleteAccount,
   Routes.componentGallery,
   Routes.musicDemo,
   '/missing',
@@ -96,8 +134,10 @@ void main() {
         await pumpApp(
           tester,
           auth: auth,
-          profiles: profiles,
+          profiles: profiles..denied.add('3'),
           progress: progress,
+          friends: _friends(),
+          stats: FakeSkillStatsRepository()..stats = _weakStats,
         );
 
         Future<void> visit(String route) async {
@@ -125,6 +165,34 @@ void main() {
         for (final route in _signedInRoutes) {
           await visit(route);
         }
+
+        // The whole of the two long tabs.
+        for (final route in [Routes.ranking, Routes.profile]) {
+          await visit(route);
+          for (var i = 0; i < 12; i++) {
+            await tester.drag(
+              find.byType(SingleChildScrollView).hitTestable().first,
+              const Offset(0, -300),
+            );
+            await pumpFrames(tester);
+            expect(tester.takeException(), isNull, reason: '$route $i');
+          }
+        }
+
+        // Removing a friend, and a deletion with a wrong password.
+        await visit(Routes.ranking);
+        final remove = find.byIcon(Icons.person_remove_outlined).first;
+        await tester.ensureVisible(remove);
+        await pumpFrames(tester);
+        await tester.tap(remove);
+        await pumpFrames(tester);
+        expect(tester.takeException(), isNull, reason: 'remove dialog');
+        await tester.tap(find.byType(TextButton).last);
+        await pumpFrames(tester);
+        await visit(Routes.deleteAccount);
+        await tester.enterText(find.byType(TextField), 'wrong');
+        await _showFormErrors(tester);
+        expect(tester.takeException(), isNull, reason: 'deletion error');
 
         // A running round with feedback on screen, then paused.
         await visit(Routes.noteRound('accidentals'));

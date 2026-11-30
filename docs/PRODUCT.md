@@ -93,6 +93,21 @@ Flow: signed out → Login ⇄ Registration. Signed in → bottom navigation wit
 
 Each user gets a friend code. Entering a code sends a request, and only the recipient can accept it. Either side can decline, cancel or remove. Limit: 30 friendships per user *(default)*. There is no public user search.
 
+**Friends and ranking** (built in Phase 10; the values are *defaults*):
+
+- The Ranking tab shows, from the top: incoming requests, this week's ranking, your friend code with **Copy code**, **Add a friend** and sent requests.
+- A typed code ignores spaces, hyphens and lower case. The request is sent without a further confirmation, and the app then says to whom.
+- The ranking holds you and accepted friends. Equal XP shares a position and the next one is skipped (1, 1, 3), ordered by name. A profile from another week counts as 0 XP. A friend whose profile can't be read is listed last without a position, with a retry.
+- Removing a friend is done from their ranking row and asks first. Declining and cancelling don't ask.
+- The limit of 30 counts friends and sent requests when sending, and friends when accepting.
+- Changes need a connection. There are no notifications or tab badge for new requests.
+
+**Profile** (built in Phase 10; the values are *defaults*):
+
+- It shows name and email, XP, streak, daily goal and weekly XP, passing rounds per lesson, accuracy for each of the three exercises, weak spots, language, **Log out**, **Delete account** and credits.
+- A **weak spot** is a skill answered at least 3 times with less than 80% right. Up to 5 are listed, lowest accuracy first, with the wrong answer chosen most often for intervals and chords.
+- **Delete account** opens a screen that says what is removed and asks for the password. It can't be left while deleting. If it stops partway, running it again finishes it.
+
 ## Quality bar ("no MVPs")
 
 Every screen needs loading, empty, error and offline behavior where it applies; validated input; readable error messages in both languages; and no placeholder text or dead buttons in the final build.

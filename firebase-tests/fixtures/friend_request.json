@@ -1,0 +1,11 @@
+{
+  "pairId": "alice_bob",
+  "request": {
+    "members": ["alice", "bob"],
+    "requestedBy": "alice",
+    "status": "pending",
+    "names": { "alice": "Ana", "bob": "Beto" },
+    "createdAt": "<serverTimestamp>",
+    "updatedAt": "<serverTimestamp>"
+  }
+}

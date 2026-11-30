@@ -1,7 +1,7 @@
 rules_version = '2';
 
-// Everything not allowed here is denied, including `friendships`, which stays
-// closed until Phase 10. See docs/DATA_MODEL.md. Test with firebase-tests/.
+// Everything not allowed here is denied. See docs/DATA_MODEL.md. Test with
+// firebase-tests/.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -60,6 +60,24 @@ service cloud.firestore {
 
     function friendCodePath(code) {
       return /databases/$(database)/documents/friendCodes/$(code);
+    }
+
+    // The ID of the friendship between two users: both IDs, sorted.
+    function pairIdOf(a, b) {
+      return a < b ? a + '_' + b : b + '_' + a;
+    }
+
+    function friendshipPath(pairId) {
+      return /databases/$(database)/documents/friendships/$(pairId);
+    }
+
+    // True only once the request between the caller and `uid` was accepted.
+    // A pending request gives no access.
+    function isAcceptedFriend(uid) {
+      let path = friendshipPath(pairIdOf(request.auth.uid, uid));
+      return exists(path)
+        && get(path).data.status == 'accepted'
+        && get(path).data.members.hasAll([request.auth.uid, uid]);
     }
 
     // ---------- users/{uid}: private ----------
@@ -203,7 +221,7 @@ service cloud.firestore {
     }
 
     // ---------- publicProfiles/{uid} ----------
-    // Only the owner for now. Phase 10 lets accepted friends read.
+    // Read by the owner and accepted friends. Nobody can list them.
 
     function isPublicProfile(data) {
       return hasExactly(data, ['displayName', 'friendCode', 'weekId', 'weeklyXp'])
@@ -214,7 +232,7 @@ service cloud.firestore {
     }
 
     match /publicProfiles/{uid} {
-      allow get: if isOwner(uid);
+      allow get: if isOwner(uid) || (isSignedIn() && isAcceptedFriend(uid));
 
       // The code must belong to this user once the write is done.
       allow create: if isOwner(uid)
@@ -255,6 +273,63 @@ service cloud.firestore {
             == request.resource.data.displayName;
 
       allow delete: if isSignedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // ---------- friendships/{pairId}: members only ----------
+
+    // `name` is what `uid` is called in their friend code entry, found through
+    // their public profile. Without that entry no request can be made, so
+    // deleting it first stops new requests during account deletion.
+    function isFriendCodeName(uid, name) {
+      let code = get(publicProfilePath(uid)).data.friendCode;
+      let entry = get(friendCodePath(code)).data;
+      return entry.uid == uid && entry.displayName == name;
+    }
+
+    // A request from the caller, with both real names.
+    function isNewRequest(pairId, data) {
+      return hasExactly(data, [
+          'members', 'requestedBy', 'status', 'names', 'createdAt',
+          'updatedAt'])
+        && data.members is list
+        && data.members.size() == 2
+        && data.members[0] is string
+        && data.members[1] is string
+        // Sorted, so two users can't have two friendships.
+        && data.members[0] < data.members[1]
+        && pairId == data.members[0] + '_' + data.members[1]
+        && request.auth.uid in data.members
+        && data.requestedBy == request.auth.uid
+        && data.status == 'pending'
+        && data.names is map
+        && data.names.size() == 2
+        && data.names.keys().hasAll(data.members)
+        && isFriendCodeName(data.members[0], data.names[data.members[0]])
+        && isFriendCodeName(data.members[1], data.names[data.members[1]])
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    match /friendships/{pairId} {
+      // Queries must filter by the caller's own ID.
+      allow read: if isSignedIn() && request.auth.uid in resource.data.members;
+
+      allow create: if isSignedIn()
+        && isNewRequest(pairId, request.resource.data);
+
+      // Only the recipient, and only to accept.
+      allow update: if isSignedIn()
+        && request.auth.uid in resource.data.members
+        && request.auth.uid != resource.data.requestedBy
+        && resource.data.status == 'pending'
+        && request.resource.data.status == 'accepted'
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time;
+
+      // Decline, cancel or remove.
+      allow delete: if isSignedIn()
+        && request.auth.uid in resource.data.members;
     }
   }
 }

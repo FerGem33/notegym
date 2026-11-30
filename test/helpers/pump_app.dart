@@ -8,6 +8,9 @@ import 'package:final_proyect/core/settings/locale_controller.dart';
 import 'package:final_proyect/features/chords/presentation/chord_providers.dart';
 import 'package:final_proyect/features/intervals/presentation/interval_providers.dart';
 import 'package:final_proyect/features/auth/presentation/auth_providers.dart';
+import 'package:final_proyect/features/friends/presentation/friends_providers.dart';
+import 'package:final_proyect/features/profile/presentation/delete_account_controller.dart';
+import 'package:final_proyect/features/profile/presentation/stats_providers.dart';
 import 'package:final_proyect/features/note_reading/presentation/note_round_controller.dart';
 import 'package:final_proyect/features/profile/presentation/profile_providers.dart';
 import 'package:final_proyect/features/progress/presentation/progress_providers.dart';
@@ -18,10 +21,13 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
+import 'fake_account_data_store.dart';
 import 'fake_audio_engine.dart';
 import 'fake_auth_repository.dart';
+import 'fake_friends_repository.dart';
 import 'fake_profile_repository.dart';
 import 'fake_progress_repository.dart';
+import 'fake_skill_stats_repository.dart';
 
 /// Gives the test empty device storage.
 void useEmptyPreferences() {
@@ -38,6 +44,9 @@ Future<void> pumpApp(
   FakeProfileRepository? profiles,
   FakeAudioEngine? audio,
   FakeProgressRepository? progress,
+  FakeFriendsRepository? friends,
+  FakeSkillStatsRepository? stats,
+  FakeAccountDataStore? accountData,
   DateTime? now,
   DateTime Function()? clock,
   bool settle = true,
@@ -51,6 +60,15 @@ Future<void> pumpApp(
         languageStoreProvider.overrideWithValue(languageStore),
         authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository()),
         audioEngineProvider.overrideWithValue(audio ?? FakeAudioEngine()),
+        friendsRepositoryProvider.overrideWithValue(
+          friends ?? FakeFriendsRepository(),
+        ),
+        skillStatsRepositoryProvider.overrideWithValue(
+          stats ?? FakeSkillStatsRepository(),
+        ),
+        accountDataStoreProvider.overrideWithValue(
+          accountData ?? FakeAccountDataStore(),
+        ),
         progressRepositoryProvider.overrideWithValue(
           progress ?? FakeProgressRepository(),
         ),

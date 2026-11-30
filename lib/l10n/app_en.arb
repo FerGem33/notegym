@@ -9,7 +9,6 @@
   "languageSpanish": "Español",
   "loading": "Loading",
   "retry": "Try again",
-  "placeholderBadge": "In development",
   "loginTitle": "Log in",
   "loginCreateAccount": "Create an account",
   "registerTitle": "Create account",
@@ -21,9 +20,7 @@
   "resultsTitle": "Round results",
   "backToLearn": "Back to Learn",
   "rankingTitle": "Friends and ranking",
-  "rankingPlaceholder": "Your friends and the weekly ranking will appear here.",
   "profileTitle": "Profile and stats",
-  "profilePlaceholder": "Your progress and statistics will appear here.",
   "notFoundTitle": "Screen not found",
   "notFoundMessage": "This screen doesn't exist.",
   "galleryTitle": "UI components",
@@ -555,5 +552,204 @@
       }
     }
   },
-  "debugUnlockAll": "Debug: unlock all lessons"
+  "debugUnlockAll": "Debug: unlock all lessons",
+  "rankingWeekTitle": "This week",
+  "rankingWeekNote": "XP earned this week. A new week starts Monday at 00:00 UTC.",
+  "rankingYou": "{name} (you)",
+  "@rankingYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingXp": "{xp} XP",
+  "@rankingXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "rankingPosition": "Position {rank}",
+  "@rankingPosition": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "rankingRowLoading": "Loading XP…",
+  "rankingRowUnavailable": "Couldn't load XP",
+  "rankingNoFriendsTitle": "No friends yet",
+  "rankingNoFriendsMessage": "Share your friend code or add a friend with theirs to compare your week.",
+  "friendsErrorTitle": "Couldn't load your friends",
+  "connectionRetryMessage": "Check your connection and try again.",
+  "friendsWaiting": "Waiting for a connection to check your friends…",
+  "friendCodeTitle": "Your friend code",
+  "friendCodeHint": "Share it so others can send you a request.",
+  "friendCodeSpoken": "Your friend code: {code}",
+  "@friendCodeSpoken": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "friendCodeCopy": "Copy code",
+  "friendCodeCopied": "Code copied",
+  "addFriendTitle": "Add a friend",
+  "addFriendLabel": "Friend's code",
+  "addFriendHelper": "{length} letters and numbers",
+  "@addFriendHelper": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "addFriendSubmit": "Send request",
+  "requestSent": "Request sent to {name}.",
+  "@requestSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestsIncomingTitle": "Friend requests",
+  "requestsOutgoingTitle": "Sent requests",
+  "requestPending": "Waiting for an answer",
+  "requestAccept": "Accept",
+  "requestDecline": "Decline",
+  "requestCancel": "Cancel request",
+  "friendRemove": "Remove {name}",
+  "@friendRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendRemoveTitle": "Remove {name}?",
+  "@friendRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendRemoveMessage": "You won't see each other's weekly XP any more.",
+  "friendRemoveConfirm": "Remove",
+  "cancel": "Cancel",
+  "friendErrorCodeFormat": "A friend code has {length} letters and numbers, without 0, O, 1, I or L.",
+  "@friendErrorCodeFormat": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "friendErrorOwnCode": "That's your own code.",
+  "friendErrorNotFound": "No one has that code. Check it and try again.",
+  "friendErrorAlreadyFriends": "You're already friends.",
+  "friendErrorAlreadySent": "You already sent that person a request.",
+  "friendErrorAlreadyReceived": "That person already sent you a request. Accept it above.",
+  "friendErrorLimit": "You reached the limit of {limit} friends and sent requests.",
+  "@friendErrorLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "friendErrorFull": "You already have {limit} friends, the most allowed.",
+  "@friendErrorFull": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "friendErrorNotReady": "Your profile or friend list isn't ready yet.",
+  "friendErrorRejected": "That couldn't be done. It may have just changed; check your list and try again.",
+  "statsUnitsTitle": "Lessons",
+  "statsPracticeTitle": "Accuracy",
+  "statsAnswers": "{correct} of {attempts} correct · {percent}%",
+  "@statsAnswers": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "attempts": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "statsNoAnswers": "Not practiced yet",
+  "statsEmptyTitle": "No statistics yet",
+  "statsEmptyMessage": "Finish a round to see your accuracy and weak spots.",
+  "statsErrorTitle": "Couldn't load your statistics",
+  "weakSpotsTitle": "Weak spots",
+  "weakSpotsRule": "Answered at least {attempts} times with less than {percent}% correct.",
+  "@weakSpotsRule": {
+    "placeholders": {
+      "attempts": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "weakSpotsNone": "No weak spots right now. Well done!",
+  "weakSpotsNotEnough": "Keep practicing: there are not enough answers yet to find weak spots.",
+  "weakSpotReading": "{note} · {clef} clef",
+  "@weakSpotReading": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      },
+      "clef": {
+        "type": "String"
+      }
+    }
+  },
+  "weakSpotInterval": "Interval: {name}",
+  "@weakSpotInterval": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "weakSpotChord": "Chord: {name}",
+  "@weakSpotChord": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "weakSpotConfused": "Often answered: {answer}",
+  "@weakSpotConfused": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "accountTitle": "Account",
+  "deleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountWarning": "This permanently deletes your account, XP, streak, lesson progress, statistics, friend code, friends and requests. It can't be undone.",
+  "deleteAccountPassword": "Enter your password to confirm.",
+  "deleteAccountSubmit": "Delete my account",
+  "deleteAccountProgress": "Deleting your account. Don't close the app.",
+  "deleteAccountWrongPassword": "Incorrect password.",
+  "deleteAccountPartial": "The deletion didn't finish, and some data may already be gone. Check your connection and try again.",
+  "accountDeleted": "Your account was deleted."
 }

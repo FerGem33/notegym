@@ -39,9 +39,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get retry => 'Reintentar';
 
   @override
-  String get placeholderBadge => 'En desarrollo';
-
-  @override
   String get loginTitle => 'Iniciar sesión';
 
   @override
@@ -75,15 +72,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rankingTitle => 'Amigos y clasificación';
 
   @override
-  String get rankingPlaceholder =>
-      'Aquí aparecerán tus amigos y la clasificación semanal.';
-
-  @override
   String get profileTitle => 'Perfil y estadísticas';
-
-  @override
-  String get profilePlaceholder =>
-      'Aquí aparecerán tu progreso y tus estadísticas.';
 
   @override
   String get notFoundTitle => 'Pantalla no encontrada';
@@ -753,4 +742,256 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get debugUnlockAll => 'Depuración: desbloquear todas las lecciones';
+
+  @override
+  String get rankingWeekTitle => 'Esta semana';
+
+  @override
+  String get rankingWeekNote =>
+      'XP ganado esta semana. La semana empieza el lunes a las 00:00 UTC.';
+
+  @override
+  String rankingYou(String name) {
+    return '$name (tú)';
+  }
+
+  @override
+  String rankingXp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String rankingPosition(int rank) {
+    return 'Puesto $rank';
+  }
+
+  @override
+  String get rankingRowLoading => 'Cargando XP…';
+
+  @override
+  String get rankingRowUnavailable => 'No se pudo cargar el XP';
+
+  @override
+  String get rankingNoFriendsTitle => 'Aún no tienes amigos';
+
+  @override
+  String get rankingNoFriendsMessage =>
+      'Comparte tu código de amigo o agrega a alguien con el suyo para comparar la semana.';
+
+  @override
+  String get friendsErrorTitle => 'No se pudieron cargar tus amigos';
+
+  @override
+  String get connectionRetryMessage =>
+      'Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get friendsWaiting => 'Esperando conexión para consultar tus amigos…';
+
+  @override
+  String get friendCodeTitle => 'Tu código de amigo';
+
+  @override
+  String get friendCodeHint => 'Compártelo para que te envíen solicitudes.';
+
+  @override
+  String friendCodeSpoken(String code) {
+    return 'Tu código de amigo: $code';
+  }
+
+  @override
+  String get friendCodeCopy => 'Copiar código';
+
+  @override
+  String get friendCodeCopied => 'Código copiado';
+
+  @override
+  String get addFriendTitle => 'Agregar un amigo';
+
+  @override
+  String get addFriendLabel => 'Código de tu amigo';
+
+  @override
+  String addFriendHelper(int length) {
+    return '$length letras y números';
+  }
+
+  @override
+  String get addFriendSubmit => 'Enviar solicitud';
+
+  @override
+  String requestSent(String name) {
+    return 'Solicitud enviada a $name.';
+  }
+
+  @override
+  String get requestsIncomingTitle => 'Solicitudes de amistad';
+
+  @override
+  String get requestsOutgoingTitle => 'Solicitudes enviadas';
+
+  @override
+  String get requestPending => 'Esperando respuesta';
+
+  @override
+  String get requestAccept => 'Aceptar';
+
+  @override
+  String get requestDecline => 'Rechazar';
+
+  @override
+  String get requestCancel => 'Cancelar solicitud';
+
+  @override
+  String friendRemove(String name) {
+    return 'Eliminar a $name';
+  }
+
+  @override
+  String friendRemoveTitle(String name) {
+    return '¿Eliminar a $name?';
+  }
+
+  @override
+  String get friendRemoveMessage => 'Ya no verán el XP semanal del otro.';
+
+  @override
+  String get friendRemoveConfirm => 'Eliminar';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String friendErrorCodeFormat(int length) {
+    return 'El código tiene $length letras y números, sin 0, O, 1, I ni L.';
+  }
+
+  @override
+  String get friendErrorOwnCode => 'Ese es tu propio código.';
+
+  @override
+  String get friendErrorNotFound =>
+      'Nadie tiene ese código. Revísalo e inténtalo de nuevo.';
+
+  @override
+  String get friendErrorAlreadyFriends => 'Ya son amigos.';
+
+  @override
+  String get friendErrorAlreadySent =>
+      'Ya le enviaste una solicitud a esa persona.';
+
+  @override
+  String get friendErrorAlreadyReceived =>
+      'Esa persona ya te envió una solicitud. Acéptala arriba.';
+
+  @override
+  String friendErrorLimit(int limit) {
+    return 'Llegaste al límite de $limit amigos y solicitudes enviadas.';
+  }
+
+  @override
+  String friendErrorFull(int limit) {
+    return 'Ya tienes $limit amigos, el máximo permitido.';
+  }
+
+  @override
+  String get friendErrorNotReady =>
+      'Tu perfil o tu lista de amigos aún no está listo.';
+
+  @override
+  String get friendErrorRejected =>
+      'No se pudo hacer. Puede que algo acabe de cambiar; revisa tu lista e inténtalo de nuevo.';
+
+  @override
+  String get statsUnitsTitle => 'Lecciones';
+
+  @override
+  String get statsPracticeTitle => 'Precisión';
+
+  @override
+  String statsAnswers(int correct, int attempts, int percent) {
+    return '$correct de $attempts correctas · $percent%';
+  }
+
+  @override
+  String get statsNoAnswers => 'Aún sin practicar';
+
+  @override
+  String get statsEmptyTitle => 'Aún no hay estadísticas';
+
+  @override
+  String get statsEmptyMessage =>
+      'Termina una ronda para ver tu precisión y tus puntos débiles.';
+
+  @override
+  String get statsErrorTitle => 'No se pudieron cargar tus estadísticas';
+
+  @override
+  String get weakSpotsTitle => 'Puntos débiles';
+
+  @override
+  String weakSpotsRule(int attempts, int percent) {
+    return 'Respondidos al menos $attempts veces con menos del $percent% de aciertos.';
+  }
+
+  @override
+  String get weakSpotsNone =>
+      'Por ahora no tienes puntos débiles. ¡Bien hecho!';
+
+  @override
+  String get weakSpotsNotEnough =>
+      'Sigue practicando: aún no hay suficientes respuestas para detectar puntos débiles.';
+
+  @override
+  String weakSpotReading(String note, String clef) {
+    return '$note · clave de $clef';
+  }
+
+  @override
+  String weakSpotInterval(String name) {
+    return 'Intervalo: $name';
+  }
+
+  @override
+  String weakSpotChord(String name) {
+    return 'Acorde: $name';
+  }
+
+  @override
+  String weakSpotConfused(String answer) {
+    return 'Sueles responder: $answer';
+  }
+
+  @override
+  String get accountTitle => 'Cuenta';
+
+  @override
+  String get deleteAccount => 'Eliminar cuenta';
+
+  @override
+  String get deleteAccountTitle => '¿Eliminar tu cuenta?';
+
+  @override
+  String get deleteAccountWarning =>
+      'Se eliminarán para siempre tu cuenta, XP, racha, avance en las lecciones, estadísticas, código de amigo, amigos y solicitudes. No se puede deshacer.';
+
+  @override
+  String get deleteAccountPassword => 'Escribe tu contraseña para confirmar.';
+
+  @override
+  String get deleteAccountSubmit => 'Eliminar mi cuenta';
+
+  @override
+  String get deleteAccountProgress =>
+      'Eliminando tu cuenta. No cierres la app.';
+
+  @override
+  String get deleteAccountWrongPassword => 'Contraseña incorrecta.';
+
+  @override
+  String get deleteAccountPartial =>
+      'No se terminó de eliminar y puede que ya se hayan borrado algunos datos. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get accountDeleted => 'Tu cuenta se eliminó.';
 }

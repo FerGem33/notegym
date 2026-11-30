@@ -15,6 +15,20 @@ final profileRepositoryProvider = Provider<ProfileRepository>(
   (ref) => FirestoreProfileRepository(FirebaseFirestore.instance),
 );
 
+/// True while the account is being deleted, so the sync can't recreate
+/// documents that were just removed.
+final accountDeletionInProgressProvider =
+    NotifierProvider<AccountDeletionInProgress, bool>(
+      AccountDeletionInProgress.new,
+    );
+
+class AccountDeletionInProgress extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set(bool value) => state = value;
+}
+
 /// Creates or repairs the signed-in user's profile documents. The app watches
 /// it, so it runs on every sign-in, restored session and language change.
 final profileSyncProvider = FutureProvider<void>((ref) async {
@@ -22,7 +36,9 @@ final profileSyncProvider = FutureProvider<void>((ref) async {
   // Wait until registration has saved the name.
   final registering = ref.watch(registrationInProgressProvider);
   final chosenLocale = ref.watch(localeControllerProvider);
-  if (uid == null || registering) return;
+  // If a deletion fails, this runs again and restores what is missing.
+  final deleting = ref.watch(accountDeletionInProgressProvider);
+  if (uid == null || registering || deleting) return;
 
   // Read from the repository: the session stream may not have caught up with
   // a name saved a moment ago.

@@ -9,6 +9,7 @@ class PrimaryButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.isLoading = false,
+    this.isDestructive = false,
   });
 
   final String label;
@@ -19,11 +20,20 @@ class PrimaryButton extends StatelessWidget {
   /// Shows a spinner and blocks taps.
   final bool isLoading;
 
+  /// For actions that delete data.
+  final bool isDestructive;
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       child: FilledButton(
+        style: isDestructive
+            ? FilledButton.styleFrom(
+                backgroundColor: AppColors.error,
+                foregroundColor: AppColors.background,
+              )
+            : null,
         onPressed: isLoading ? null : onPressed,
         child: isLoading
             ? SizedBox.square(

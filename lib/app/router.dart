@@ -19,6 +19,7 @@ import 'package:final_proyect/features/note_reading/domain/reading_content.dart'
 import 'package:final_proyect/features/note_reading/presentation/note_reading_screen.dart';
 import 'package:final_proyect/features/note_reading/presentation/note_round_screen.dart';
 import 'package:final_proyect/features/profile/presentation/component_gallery_screen.dart';
+import 'package:final_proyect/features/profile/presentation/delete_account_screen.dart';
 import 'package:final_proyect/features/profile/presentation/profile_screen.dart';
 import 'package:final_proyect/features/progress/domain/unit_id.dart';
 import 'package:final_proyect/features/progress/presentation/results_screen.dart';
@@ -210,6 +211,7 @@ GoRouter createRouter({
                 path: Routes.profile,
                 builder: (context, state) => const ProfileScreen(),
                 routes: [
+                  fullScreen(Routes.deleteAccount, const DeleteAccountScreen()),
                   if (kDebugMode) ...[
                     fullScreen(
                       Routes.componentGallery,

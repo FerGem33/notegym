@@ -72,6 +72,25 @@ class FirebaseAuthRepository implements AuthRepository {
   @override
   Future<void> signOut() => _guard(_auth.signOut);
 
+  @override
+  Future<void> reauthenticate({required String password}) => _guard(() async {
+    final user = _auth.currentUser;
+    final email = user?.email;
+    if (user == null || email == null) {
+      throw const AuthException(AuthFailure.unknown);
+    }
+    await user.reauthenticateWithCredential(
+      EmailAuthProvider.credential(email: email, password: password),
+    );
+  });
+
+  @override
+  Future<void> deleteAccount() => _guard(() async {
+    final user = _auth.currentUser;
+    if (user == null) throw const AuthException(AuthFailure.unknown);
+    await user.delete();
+  });
+
   Future<T> _guard<T>(Future<T> Function() action) async {
     try {
       return await action();
@@ -82,6 +101,8 @@ class FirebaseAuthRepository implements AuthRepository {
         debugPrint('Unmapped auth error code: ${error.code}');
       }
       throw AuthException(failure);
+    } on AuthException {
+      rethrow;
     } on Exception {
       if (kDebugMode) debugPrint('Unexpected auth error.');
       throw const AuthException(AuthFailure.unknown);

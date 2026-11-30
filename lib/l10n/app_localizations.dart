@@ -153,12 +153,6 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get retry;
 
-  /// No description provided for @placeholderBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'In development'**
-  String get placeholderBadge;
-
   /// No description provided for @loginTitle.
   ///
   /// In en, this message translates to:
@@ -225,23 +219,11 @@ abstract class AppLocalizations {
   /// **'Friends and ranking'**
   String get rankingTitle;
 
-  /// No description provided for @rankingPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Your friends and the weekly ranking will appear here.'**
-  String get rankingPlaceholder;
-
   /// No description provided for @profileTitle.
   ///
   /// In en, this message translates to:
   /// **'Profile and stats'**
   String get profileTitle;
-
-  /// No description provided for @profilePlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Your progress and statistics will appear here.'**
-  String get profilePlaceholder;
 
   /// No description provided for @notFoundTitle.
   ///
@@ -1358,6 +1340,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Debug: unlock all lessons'**
   String get debugUnlockAll;
+
+  /// No description provided for @rankingWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get rankingWeekTitle;
+
+  /// No description provided for @rankingWeekNote.
+  ///
+  /// In en, this message translates to:
+  /// **'XP earned this week. A new week starts Monday at 00:00 UTC.'**
+  String get rankingWeekNote;
+
+  /// No description provided for @rankingYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String rankingYou(String name);
+
+  /// No description provided for @rankingXp.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP'**
+  String rankingXp(int xp);
+
+  /// No description provided for @rankingPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Position {rank}'**
+  String rankingPosition(int rank);
+
+  /// No description provided for @rankingRowLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading XP…'**
+  String get rankingRowLoading;
+
+  /// No description provided for @rankingRowUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load XP'**
+  String get rankingRowUnavailable;
+
+  /// No description provided for @rankingNoFriendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends yet'**
+  String get rankingNoFriendsTitle;
+
+  /// No description provided for @rankingNoFriendsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your friend code or add a friend with theirs to compare your week.'**
+  String get rankingNoFriendsMessage;
+
+  /// No description provided for @friendsErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your friends'**
+  String get friendsErrorTitle;
+
+  /// No description provided for @connectionRetryMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get connectionRetryMessage;
+
+  /// No description provided for @friendsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a connection to check your friends…'**
+  String get friendsWaiting;
+
+  /// No description provided for @friendCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend code'**
+  String get friendCodeTitle;
+
+  /// No description provided for @friendCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share it so others can send you a request.'**
+  String get friendCodeHint;
+
+  /// No description provided for @friendCodeSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend code: {code}'**
+  String friendCodeSpoken(String code);
+
+  /// No description provided for @friendCodeCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get friendCodeCopy;
+
+  /// No description provided for @friendCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get friendCodeCopied;
+
+  /// No description provided for @addFriendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a friend'**
+  String get addFriendTitle;
+
+  /// No description provided for @addFriendLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend\'s code'**
+  String get addFriendLabel;
+
+  /// No description provided for @addFriendHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'{length} letters and numbers'**
+  String addFriendHelper(int length);
+
+  /// No description provided for @addFriendSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get addFriendSubmit;
+
+  /// No description provided for @requestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent to {name}.'**
+  String requestSent(String name);
+
+  /// No description provided for @requestsIncomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend requests'**
+  String get requestsIncomingTitle;
+
+  /// No description provided for @requestsOutgoingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent requests'**
+  String get requestsOutgoingTitle;
+
+  /// No description provided for @requestPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for an answer'**
+  String get requestPending;
+
+  /// No description provided for @requestAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get requestAccept;
+
+  /// No description provided for @requestDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get requestDecline;
+
+  /// No description provided for @requestCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get requestCancel;
+
+  /// No description provided for @friendRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String friendRemove(String name);
+
+  /// No description provided for @friendRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String friendRemoveTitle(String name);
+
+  /// No description provided for @friendRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t see each other\'s weekly XP any more.'**
+  String get friendRemoveMessage;
+
+  /// No description provided for @friendRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get friendRemoveConfirm;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @friendErrorCodeFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'A friend code has {length} letters and numbers, without 0, O, 1, I or L.'**
+  String friendErrorCodeFormat(int length);
+
+  /// No description provided for @friendErrorOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s your own code.'**
+  String get friendErrorOwnCode;
+
+  /// No description provided for @friendErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No one has that code. Check it and try again.'**
+  String get friendErrorNotFound;
+
+  /// No description provided for @friendErrorAlreadyFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already friends.'**
+  String get friendErrorAlreadyFriends;
+
+  /// No description provided for @friendErrorAlreadySent.
+  ///
+  /// In en, this message translates to:
+  /// **'You already sent that person a request.'**
+  String get friendErrorAlreadySent;
+
+  /// No description provided for @friendErrorAlreadyReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'That person already sent you a request. Accept it above.'**
+  String get friendErrorAlreadyReceived;
+
+  /// No description provided for @friendErrorLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached the limit of {limit} friends and sent requests.'**
+  String friendErrorLimit(int limit);
+
+  /// No description provided for @friendErrorFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have {limit} friends, the most allowed.'**
+  String friendErrorFull(int limit);
+
+  /// No description provided for @friendErrorNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile or friend list isn\'t ready yet.'**
+  String get friendErrorNotReady;
+
+  /// No description provided for @friendErrorRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'That couldn\'t be done. It may have just changed; check your list and try again.'**
+  String get friendErrorRejected;
+
+  /// No description provided for @statsUnitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get statsUnitsTitle;
+
+  /// No description provided for @statsPracticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get statsPracticeTitle;
+
+  /// No description provided for @statsAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {attempts} correct · {percent}%'**
+  String statsAnswers(int correct, int attempts, int percent);
+
+  /// No description provided for @statsNoAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Not practiced yet'**
+  String get statsNoAnswers;
+
+  /// No description provided for @statsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No statistics yet'**
+  String get statsEmptyTitle;
+
+  /// No description provided for @statsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a round to see your accuracy and weak spots.'**
+  String get statsEmptyMessage;
+
+  /// No description provided for @statsErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your statistics'**
+  String get statsErrorTitle;
+
+  /// No description provided for @weakSpotsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak spots'**
+  String get weakSpotsTitle;
+
+  /// No description provided for @weakSpotsRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered at least {attempts} times with less than {percent}% correct.'**
+  String weakSpotsRule(int attempts, int percent);
+
+  /// No description provided for @weakSpotsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No weak spots right now. Well done!'**
+  String get weakSpotsNone;
+
+  /// No description provided for @weakSpotsNotEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep practicing: there are not enough answers yet to find weak spots.'**
+  String get weakSpotsNotEnough;
+
+  /// No description provided for @weakSpotReading.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} · {clef} clef'**
+  String weakSpotReading(String note, String clef);
+
+  /// No description provided for @weakSpotInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval: {name}'**
+  String weakSpotInterval(String name);
+
+  /// No description provided for @weakSpotChord.
+  ///
+  /// In en, this message translates to:
+  /// **'Chord: {name}'**
+  String weakSpotChord(String name);
+
+  /// No description provided for @weakSpotConfused.
+  ///
+  /// In en, this message translates to:
+  /// **'Often answered: {answer}'**
+  String weakSpotConfused(String answer);
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountTitle;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your account, XP, streak, lesson progress, statistics, friend code, friends and requests. It can\'t be undone.'**
+  String get deleteAccountWarning;
+
+  /// No description provided for @deleteAccountPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to confirm.'**
+  String get deleteAccountPassword;
+
+  /// No description provided for @deleteAccountSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccountSubmit;
+
+  /// No description provided for @deleteAccountProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account. Don\'t close the app.'**
+  String get deleteAccountProgress;
+
+  /// No description provided for @deleteAccountWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password.'**
+  String get deleteAccountWrongPassword;
+
+  /// No description provided for @deleteAccountPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'The deletion didn\'t finish, and some data may already be gone. Check your connection and try again.'**
+  String get deleteAccountPartial;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted.'**
+  String get accountDeleted;
 }
 
 class _AppLocalizationsDelegate

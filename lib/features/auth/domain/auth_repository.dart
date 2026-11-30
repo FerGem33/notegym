@@ -32,4 +32,12 @@ abstract interface class AuthRepository {
   });
 
   Future<void> signOut();
+
+  /// Confirms the signed-in user's password. Required just before
+  /// [deleteAccount].
+  Future<void> reauthenticate({required String password});
+
+  /// Deletes the account and signs out. Stored data must be deleted first,
+  /// while the user can still reach it.
+  Future<void> deleteAccount();
 }

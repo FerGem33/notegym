@@ -93,4 +93,25 @@ class FakeAuthRepository implements AuthRepository {
     await _request('signOut');
     emit(null);
   }
+
+  /// The only password [reauthenticate] accepts.
+  String password = 'secret123';
+
+  /// Thrown by [deleteAccount] while set, after a good password.
+  AuthFailure? deleteFailure;
+
+  @override
+  Future<void> reauthenticate({required String password}) async {
+    await _request('reauthenticate');
+    if (password != this.password) {
+      throw const AuthException(AuthFailure.invalidCredentials);
+    }
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    calls.add('deleteAccount');
+    if (deleteFailure case final failure?) throw AuthException(failure);
+    emit(null);
+  }
 }

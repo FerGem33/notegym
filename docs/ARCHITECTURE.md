@@ -1,6 +1,6 @@
 # Architecture
 
-> This describes the **planned** structure. So far: `app/`, `core/music/` (pitches, clefs, intervals and chords), `core/settings/`, `core/widgets/`, `l10n/`, `core/domain/` and `core/data/` (data errors), a complete `features/auth/`, the `data/` and `domain/` of `features/profile/` and `features/progress/`, `firestore.rules`, `firebase-tests/`, the three exercises, Home with the lesson path and daily challenge, and placeholder views in the unfinished friends and profile features. `core/audio/` holds the audio engine.
+> This describes the **planned** structure. So far: `app/`, `core/music/` (pitches, clefs, intervals and chords), `core/settings/`, `core/widgets/`, `l10n/`, `core/domain/` and `core/data/` (data errors), a complete `features/auth/`, the `data/` and `domain/` of `features/profile/` and `features/progress/`, `firestore.rules`, `firebase-tests/`, the three exercises, Home with the lesson path and daily challenge, and the friends and profile features. `core/audio/` holds the audio engine.
 
 ## Folders
 
@@ -104,6 +104,14 @@ Signed-out users can reach only Login and Registration. Signed-in users are redi
 - `DailyChallenge` (`home/domain/`) seeds `Random` with the date. `NoteRound.dailyChallenge` asks its notes in order; only the question source and the 20-note end differ from a unit round. `DailyChallengeScreen` fixes the challenge when it opens. Route: `/learn/daily-challenge`.
 - A challenge is a `CompletedRound` without a unit. `planProgress` decides the reward from the stored `challengeDate`, so results learn about it when the save is queued.
 - `debugUnlockAllProvider` is read only when `kDebugMode` is true.
+
+## Friends, stats and account deletion
+
+- `features/friends/`: `Friendship` and `FriendList` (groups, limit, code checks) and `rankEntries` are pure. `FriendsRepository` changes data only through transactions, so nothing is queued offline and the screen changes only after the server accepts.
+- `rankingProvider` combines `friendListProvider`, your own public profile and one `friendProfileProvider` per accepted friend. These providers turn off Riverpod's automatic retry; the screen offers it.
+- `firebase-tests/fixtures/friend_request.json` is a contract between the Dart mapper and the rules tests.
+- `features/profile/`: `PracticeStats` works out totals and weak spots. The Profile tab stays alive when hidden, so `StatsSection` reads the stats again when `TickerMode` turns back on.
+- `deleteAccountData` holds the deletion order over the `AccountDataStore` interface (see [Data model](DATA_MODEL.md#account-lifecycle)). `DeleteAccountController` runs it between `reauthenticate` and `deleteAccount`, with `accountDeletionInProgressProvider` set so `profileSyncProvider` waits.
 
 ## Audio
 

@@ -45,8 +45,36 @@ class FakeProfileRepository implements ProfileRepository {
     return live.stream;
   }
 
+  /// Other users' public profiles. Anyone not here gets [publicProfile].
+  final others = <String, PublicProfile?>{};
+
+  /// Users whose public profile the rules would refuse.
+  final denied = <String>{};
+
+  /// Every user whose public profile was listened to.
+  final watched = <String>[];
+
+  final _publicUpdates =
+      StreamController<({String uid, PublicProfile? profile})>.broadcast();
+
+  /// Changes another user's profile as a live listener reports it.
+  void emitOther(String uid, PublicProfile? changed) {
+    others[uid] = changed;
+    _publicUpdates.add((uid: uid, profile: changed));
+  }
+
   @override
-  Stream<PublicProfile?> watchPublicProfile(String uid) => watchFails
-      ? Stream.error(const DataException(DataFailure.unknown))
-      : Stream.value(publicProfile);
+  Stream<PublicProfile?> watchPublicProfile(String uid) {
+    watched.add(uid);
+    if (watchFails || denied.contains(uid)) {
+      return Stream.error(const DataException(DataFailure.permissionDenied));
+    }
+    final live = StreamController<PublicProfile?>()
+      ..add(others.containsKey(uid) ? others[uid] : publicProfile);
+    final updates = _publicUpdates.stream
+        .where((update) => update.uid == uid)
+        .listen((update) => live.add(update.profile));
+    live.onCancel = updates.cancel;
+    return live.stream;
+  }
 }

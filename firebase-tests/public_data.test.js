@@ -76,7 +76,7 @@ describe('new account', () => {
 });
 
 describe('publicProfiles', () => {
-  test('only the owner can read, until Phase 10', async () => {
+  test('without a friendship, only the owner can read', async () => {
     await seedProfile(env);
     await assertSucceeds(getDoc(profileRef()));
     await assertFails(getDoc(profileRef(dbFor(env, BOB))));
@@ -209,22 +209,10 @@ describe('friendCodes', () => {
 });
 
 describe('everything else is denied', () => {
-  test('friendships stay closed until Phase 10, even for members', async () => {
-    await seed(env, { 'friendships/alice_bob': { members: [ALICE, BOB], status: 'pending' } });
-    const target = doc(aliceDb(), 'friendships', 'alice_bob');
-    await assertFails(getDoc(target));
-    await assertFails(getDocs(query(
-      collection(aliceDb(), 'friendships'), where('members', 'array-contains', ALICE))));
-    await assertFails(setDoc(doc(aliceDb(), 'friendships', 'alice_carol'), {
-      members: [ALICE, 'carol'], requestedBy: ALICE, status: 'pending',
-    }));
-    await assertFails(updateDoc(target, { status: 'accepted' }));
-    await assertFails(deleteDoc(target));
-  });
-
   test('unknown collections and nested paths are closed', async () => {
     for (const path of ['anything/doc', `users/${ALICE}/other/doc`,
-      `publicProfiles/${ALICE}/other/doc`, `friendCodes/${CODE}/other/doc`]) {
+      `publicProfiles/${ALICE}/other/doc`, `friendCodes/${CODE}/other/doc`,
+      'friendships/alice_bob/other/doc']) {
       await assertFails(setDoc(doc(aliceDb(), path), { a: 1 }));
       await assertFails(getDoc(doc(aliceDb(), path)));
     }
