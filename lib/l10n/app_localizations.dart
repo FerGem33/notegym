@@ -1680,7 +1680,7 @@ abstract class AppLocalizations {
   /// No description provided for @melodyCardSummary.
   ///
   /// In en, this message translates to:
-  /// **'Read and play a real piece. Always open; no XP.'**
+  /// **'Read and play short pieces. Always open; no XP.'**
   String get melodyCardSummary;
 
   /// No description provided for @pieceOdeToJoy.
@@ -1766,6 +1766,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is free practice: nothing is saved and it doesn\'t count for your streak.'**
   String get melodyNothingSaved;
+
+  /// No description provided for @melodyListIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a piece to hear it and play it note by note.'**
+  String get melodyListIntro;
+
+  /// No description provided for @melodyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{bars} bars · {time} · {signs}'**
+  String melodyDetails(int bars, String time, String signs);
+
+  /// No description provided for @melodyNaturalsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'natural notes only'**
+  String get melodyNaturalsOnly;
+
+  /// No description provided for @melodyKeyOneSharp.
+  ///
+  /// In en, this message translates to:
+  /// **'F sharp in the key signature'**
+  String get melodyKeyOneSharp;
+
+  /// No description provided for @melodyWithAccidentals.
+  ///
+  /// In en, this message translates to:
+  /// **'sharps and flats'**
+  String get melodyWithAccidentals;
+
+  /// No description provided for @melodyBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to pieces'**
+  String get melodyBackToList;
+
+  /// No description provided for @pieceLanternPath.
+  ///
+  /// In en, this message translates to:
+  /// **'The Lantern Path'**
+  String get pieceLanternPath;
+
+  /// No description provided for @pieceOverTheRidge.
+  ///
+  /// In en, this message translates to:
+  /// **'Over the Ridge'**
+  String get pieceOverTheRidge;
+
+  /// No description provided for @pieceOriginalCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'NoteGym original · composed with AI'**
+  String get pieceOriginalCredit;
+
+  /// No description provided for @pieceMorningMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning Mood'**
+  String get pieceMorningMood;
+
+  /// No description provided for @pieceMorningMoodCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edvard Grieg · opening theme, simple version'**
+  String get pieceMorningMoodCredit;
+
+  /// No description provided for @pieceMinuetInG.
+  ///
+  /// In en, this message translates to:
+  /// **'Minuet in G'**
+  String get pieceMinuetInG;
+
+  /// No description provided for @pieceMinuetInGCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Christian Petzold · first part, simple version'**
+  String get pieceMinuetInGCredit;
+
+  /// No description provided for @pieceMountainKing.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Hall of the Mountain King'**
+  String get pieceMountainKing;
+
+  /// No description provided for @pieceMountainKingCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edvard Grieg · main theme, simple version'**
+  String get pieceMountainKingCredit;
 }
 
 class _AppLocalizationsDelegate

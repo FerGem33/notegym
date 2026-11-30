@@ -1,11 +1,14 @@
+import 'package:final_proyect/app/not_found_screen.dart';
 import 'package:final_proyect/app/routes.dart';
 import 'package:final_proyect/core/audio/piano_samples.dart';
+import 'package:final_proyect/core/music/melody.dart';
 import 'package:final_proyect/core/music/pitch.dart';
 import 'package:final_proyect/core/widgets/piano/piano_keyboard.dart';
 import 'package:final_proyect/core/widgets/staff/melody_staff_line_view.dart';
 import 'package:final_proyect/features/home/presentation/home_screen.dart';
 import 'package:final_proyect/features/melody/domain/melody_catalog.dart';
 import 'package:final_proyect/features/melody/presentation/melody_card.dart';
+import 'package:final_proyect/features/melody/presentation/melody_list_screen.dart';
 import 'package:final_proyect/features/melody/presentation/melody_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,10 +24,11 @@ final _notes = MelodyCatalog.odeToJoy.notes;
 
 typedef _Fakes = ({FakeAudioEngine audio, FakeProgressRepository progress});
 
-/// Opens melody practice from Home. Without a profile unless [profiles] has
-/// one.
+/// Opens a piece from Home through the list, by its name there; null stays on
+/// the list. Without a profile unless [profiles] has one.
 Future<_Fakes> _open(
   WidgetTester tester, {
+  String? piece = 'Ode to Joy',
   String language = 'en',
   Size size = const Size(384, 830),
   FakeAudioEngine? engine,
@@ -44,6 +48,12 @@ Future<_Fakes> _open(
     progress: progress,
   );
   await tapFinder(tester, find.byType(MelodyCard));
+  if (piece != null) {
+    await tapText(
+      tester,
+      language == 'es' && piece == 'Ode to Joy' ? 'Himno a la alegría' : piece,
+    );
+  }
   return (audio: audio, progress: progress);
 }
 
@@ -55,6 +65,26 @@ int _marked(WidgetTester tester) => tester
 PianoKeyboard _piano(WidgetTester tester) =>
     tester.widget(find.byType(PianoKeyboard));
 
+/// The names in the list, in its order.
+const _names = {
+  'en': [
+    'Ode to Joy',
+    'The Lantern Path',
+    'Over the Ridge',
+    'Morning Mood',
+    'Minuet in G',
+    'In the Hall of the Mountain King',
+  ],
+  'es': [
+    'Himno a la alegría',
+    'El sendero del farol',
+    'Más allá de la loma',
+    'La mañana',
+    'Minueto en sol',
+    'En la gruta del rey de la montaña',
+  ],
+};
+
 /// Taps the key with the note's name in the octave on screen.
 Future<void> _press(WidgetTester tester, Pitch note) async {
   final key = find.byKey(ValueKey('piano-key-${60 + note.midi % 12}'));
@@ -63,15 +93,152 @@ Future<void> _press(WidgetTester tester, Pitch note) async {
   await tester.pump();
 }
 
-Future<void> _playTo(WidgetTester tester, int end, {int from = 0}) async {
-  for (var i = from; i < end; i++) {
-    await _press(tester, _notes[i].pitch);
+Future<void> _playTo(
+  WidgetTester tester,
+  int end, {
+  List<MelodyNote>? notes,
+}) async {
+  for (var i = 0; i < end; i++) {
+    await _press(tester, (notes ?? _notes)[i].pitch);
   }
 }
 
 void main() {
   setUpAll(loadAppFonts);
   setUp(useEmptyPreferences);
+
+  testWidgets('Home opens the list, with every piece and its notation', (
+    tester,
+  ) async {
+    await _open(tester, piece: null, size: const Size(384, 1200));
+
+    expect(find.byType(MelodyListScreen), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+    final tops = [
+      for (final name in _names['en']!) tester.getTopLeft(find.text(name)).dy,
+    ];
+    expect(tops, [...tops]..sort());
+    expect(find.text('16 bars · 4/4 · natural notes only'), findsOneWidget);
+    expect(
+      find.text('16 bars · 3/4 · F sharp in the key signature'),
+      findsOneWidget,
+    );
+    expect(find.text('8 bars · 6/8 · natural notes only'), findsOneWidget);
+    expect(find.text('8 bars · 4/4 · sharps and flats'), findsOneWidget);
+    expect(find.text('NoteGym original · composed with AI'), findsNWidgets(2));
+  });
+
+  testWidgets('back goes from a piece to the list, then to Home', (
+    tester,
+  ) async {
+    await _open(tester, piece: 'Minuet in G');
+    expect(
+      find.text('Christian Petzold · first part, simple version'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(MelodyListScreen), findsOneWidget);
+    expect(find.byType(MelodyScreen), findsNothing);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
+  testWidgets('another piece, or the same again, starts from the beginning', (
+    tester,
+  ) async {
+    await _open(tester);
+    await _press(tester, Pitch.parse('E4'));
+    expect(_marked(tester), 1);
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Quit');
+
+    await tapText(tester, 'Ode to Joy');
+    expect(_marked(tester), 0);
+  });
+
+  testWidgets('going straight to another piece starts it afresh', (
+    tester,
+  ) async {
+    await _open(tester, piece: null);
+    routerOf(tester).go(Routes.melodyPiece('ode_to_joy'));
+    await tester.pumpAndSettle();
+    await _playTo(tester, 3);
+
+    routerOf(tester).go(Routes.melodyPiece('minuet_in_g'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Minuet in G'), findsOneWidget);
+    expect(_marked(tester), 0);
+    expect(
+      find.text('1/${MelodyCatalog.minuetInG.notes.length}'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('an unknown piece is not found', (tester) async {
+    useDeviceLocale(tester, 'en');
+    await pumpApp(tester, auth: FakeAuthRepository(user: testUser));
+    routerOf(tester).go(Routes.melodyPiece('unknown'));
+    await tester.pumpAndSettle();
+    expect(find.byType(NotFoundScreen), findsOneWidget);
+    expect(find.byType(MelodyScreen), findsNothing);
+  });
+
+  for (final (position, piece) in MelodyCatalog.all.indexed) {
+    testWidgets('${piece.id} can be heard whole and practiced whole', (
+      tester,
+    ) async {
+      final name = _names['en']![position];
+      final fakes = await _open(tester, piece: name);
+      expect(find.text(name), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Listen'));
+      final last = piece.timeline.last;
+      await tester.pump(last.start);
+      await tester.pumpAndSettle();
+      expect(_marked(tester), piece.notes.length - 1);
+      await tester.pump(last.length);
+      await tester.pump();
+      expect(fakes.audio.plays, [
+        for (final note in piece.notes) PianoSamples.voiceFor(note.pitch),
+      ]);
+      expect(_marked(tester), 0);
+
+      fakes.audio.plays.clear();
+      await _playTo(tester, piece.notes.length, notes: piece.notes);
+      await tester.pumpAndSettle();
+      // Every key sounded as written, whatever octave the piano shows.
+      expect(fakes.audio.plays, [
+        for (final note in piece.notes) PianoSamples.voiceFor(note.pitch),
+      ]);
+      final count = piece.notes.length;
+      expect(
+        find.text('Right on the first try: $count of $count notes'),
+        findsOneWidget,
+      );
+      expect(fakes.progress.rounds, isEmpty);
+    });
+  }
+
+  testWidgets('a wrong key on a black note names it and shows its key', (
+    tester,
+  ) async {
+    await _open(tester, piece: 'In the Hall of the Mountain King');
+    final notes = MelodyCatalog.mountainKing.notes;
+    final flat = notes.indexWhere((note) => note.pitch.code == 'Bb3');
+    await _playTo(tester, flat, notes: notes);
+
+    await _press(tester, Pitch.parse('B4'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Not quite. It was B flat.'), findsOneWidget);
+    expect(_piano(tester).highlighted, {Pitch.parse('As4').midi});
+  });
 
   testWidgets('opens from Home without a profile or progress', (tester) async {
     await _open(tester);
@@ -230,7 +397,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 5));
 
-    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(MelodyListScreen), findsOneWidget);
     expect(fakes.audio.sounds, contains('stop'));
     expect(fakes.audio.sounds, isNot(contains('play')));
     expect(fakes.audio.outputOpen, isFalse);
@@ -267,7 +434,7 @@ void main() {
     await tester.tap(find.byType(CloseButton));
     await tester.pumpAndSettle();
     await tapText(tester, 'Quit');
-    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(MelodyListScreen), findsOneWidget);
   });
 
   testWidgets('the whole piece ends in a summary and saves nothing', (
@@ -296,8 +463,8 @@ void main() {
     await _playTo(tester, _notes.length);
     await tester.pumpAndSettle();
     expect(find.text('No mistakes'), findsOneWidget);
-    await tapText(tester, 'Back to Learn');
-    expect(find.byType(HomeScreen), findsOneWidget);
+    await tapText(tester, 'Back to pieces');
+    expect(find.byType(MelodyListScreen), findsOneWidget);
     expect(fakes.progress.rounds, isEmpty);
   });
 
@@ -353,10 +520,41 @@ void main() {
     }
   }
 
+  for (final language in ['en', 'es']) {
+    for (final size in const [Size(320, 640), Size(740, 360)]) {
+      testWidgets('list and pieces with 2x text: $language, $size', (
+        tester,
+      ) async {
+        tester.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await _open(tester, language: language, size: size, piece: null);
+        expect(tester.takeException(), isNull, reason: 'list');
+
+        for (final piece in MelodyCatalog.all) {
+          routerOf(tester).go(Routes.melodyPiece(piece.id));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull, reason: piece.id);
+          final area = tester.getRect(find.byType(SingleChildScrollView));
+          final line = tester.getRect(find.byType(MelodyStaffLineView).first);
+          expect(
+            line.top,
+            greaterThanOrEqualTo(area.top - 1),
+            reason: piece.id,
+          );
+          expect(
+            line.bottom,
+            lessThanOrEqualTo(area.bottom + 1),
+            reason: piece.id,
+          );
+        }
+      });
+    }
+  }
+
   testWidgets('the route works on its own', (tester) async {
     useDeviceLocale(tester, 'en');
     await pumpApp(tester, auth: FakeAuthRepository(user: testUser));
-    routerOf(tester).go(Routes.melody);
+    routerOf(tester).go(Routes.melodyPiece('minuet_in_g'));
     await tester.pumpAndSettle();
     expect(find.byType(MelodyScreen), findsOneWidget);
   });

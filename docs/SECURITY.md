@@ -59,6 +59,9 @@ Partial evidence for the Phase 12 audit. It doesn't close any row.
 | M2 | 11 | No new packages. The icon is original art drawn by `tool/app_icon/generate.py`. |
 | M2 | 11B | No new packages. The bundled melody and its origin are recorded in [Melodies](MELODIES.md). |
 | M6, M9 | 11B | Melody practice reads and stores nothing and adds no permission (release APK checked with `aapt2 dump permissions`: the same four). `firestore.rules` unchanged. |
+| M2 | 11B step 2 | No new packages or assets. Every bundled piece has a recorded origin in [Melodies](MELODIES.md), with its limits. |
+| M4 | 11B step 2 | The one new outside input is the piece ID in the route: it's only looked up in the bundled list, and an unknown one shows the not-found screen (tested). |
+| M6, M9 | 11B step 2 | The catalog is in the app's code; nothing is read from or saved to Firestore or the phone. The release APK asks for the same four permissions (`aapt2 dump permissions`). `firestore.rules` unchanged. |
 
 Known trade-off to review in Phase 12 (seen against the real Firebase project): Registration says when an email already has an account, because Phase 2 requires a clear duplicate message. So that screen can reveal whether an email is registered, even though Log in and Reset don't.
 

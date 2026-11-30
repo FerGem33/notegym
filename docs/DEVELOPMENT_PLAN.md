@@ -28,7 +28,7 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 | 9 | Home and progression | 5 | Done |
 | 10 | Profile and friends | 5 | Done |
 | 11 | Polish | 6 | Done |
-| 11B | Melody practice (two steps) | before 12 | Step 1 done; step 2 pending |
+| 11B | Melody practice (two steps) | before 12 | Done |
 | 12 | OWASP review | 7 | Pending |
 | 13 | Stretch: live mic | none | Optional |
 
@@ -216,6 +216,13 @@ Only after the owner has checked step 1 on the phone.
 - **Must not touch:** same as step 1.
 - **Done when:** every piece in the list can be heard and practiced on the phone, and each has a recorded origin.
 - **Tests:** the melody data tests run over every piece; list and navigation.
+- **Status:** Done (2026-11-30); see **Owner's report** below. When first built: `flutter analyze` clean, 515 app tests passing, debug and release builds. Five pieces: three public domain and two originals composed by the AI; origins in [Melodies](MELODIES.md). No version was compared with a score. On the phone (debug build, Spanish, portrait) the AI saw the Home card, the list and the opening screens of the minuet and the mountain king; it pressed no piano key and didn't use **Listen**. No Firestore, rules, XP, dependency or other exercise changed.
+
+**Added afterward:** at the owner's request ("Add edvard grieg morning mood from peer gynt"), Grieg's *Morning Mood*, with 6/8 on the staff. That makes six pieces, four of them public domain, which stays within the prompt's range.
+
+**Owner's report:** after the AI added *Morning Mood* (523 tests passing) and listed what was unverified, the owner answered "Everything works". No detail per check or per piece, including whether the tunes match their sources; the AI didn't observe the checks.
+
+**Listed phone checks:** for each of the six pieces, **Listen** (tune and rhythm; whether the originals sound good or remind you of an existing theme) and playing it to the end, including the black keys in the minuet and the mountain king; notation in landscape; scrolling in the long pieces; back from a piece to the list and to Home.
 
 ## Phase 12 — OWASP review
 

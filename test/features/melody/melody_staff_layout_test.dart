@@ -8,14 +8,15 @@ import 'package:flutter_test/flutter_test.dart';
 final _piece = MelodyCatalog.odeToJoy;
 
 MelodyStaffLayout _layout({
+  Melody? piece,
   double width = 336,
   double space = 11,
   int barsPerLine = 2,
 }) => MelodyStaffLayout(
-  melody: _piece,
+  melody: piece ?? _piece,
   width: width,
   space: space,
-  barsPerLine: barsPerLine,
+  maxBarsPerLine: barsPerLine,
 );
 
 /// The sizes the screen uses: narrow phone, test phone and two in landscape.
@@ -59,36 +60,126 @@ void main() {
     expect(layout.lineOf(_piece.notes.length), layout.lines.length - 1);
   });
 
-  test('notes fit their line and never touch each other', () {
-    for (final size in _sizes) {
-      final layout = _layout(
-        width: size.width,
-        space: size.space,
-        barsPerLine: size.bars,
-      );
-      final head = StaffLayout.noteheadWidth * size.space;
+  for (final piece in MelodyCatalog.all) {
+    test('${piece.id}: notes and signs fit and never touch', () {
+      for (final size in _sizes) {
+        final layout = _layout(
+          piece: piece,
+          width: size.width,
+          space: size.space,
+          barsPerLine: size.bars,
+        );
+        final head = StaffLayout.noteheadWidth * size.space;
+        // The widest sign.
+        final sign = StaffLayout.sharpWidth * size.space;
+        final all = [for (final line in layout.lines) ...line.notes];
+        expect(
+          all.map((note) => note.index),
+          List.generate(piece.notes.length, (i) => i),
+        );
+        expect(all.map((note) => note.accidental), piece.writtenAccidentals);
+        for (final line in layout.lines) {
+          // Everything before the music: key and time signatures.
+          var taken = layout.clefX + StaffLayout.clefWidth * size.space;
+          if (line.keySignatureX case final x?) {
+            expect(x, greaterThan(taken));
+            taken = x + sign;
+          }
+          if (line.timeSignatureX case final x?) {
+            expect(x, greaterThanOrEqualTo(taken));
+            taken = x + MelodyStaffLayout.timeSignatureWidth * size.space;
+          }
+          for (final (i, note) in line.notes.indexed) {
+            final reason = '$size note ${note.index}';
+            final left = note.accidentalX ?? note.x;
+            expect(left, greaterThan(taken), reason: reason);
+            if (note.accidentalX case final x?) {
+              expect(x + sign, lessThan(note.x), reason: reason);
+            }
+            taken = note.x + head;
+            // Left of the bar line that closes its bar.
+            final barEnd = line.barLineXs.firstWhere((x) => x > note.x);
+            expect(taken, lessThan(barEnd), reason: reason);
+            if (i + 1 < line.notes.length && line.notes[i + 1].x > barEnd) {
+              taken = barEnd;
+            }
+            expect(barEnd, lessThanOrEqualTo(layout.width), reason: reason);
+            for (final y in [note.y, note.stemTip.dy, note.stemFrom.dy]) {
+              expect(y, inInclusiveRange(0, layout.height), reason: reason);
+            }
+            // Room for a sign, which reaches 1.75 spaces from the note.
+            for (final y in [
+              note.y - 1.75 * size.space,
+              note.y + 1.4 * size.space,
+            ]) {
+              if (note.accidental != null) {
+                expect(y, inInclusiveRange(0, layout.height), reason: reason);
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  test('stems and beams keep clear of the edges of their line', () {
+    for (final piece in MelodyCatalog.all) {
+      final layout = _layout(piece: piece);
+      final margin = 0.5 * layout.space - 0.001;
       for (final line in layout.lines) {
-        for (final (i, note) in line.notes.indexed) {
-          final reason = '$size note ${note.index}';
-          final next = i + 1 < line.notes.length ? line.notes[i + 1] : null;
-          if (next != null) {
-            expect(next.x, greaterThan(note.x + head), reason: reason);
-          }
-          // Left of the bar line that closes its bar.
-          final barEnd = line.barLineXs.firstWhere((x) => x > note.x);
-          expect(note.x + head, lessThan(barEnd), reason: reason);
-          expect(barEnd, lessThanOrEqualTo(layout.width), reason: reason);
-          for (final y in [note.y, note.stemTip.dy, note.stemFrom.dy]) {
-            expect(y, inInclusiveRange(0, layout.height), reason: reason);
-          }
+        for (final note in line.notes) {
           expect(
-            note.y + size.space / 2,
-            lessThanOrEqualTo(layout.height),
-            reason: reason,
+            note.stemTip.dy,
+            inInclusiveRange(margin, layout.height - margin),
+            reason: '${piece.id} note ${note.index}',
           );
         }
       }
     }
+  });
+
+  test('in 6/8 the eighths are beamed in threes', () {
+    final layout = _layout(piece: MelodyCatalog.morningMood);
+    final notes = layout.lines.first.notes;
+    // Two bars of six eighths: four beams, each over three stems.
+    expect(layout.lines.first.beams, hasLength(4));
+    for (final beam in layout.lines.first.beams) {
+      expect(
+        notes.where((note) => beam.inflate(1).contains(note.stemTip)),
+        hasLength(3),
+      );
+    }
+    expect(notes.where((note) => note.hasFlag), isEmpty);
+  });
+
+  test('a line holds fewer bars when its notes would not fit', () {
+    for (final piece in MelodyCatalog.all) {
+      final dense = piece == MelodyCatalog.mountainKing;
+      expect(
+        _layout(piece: piece).barsPerLine,
+        dense ? 1 : 2,
+        reason: piece.id,
+      );
+      expect(
+        _layout(
+          piece: piece,
+          width: 708,
+          space: 10,
+          barsPerLine: 4,
+        ).barsPerLine,
+        4,
+        reason: piece.id,
+      );
+    }
+  });
+
+  test('key signature on every line, time signature on the first', () {
+    final minuet = _layout(piece: MelodyCatalog.minuetInG);
+    expect(minuet.lines.every((line) => line.keySignatureX != null), isTrue);
+    expect(minuet.lines.where((line) => line.timeSignatureX != null), [
+      minuet.lines.first,
+    ]);
+    expect(_layout().lines.every((line) => line.keySignatureX == null), isTrue);
   });
 
   test('lines, spaces and ledger lines', () {

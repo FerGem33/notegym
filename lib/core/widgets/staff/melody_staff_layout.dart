@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:final_proyect/core/music/clef.dart';
 import 'package:final_proyect/core/music/melody.dart';
+import 'package:final_proyect/core/music/pitch.dart';
 import 'package:final_proyect/core/widgets/staff/staff_layout.dart';
 
 /// Where one note of a melody goes, within its line.
@@ -18,6 +19,8 @@ class PlacedNote {
     required this.stemFrom,
     required this.stemTip,
     required this.beamed,
+    required this.accidental,
+    required this.accidentalX,
   });
 
   /// The position in the whole melody.
@@ -36,6 +39,10 @@ class PlacedNote {
   /// Joined to a neighbor by a beam, so it has no flag.
   final bool beamed;
 
+  /// The sign written before the note and its left edge; null for none.
+  final Accidental? accidental;
+  final double? accidentalX;
+
   bool get hasFlag => value == NoteValue.eighth && !beamed;
 }
 
@@ -45,6 +52,7 @@ class MelodyStaffLine {
     required this.notes,
     required this.beams,
     required this.barLineXs,
+    required this.keySignatureX,
     required this.timeSignatureX,
     required this.endsMelody,
   });
@@ -56,6 +64,9 @@ class MelodyStaffLine {
 
   /// The end of each bar.
   final List<double> barLineXs;
+
+  /// Set on every line of a piece with a key signature.
+  final double? keySignatureX;
 
   /// Set on the first line only.
   final double? timeSignatureX;
@@ -70,9 +81,11 @@ class MelodyStaffLayout {
     required this.melody,
     required this.width,
     required this.space,
-    required this.barsPerLine,
+    required int maxBarsPerLine,
   }) {
     _measureHeight();
+    barsPerLine = _fittingBarsPerLine(maxBarsPerLine);
+    final signs = melody.writtenAccidentals;
     var index = 0;
     final lines = <MelodyStaffLine>[];
     for (var first = 0; first < melody.bars.length; first += barsPerLine) {
@@ -83,6 +96,7 @@ class MelodyStaffLayout {
       lines.add(
         _line(
           bars,
+          signs: signs,
           firstIndex: index,
           isFirst: first == 0,
           isLast: first + barsPerLine >= melody.bars.length,
@@ -96,9 +110,21 @@ class MelodyStaffLayout {
   static const clef = Clef.treble;
   static const timeSignatureWidth = 1.8;
   static const beamThickness = 0.5;
+
+  /// How far a ledger line reaches past its note: little enough that two
+  /// neighbors' lines don't join.
+  static const ledgerExtension = 0.3;
   static const _stemLength = 3.5;
   static const _stemAttach = 0.168;
   static const _gap = 0.5;
+  static const keySharpWidth = 1.1;
+
+  /// What a sign takes before its note, with the gap between them.
+  static const accidentalRoom = 1.25;
+
+  /// The least space between a notehead and whatever comes next.
+  static const _clearance = 0.2;
+  static const _barPadding = 0.6;
 
   /// Room above the highest mark for the pointer over the current note.
   static const _markerSteps = 3;
@@ -106,7 +132,9 @@ class MelodyStaffLayout {
   final Melody melody;
   final double width;
   final double space;
-  final int barsPerLine;
+
+  /// As many as asked for, or fewer if a bar's notes wouldn't fit.
+  late final int barsPerLine;
   late final List<MelodyStaffLine> lines;
 
   /// The highest and lowest staff steps a line has room for.
@@ -136,14 +164,20 @@ class MelodyStaffLayout {
   void _measureHeight() {
     var top = Clef.topLineStep + 2;
     var bottom = -1;
-    for (final note in melody.notes) {
-      final step = clef.stepOf(note.pitch);
-      // Stems are 7 steps long, and reach at least the middle line.
-      final tip = Clef.stemUp(step)
-          ? max(step + 7, Clef.middleLineStep)
-          : min(step - 7, Clef.middleLineStep);
-      top = [top, step + 1, tip].reduce(max);
-      bottom = [bottom, step - 2, tip].reduce(min);
+    for (final bar in melody.bars) {
+      for (final group in _groups(bar)) {
+        final steps = [for (final i in group) clef.stepOf(bar[i].pitch)];
+        // A beamed note can point the other way than it would alone.
+        final up = _groupStemUp(steps);
+        for (final step in steps) {
+          // Stems are 7 steps long, and reach at least the middle line.
+          final tip = up
+              ? max(step + 7, Clef.middleLineStep)
+              : min(step - 7, Clef.middleLineStep);
+          top = [top, step + 1, tip].reduce(max);
+          bottom = [bottom, step - 2, tip].reduce(min);
+        }
+      }
     }
     topStep = top + _markerSteps;
     bottomStep = bottom - 1;
@@ -156,20 +190,60 @@ class MelodyStaffLayout {
     NoteValue.quarter => 2,
     NoteValue.dottedQuarter => 2.6,
     NoteValue.half => 2.8,
+    NoteValue.dottedHalf => 3.2,
   };
+
+  double get _afterClef => clefX + (StaffLayout.clefWidth + _gap) * space;
+
+  double get _keyWidth => melody.keySignature.sharps.isEmpty
+      ? 0
+      : (melody.keySignature.sharps.length * keySharpWidth + _gap) * space;
+
+  double _musicStart({required bool isFirst}) =>
+      _afterClef +
+      _keyWidth +
+      (isFirst ? (timeSignatureWidth + _gap) * space : 0);
+
+  /// Halves the bars on a line until the fullest bar fits. The first line has
+  /// the least room, so it sets the width for all.
+  int _fittingBarsPerLine(int most) {
+    final signs = melody.writtenAccidentals;
+    final room = lineEnd - _musicStart(isFirst: true);
+    var count = most;
+    while (count > 1) {
+      var index = 0;
+      var allFit = true;
+      for (final bar in melody.bars) {
+        final signCount = signs
+            .sublist(index, index + bar.length)
+            .nonNulls
+            .length;
+        index += bar.length;
+        final free =
+            room / count - (_barPadding + signCount * accidentalRoom) * space;
+        final total = bar.fold(0.0, (sum, note) => sum + _room(note.value));
+        final tightest = bar.map((note) => _room(note.value)).reduce(min);
+        if (free * tightest / total <
+            (StaffLayout.noteheadWidth + _clearance) * space) {
+          allFit = false;
+        }
+      }
+      if (allFit) break;
+      count ~/= 2;
+    }
+    return count;
+  }
 
   MelodyStaffLine _line(
     List<List<MelodyNote>> bars, {
+    required List<Accidental?> signs,
     required int firstIndex,
     required bool isFirst,
     required bool isLast,
   }) {
-    final afterClef = clefX + (StaffLayout.clefWidth + _gap) * space;
-    final musicStart = isFirst
-        ? afterClef + (timeSignatureWidth + _gap) * space
-        : afterClef;
+    final musicStart = _musicStart(isFirst: isFirst);
     final barWidth = (lineEnd - musicStart) / barsPerLine;
-    final padding = space * 0.6;
+    final padding = space * _barPadding;
 
     final notes = <PlacedNote>[];
     final beams = <Rect>[];
@@ -178,14 +252,22 @@ class MelodyStaffLayout {
     for (final (barNumber, bar) in bars.indexed) {
       final start = musicStart + barWidth * barNumber;
       final total = bar.fold(0.0, (sum, note) => sum + _room(note.value));
+      final barSigns = signs.sublist(index, index + bar.length);
+      // Signs get their own room; the rest is shared by duration.
+      final free =
+          barWidth -
+          padding -
+          barSigns.nonNulls.length * accidentalRoom * space;
       var used = 0.0;
+      var signRoom = 0.0;
       final xs = <double>[];
-      for (final note in bar) {
-        xs.add(start + padding + (barWidth - padding) * used / total);
+      for (final (position, note) in bar.indexed) {
+        if (barSigns[position] != null) signRoom += accidentalRoom * space;
+        xs.add(start + padding + signRoom + free * used / total);
         used += _room(note.value);
       }
       for (final group in _groups(bar)) {
-        _place(bar, xs, group, index, notes, beams);
+        _place(bar, barSigns, xs, group, index, notes, beams);
       }
       index += bar.length;
       barLines.add(start + barWidth);
@@ -195,19 +277,22 @@ class MelodyStaffLayout {
       notes: notes,
       beams: beams,
       barLineXs: barLines,
-      timeSignatureX: isFirst ? afterClef : null,
+      keySignatureX: _keyWidth > 0 ? _afterClef : null,
+      timeSignatureX: isFirst ? _afterClef + _keyWidth : null,
       endsMelody: isLast,
     );
   }
 
   /// Splits a bar into runs of positions: eighths that start in the same beat
   /// go together, and every other note is alone.
-  static List<List<int>> _groups(List<MelodyNote> bar) {
+  List<List<int>> _groups(List<MelodyNote> bar) {
     final groups = <List<int>>[];
     var start = 0;
     int? openBeat;
     for (final (position, note) in bar.indexed) {
-      final beat = note.value == NoteValue.eighth ? start ~/ 2 : null;
+      final beat = note.value == NoteValue.eighth
+          ? start ~/ melody.eighthsPerBeam
+          : null;
       if (beat != null && beat == openBeat) {
         groups.last.add(position);
       } else {
@@ -219,8 +304,13 @@ class MelodyStaffLayout {
     return groups;
   }
 
+  /// By the average position of the notes that share the stem direction.
+  static bool _groupStemUp(List<int> steps) =>
+      Clef.stemUp((steps.reduce((a, b) => a + b) / steps.length).round());
+
   void _place(
     List<MelodyNote> bar,
+    List<Accidental?> signs,
     List<double> xs,
     List<int> group,
     int barStartIndex,
@@ -230,9 +320,7 @@ class MelodyStaffLayout {
     final steps = [for (final i in group) clef.stepOf(bar[i].pitch)];
     final beamed = group.length > 1;
     // A beamed group shares one direction and one beam height.
-    final up = Clef.stemUp(
-      (steps.reduce((a, b) => a + b) / steps.length).round(),
-    );
+    final up = _groupStemUp(steps);
     final direction = up ? -1 : 1;
     final middle = yOf(Clef.middleLineStep);
     double tipFor(int step) {
@@ -260,6 +348,8 @@ class MelodyStaffLayout {
           stemFrom: Offset(stemX(xs[i]), y + direction * _stemAttach * space),
           stemTip: Offset(stemX(xs[i]), beamed ? shared : tips[n]),
           beamed: beamed,
+          accidental: signs[i],
+          accidentalX: signs[i] == null ? null : xs[i] - accidentalRoom * space,
         ),
       );
     }

@@ -133,11 +133,11 @@ Signed-out users can reach only Login and Registration. Signed-in users are redi
 
 ## Melody practice
 
-- `core/music/melody.dart` (pure Dart): `Melody` is bars of `MelodyNote`s; `timeline` gives each note's start and length at its tempo. 4/4 only, without rests or ties.
+- `core/music/melody.dart` (pure Dart): `Melody` is bars of `MelodyNote`s; `timeline` gives each note's start and length at its tempo. A melody has its time signature (`beatsPerBar` over a `beatUnit` of 4 or 8; `quarter` sets the tempo in both) and key signature; `writtenAccidentals` decides which notes show a sign. No rests or ties.
 - `PianoPlayer.playTimed` plays a timeline, fading each note at its end. `onEnd` runs once whether it finishes or is stopped, also by `detach`, which can happen during a build, so the screen defers its `setState`. Interval and chord playback are unchanged.
 - `core/widgets/staff/`: `MelodyStaffLayout` places lines and notes (testable), `MelodyStaffLineView` draws one line. The one-note `StaffView` is separate and unchanged.
-- `features/melody/`: the bundled catalog and `MelodyPractice` (domain), and the screen. Route `/learn/melody`, with no `UnitGate`. It uses no repository: nothing is read or saved.
-- A new piece needs a catalog entry, its names in `melody_labels.dart` (which only knows the one piece) and a row in [Melodies](MELODIES.md).
+- `features/melody/`: the bundled catalog and `MelodyPractice` (domain), and the screen. Routes `/learn/melody` (the list) and `/learn/melody/:piece`, with no `UnitGate`; an unknown ID shows the not-found screen. The practice screen's key includes the piece ID, because `go` from one piece to another keeps the same page key. It uses no repository: nothing is read or saved.
+- A new piece needs a `MelodyCatalog` entry in `all`, its texts in `melody_labels.dart` and both ARB files, and a section in [Melodies](MELODIES.md). Tests run over `all` and check the texts and the section. The layout only knows where to put an F sharp in a key signature.
 
 ## Shared polish
 

@@ -961,7 +961,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get melodyCardSummary =>
-      'Lee y toca una pieza real. Siempre abierto; no da XP.';
+      'Lee y toca piezas cortas. Siempre abierto; no da XP.';
 
   @override
   String get pieceOdeToJoy => 'Himno a la alegría';
@@ -1021,4 +1021,55 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get melodyNothingSaved =>
       'Es práctica libre: no se guarda nada ni cuenta para tu racha.';
+
+  @override
+  String get melodyListIntro =>
+      'Elige una pieza para escucharla y tocarla nota por nota.';
+
+  @override
+  String melodyDetails(int bars, String time, String signs) {
+    return '$bars compases · $time · $signs';
+  }
+
+  @override
+  String get melodyNaturalsOnly => 'solo notas naturales';
+
+  @override
+  String get melodyKeyOneSharp => 'Fa sostenido en la armadura';
+
+  @override
+  String get melodyWithAccidentals => 'sostenidos y bemoles';
+
+  @override
+  String get melodyBackToList => 'Volver a las piezas';
+
+  @override
+  String get pieceLanternPath => 'El sendero del farol';
+
+  @override
+  String get pieceOverTheRidge => 'Más allá de la loma';
+
+  @override
+  String get pieceOriginalCredit => 'Original de NoteGym · compuesta con IA';
+
+  @override
+  String get pieceMorningMood => 'La mañana';
+
+  @override
+  String get pieceMorningMoodCredit =>
+      'Edvard Grieg · tema inicial, versión sencilla';
+
+  @override
+  String get pieceMinuetInG => 'Minueto en sol';
+
+  @override
+  String get pieceMinuetInGCredit =>
+      'Christian Petzold · primera parte, versión sencilla';
+
+  @override
+  String get pieceMountainKing => 'En la gruta del rey de la montaña';
+
+  @override
+  String get pieceMountainKingCredit =>
+      'Edvard Grieg · tema principal, versión sencilla';
 }

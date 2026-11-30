@@ -740,7 +740,7 @@
   "accountDeleted": "Your account was deleted.",
   "freePracticeTitle": "Free practice",
   "melodyTitle": "Melody",
-  "melodyCardSummary": "Read and play a real piece. Always open; no XP.",
+  "melodyCardSummary": "Read and play short pieces. Always open; no XP.",
   "pieceOdeToJoy": "Ode to Joy",
   "pieceOdeToJoyCredit": "Ludwig van Beethoven · simple version",
   "melodyListen": "Listen",
@@ -791,5 +791,33 @@
       }
     }
   },
-  "melodyNothingSaved": "This is free practice: nothing is saved and it doesn't count for your streak."
+  "melodyNothingSaved": "This is free practice: nothing is saved and it doesn't count for your streak.",
+  "melodyListIntro": "Pick a piece to hear it and play it note by note.",
+  "melodyDetails": "{bars} bars · {time} · {signs}",
+  "@melodyDetails": {
+    "placeholders": {
+      "bars": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      },
+      "signs": {
+        "type": "String"
+      }
+    }
+  },
+  "melodyNaturalsOnly": "natural notes only",
+  "melodyKeyOneSharp": "F sharp in the key signature",
+  "melodyWithAccidentals": "sharps and flats",
+  "melodyBackToList": "Back to pieces",
+  "pieceLanternPath": "The Lantern Path",
+  "pieceOverTheRidge": "Over the Ridge",
+  "pieceOriginalCredit": "NoteGym original · composed with AI",
+  "pieceMorningMood": "Morning Mood",
+  "pieceMorningMoodCredit": "Edvard Grieg · opening theme, simple version",
+  "pieceMinuetInG": "Minuet in G",
+  "pieceMinuetInGCredit": "Christian Petzold · first part, simple version",
+  "pieceMountainKing": "In the Hall of the Mountain King",
+  "pieceMountainKingCredit": "Edvard Grieg · main theme, simple version"
 }

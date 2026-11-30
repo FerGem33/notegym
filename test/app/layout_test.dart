@@ -63,6 +63,8 @@ const _signedInRoutes = [
   '${Routes.noteReading}/accidentals',
   '${Routes.noteReading}/unknown',
   Routes.melody,
+  '${Routes.melody}/mountain_king',
+  '${Routes.melody}/unknown',
   Routes.intervals,
   Routes.chords,
   Routes.results,

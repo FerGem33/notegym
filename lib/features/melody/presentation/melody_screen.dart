@@ -20,7 +20,6 @@ import 'package:final_proyect/core/widgets/screen_body.dart';
 import 'package:final_proyect/core/widgets/screen_title.dart';
 import 'package:final_proyect/core/widgets/staff/melody_staff_layout.dart';
 import 'package:final_proyect/core/widgets/staff/melody_staff_line_view.dart';
-import 'package:final_proyect/features/melody/domain/melody_catalog.dart';
 import 'package:final_proyect/features/melody/domain/melody_practice.dart';
 import 'package:final_proyect/features/melody/presentation/melody_labels.dart';
 import 'package:flutter/rendering.dart' show RenderAbstractViewport;
@@ -37,17 +36,19 @@ const _compactHeight = 500.0;
 /// From this width a line holds four bars instead of two.
 const _wideStaff = 560.0;
 
-/// Free practice with a real piece: listen to it, then play it note by note,
+/// Free practice with one piece: listen to it, then play it note by note,
 /// without a clock. Nothing is saved, so it uses no profile or progress.
 class MelodyScreen extends StatefulWidget {
-  const MelodyScreen({super.key});
+  const MelodyScreen({super.key, required this.melody});
+
+  final Melody melody;
 
   @override
   State<MelodyScreen> createState() => _MelodyScreenState();
 }
 
 class _MelodyScreenState extends State<MelodyScreen> {
-  final Melody _melody = MelodyCatalog.odeToJoy;
+  Melody get _melody => widget.melody;
   late final _practice = MelodyPractice(_melody);
 
   /// The sound of each held key, by the key's MIDI number.
@@ -340,7 +341,7 @@ class _ScoreState extends State<_Score> {
           melody: widget.melody,
           width: width,
           space: widget.compact ? 10 : (width / 30).clamp(9.0, 12.0),
-          barsPerLine: width >= _wideStaff ? 4 : 2,
+          maxBarsPerLine: width >= _wideStaff ? 4 : 2,
         );
         final current = layout.lineOf(widget.marked);
         _follow(current, width);
@@ -480,8 +481,8 @@ class _Summary extends StatelessWidget {
         PrimaryButton(label: l10n.playAgain, onPressed: onPlayAgain),
         const SizedBox(height: AppSpacing.sm),
         TextButton(
-          onPressed: () => context.go(Routes.learn),
-          child: Text(l10n.backToLearn),
+          onPressed: () => context.go(Routes.melody),
+          child: Text(l10n.melodyBackToList),
         ),
       ],
     );

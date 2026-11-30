@@ -1,4 +1,8 @@
+import 'dart:math';
+
 import 'package:final_proyect/app/theme/app_colors.dart';
+import 'package:final_proyect/core/music/clef.dart';
+import 'package:final_proyect/core/music/pitch.dart';
 import 'package:final_proyect/core/widgets/staff/melody_staff_layout.dart';
 import 'package:final_proyect/core/widgets/staff/staff_layout.dart';
 import 'package:final_proyect/core/widgets/staff/staff_view.dart';
@@ -51,7 +55,12 @@ class MelodyStaffPainter extends CustomPainter {
 
   // SMuFL code points.
   static const _gClef = '\u{E050}';
-  static const _timeFour = '\u{E084}';
+
+  /// The time signature digit 0; the others follow it.
+  static const _timeZero = 0xE080;
+  static const _flat = '\u{E260}';
+  static const _natural = '\u{E261}';
+  static const _sharp = '\u{E262}';
   static const _noteheadHalf = '\u{E0A3}';
   static const _noteheadBlack = '\u{E0A4}';
   static const _flagUp = '\u{E240}';
@@ -92,12 +101,30 @@ class MelodyStaffPainter extends CustomPainter {
       Offset(layout.clefX, layout.clefBaseline),
       AppColors.staffLine,
     );
-    if (content.timeSignatureX case final x?) {
-      // Each digit is centered on its baseline, in one half of the staff.
-      for (final step in [6, 2]) {
+    if (content.keySignatureX case final x?) {
+      for (final (n, letter) in layout.melody.keySignature.sharps.indexed) {
+        // The treble clef writes the F sharp on the top line.
+        assert(letter == NoteLetter.f, 'Only F sharp has a position');
         _glyph(
           canvas,
-          _timeFour,
+          _sharp,
+          Offset(
+            x + n * MelodyStaffLayout.keySharpWidth * space,
+            layout.yOf(Clef.topLineStep),
+          ),
+          AppColors.staffLine,
+        );
+      }
+    }
+    if (content.timeSignatureX case final x?) {
+      // Each digit is centered on its baseline, in one half of the staff.
+      for (final (step, digit) in [
+        (6, layout.melody.beatsPerBar),
+        (2, layout.melody.beatUnit),
+      ]) {
+        _glyph(
+          canvas,
+          String.fromCharCode(_timeZero + digit),
           Offset(x, layout.yOf(step)),
           AppColors.staffLine,
         );
@@ -121,9 +148,27 @@ class MelodyStaffPainter extends CustomPainter {
       final color = _colorOf(note.index);
       for (final y in note.ledgerYs) {
         canvas.drawLine(
-          Offset(note.x - 0.35 * space, y),
-          Offset(note.x + (StaffLayout.noteheadWidth + 0.35) * space, y),
+          Offset(note.x - MelodyStaffLayout.ledgerExtension * space, y),
+          Offset(
+            note.x +
+                (StaffLayout.noteheadWidth +
+                        MelodyStaffLayout.ledgerExtension) *
+                    space,
+            y,
+          ),
           stroke(AppColors.staffLine, StaffLayout.ledgerLineThickness),
+        );
+      }
+      if (note.accidental case final sign?) {
+        _glyph(
+          canvas,
+          switch (sign) {
+            Accidental.flat => _flat,
+            Accidental.natural => _natural,
+            Accidental.sharp => _sharp,
+          },
+          Offset(note.accidentalX!, note.y),
+          color,
         );
       }
       _glyph(
@@ -186,7 +231,11 @@ class MelodyStaffPainter extends CustomPainter {
     final center = note.x + StaffLayout.noteheadWidth * space / 2;
     final band = RRect.fromRectAndRadius(
       Rect.fromLTRB(
-        center - 1.2 * space,
+        // Wide enough to frame the note's sign too.
+        min(
+          center - 1.2 * space,
+          (note.accidentalX ?? double.infinity) - 0.2 * space,
+        ),
         space * 1.1,
         center + 1.2 * space,
         layout.height - 1,

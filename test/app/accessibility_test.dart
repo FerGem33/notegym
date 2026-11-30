@@ -113,8 +113,12 @@ void main() {
         await _check(tester, route);
       }
 
-      // Melody practice has a piano, so only the labels are checked.
       routerOf(tester).go(Routes.melody);
+      await tester.pumpAndSettle();
+      await _check(tester, Routes.melody);
+
+      // A piece has a piano, so only the labels are checked.
+      routerOf(tester).go(Routes.melodyPiece('ode_to_joy'));
       await tester.pumpAndSettle();
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
 

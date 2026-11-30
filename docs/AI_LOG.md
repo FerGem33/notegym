@@ -204,3 +204,35 @@ Record of how the project is built with AI (requirement: IA 100%). Tool: Claude 
 - **Not confirmed:** the owner reported no result for the listed phone checks, so step 1 is closed on their request, not on observed evidence.
 - **Commit:** made at the owner's request, without a co-author line.
 
+## 2026-11-30 — Phase 11B, step 2: catalog
+
+- **Prompt (exact, second line of the same message):** "Implementa solo la Fase 11B, paso 2: catálogo de Melodía dentro de la app, según docs/PRODUCT.md, con 3 o 4 piezas de dominio público y 1 o 2 originales, documentando el origen de cada una. No uses Firestore ni agregues XP."
+- **Changed:** the catalog (four new pieces), a list screen and a route per piece; the multi-note staff (3/4, dotted half, key signature, accidentals, fewer bars a line when needed); EN/ES text; tests; [Melodies](MELODIES.md) and other docs.
+- **Not changed:** Firestore, rules, data model, XP, saving, other exercises, the one-note staff, audio playback, dependencies. Nothing deployed.
+- **Decisions the plan didn't cover:** three public domain pieces and two originals; *Greensleeves* left out (pickup, 6/8, sixteenths); the minuet keeps G major with a key signature; the mountain king is in A minor; originals are labeled "composed with AI". The Home card's text now says "short pieces", since not all are existing works. The summary goes back to the list, not to Learn. No credits entry was added: each piece shows its composer, and none comes from a licensed file.
+- **Sources:** notes typed from the AI's knowledge, or composed by it. Web searches only for authorship and dates (links in Melodies). One search summary reported text aimed at AI assistants on a mirror page; that page wasn't used.
+- **Found and fixed:**
+  - Going straight from one piece to another with `go` kept the earlier piece's practice and scroll. A 2× text test that jumps between pieces failed; the AI first wrote a test that entered with `push`, which didn't reproduce it, then confirmed the reused state by logging. The corrected test failed before the fix. The app's own screens always pass through the list, so no button reached it.
+  - Some beams reached the edge of their line, because the height was measured note by note. Seen in temporary renderings, covered by a new test that failed before the fix.
+  - Ledger lines of neighboring low notes nearly joined in landscape; they're now a little shorter, also in *Ode to Joy*.
+- **Checks:** `flutter analyze`: no issues. `flutter test`: 515 passed (470 before). Debug and release APKs built; the release one asks for the same four permissions.
+- **Visual review:** temporary renderings (not committed): the list, the four new pieces in portrait and the mountain king in landscape, in Spanish.
+- **Phone (debug build, adb, Spanish, portrait):** Home, the list, and the opening screens of the mountain king and the minuet; no fatal or Flutter errors in the filtered log. The AI launched the app, opened the card and the two pieces and went back once. The phone was muted and its settings weren't changed.
+- **Not tested:** any piece by ear, tune accuracy against a score, resemblance of the originals to other music, key presses and **Listen** on the phone, the other three pieces on the phone, landscape, large text and English on the phone, TalkBack, installing the release APK. Rules tests weren't run, since rules didn't change.
+- **Not committed:** the commit request covered step 1 only.
+
+
+## 2026-11-30 — Phase 11B: Morning Mood
+
+- **Prompt (exact):** "Add edvard grieg morning mood from peer gynt"
+- **Changed:** the piece and its EN/ES texts; 6/8 in the melody model and multi-note staff (eighths beamed in threes); tests; docs. Nothing in Firestore, rules, XP, dependencies or other exercises.
+- **Decisions:** C major instead of E major; the 4-bar opening theme written twice; the second bar's sixteenth notes replaced by two eighths; listed after the other natural-note pieces. Four public domain pieces now.
+- **Sources:** notes typed from the AI's knowledge, **not compared with a score**. A web search confirmed E major and 6/8.
+- **Checks:** `flutter analyze`: no issues. `flutter test`: 523 passed. Debug and release APKs built. One temporary rendering (English, portrait, not committed). The debug build was installed on the phone.
+- **Not tested:** the piece by ear, and its screen on the phone. Not committed.
+
+## 2026-11-30 — Closing Phase 11B
+
+- **Prompt (exact):** "Everything works"
+- **Changed:** status in the plan, README and Melodies; this entry. No code, so tests weren't run again.
+- **Not confirmed:** no detail per check or piece. The AI didn't observe the checks, and no tune was compared with a score. Not committed.

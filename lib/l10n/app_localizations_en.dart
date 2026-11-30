@@ -961,7 +961,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get melodyCardSummary =>
-      'Read and play a real piece. Always open; no XP.';
+      'Read and play short pieces. Always open; no XP.';
 
   @override
   String get pieceOdeToJoy => 'Ode to Joy';
@@ -1020,4 +1020,55 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get melodyNothingSaved =>
       'This is free practice: nothing is saved and it doesn\'t count for your streak.';
+
+  @override
+  String get melodyListIntro =>
+      'Pick a piece to hear it and play it note by note.';
+
+  @override
+  String melodyDetails(int bars, String time, String signs) {
+    return '$bars bars · $time · $signs';
+  }
+
+  @override
+  String get melodyNaturalsOnly => 'natural notes only';
+
+  @override
+  String get melodyKeyOneSharp => 'F sharp in the key signature';
+
+  @override
+  String get melodyWithAccidentals => 'sharps and flats';
+
+  @override
+  String get melodyBackToList => 'Back to pieces';
+
+  @override
+  String get pieceLanternPath => 'The Lantern Path';
+
+  @override
+  String get pieceOverTheRidge => 'Over the Ridge';
+
+  @override
+  String get pieceOriginalCredit => 'NoteGym original · composed with AI';
+
+  @override
+  String get pieceMorningMood => 'Morning Mood';
+
+  @override
+  String get pieceMorningMoodCredit =>
+      'Edvard Grieg · opening theme, simple version';
+
+  @override
+  String get pieceMinuetInG => 'Minuet in G';
+
+  @override
+  String get pieceMinuetInGCredit =>
+      'Christian Petzold · first part, simple version';
+
+  @override
+  String get pieceMountainKing => 'In the Hall of the Mountain King';
+
+  @override
+  String get pieceMountainKingCredit =>
+      'Edvard Grieg · main theme, simple version';
 }

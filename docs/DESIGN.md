@@ -94,9 +94,10 @@ Interval and chord rounds share one layout. Answers are large buttons: two colum
 
 ## Melody staff
 
-Phase 11B. Treble clef, several notes a line: two bars, or four from 560 dp of width. The time signature is on the first line; the last bar ends with a double bar line. It draws quarter, dotted quarter, half and eighth notes, with flags or a beam, and ledger lines as far as the piece needs (down to G3 in *Ode to Joy*, below what the one-note staff draws). It has no rests, ties, key signature or accidentals yet. Like the one-note staff, it ignores the text size.
+Phase 11B. Treble clef, several notes a line: at most two bars, or four from 560 dp of width. If a piece's fullest bar wouldn't fit, the whole piece gets half as many (*In the Hall of the Mountain King* has one a line on a phone in portrait). A key signature (only one sharp, so far) is on every line, the time signature (3/4, 4/4 or 6/8, whose eighths are beamed in threes) on the first, and the last bar ends with a double bar line. It draws eighth, quarter, dotted quarter, half and dotted half notes, with flags or a beam; sharps, flats and naturals, which last until the bar ends; and ledger lines as far as the pieces need (down to G3 in *Ode to Joy*, below what the one-note staff draws). It has no rests or ties yet. Like the one-note staff, it ignores the text size.
 
-- **Current note:** amber, inside a framed band with a pointer above it, so it doesn't rely on color. Notes already passed are dimmed.
+- **Piece list:** one card a piece, with name, credit and a line giving bars, time signature and signs. Originals say they were composed with AI.
+- **Current note:** amber, with its sign if it has one, inside a framed band with a pointer above it, so it doesn't rely on color. Notes already passed are dimmed.
 - **Following along:** each line is a card, and the one with the marked note scrolls near the top. The title stays in view only while the whole first line fits under it.
 - **Screen:** quit, progress, note count and a **Listen** / **Stop** button on top; the feedback above the piano. On screens under 500 dp tall, the feedback replaces the progress bar. At large text sizes the feedback grows to 1.4× at most.
 - **Screen readers:** each line gives its number and whether it holds the marked note, never the notes. As with note reading, the mode is visual.
