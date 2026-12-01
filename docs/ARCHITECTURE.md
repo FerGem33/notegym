@@ -1,6 +1,6 @@
 # Architecture
 
-> This describes the **planned** structure. So far: `app/`, `core/music/` (pitches, clefs, intervals and chords), `core/settings/`, `core/widgets/`, `l10n/`, `core/domain/` and `core/data/` (data errors), a complete `features/auth/`, the `data/` and `domain/` of `features/profile/` and `features/progress/`, `firestore.rules`, `firebase-tests/`, the three exercises, Home with the lesson path and daily challenge, and the friends and profile features. `core/audio/` holds the audio engine.
+> This describes the structure as built for version 1.0.0. The optional microphone mode isn't built.
 
 ## Folders
 
@@ -15,7 +15,7 @@ lib/
     audio/             audio engine
     widgets/           shared widgets, including staff and piano
   features/
-    auth/  home/  note_reading/  intervals/  chords/
+    auth/  home/  note_reading/  intervals/  chords/  melody/
     profile/  friends/  progress/
       data/            Firebase access (repositories)
       domain/          models and rules

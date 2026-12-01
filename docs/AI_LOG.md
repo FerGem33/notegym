@@ -248,3 +248,20 @@ Record of how the project is built with AI (requirement: IA 100%). Tool: Claude 
 - **Checks:** `flutter analyze`: no issues. `flutter test`: 525 passed (523 before). Rules tests: 170 passed (156 before); 14 fail with the previous rules. Release (obfuscated, signed) and debug builds. APK inspected with `apksigner`, `aapt2`, `readelf` and `strings`.
 - **Read-only requests to the Firebase project:** SHA fingerprint list, password policy, and `createAuthUri` for a made-up `example.com` address.
 - **Not tested:** the release APK on the phone (not installed, since the debug app would have to be removed first), sign-in and sync with it, clearing the offline copy on a device, backup behavior, network traffic. The API key restriction and the rules deployment are pending.
+
+## 2026-11-30 — README for version 1.0.0
+
+- **Prompt (exact):** "FInally, imprve the readme so it accurately reflects the finished state of the first version of the app, and is dsscriptive enough for my teacher"
+- **Changed:** `README.md` rewritten (status and pending security steps, assignment requirements, features, how to try the app, structure, data and security, testing); the outdated opening note and feature folder list in [Architecture](ARCHITECTURE.md); this entry. No code, rules or Firebase changes. Nothing committed.
+- **Status wording:** features are described as complete; Phase 12 stays in progress, since nothing shows its pending steps were done.
+- **Checks:** `flutter analyze`: no issues. `flutter test`: 525 passed. Rules tests (emulator): 170 passed.
+- **Not tested:** the README's clone and run steps on a clean computer, the suggested tour on a phone, and how GitHub renders the page. No app screenshots were added.
+
+## 2026-11-30 — README screenshots
+
+- **Prompt (exact):** "Include screenshots of the app so one can get a good idea just from there"
+- **Changed:** `tool/screenshots/screenshots_test.dart` (new); 14 images in `docs/screenshots/`; a screenshot gallery in `README.md`, replacing the design mockup there; this entry. No app code.
+- **Decision:** rendered from the app's screens with an invented user, sample data and fakes, not captured on the phone. The phone was connected but another app was in the foreground, and real captures could have put personal data in the repository. The AI only read the device list, the foreground window name and the installed app's package details. The README says how the images were made.
+- **Corrections:** the first results image showed a round waiting to sync; the script now confirms the fake save. Added scrolled shots of the lesson path and weak spots.
+- **Checks:** the script rendered all 14 images, and the AI looked at them. `flutter analyze` and `flutter test` results are in the final report of this session.
+- **Not tested:** how GitHub displays the gallery. Nothing committed.
