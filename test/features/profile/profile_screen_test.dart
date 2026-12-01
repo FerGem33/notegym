@@ -195,8 +195,10 @@ void main() {
       await tester.pump();
       // Data is still being removed, so the account must still exist.
       expect(auth.calls, ['reauthenticate']);
+      expect(data.localCopyClears, 0);
       data.gate!.complete();
       await tester.pumpAndSettle();
+      expect(data.localCopyClears, 1);
 
       expect(data.documents, isEmpty);
       expect(auth.calls, ['reauthenticate', 'deleteAccount']);
@@ -216,6 +218,8 @@ void main() {
       expect(find.textContaining("didn't finish"), findsOneWidget);
       expect(find.byType(DeleteAccountScreen), findsOneWidget);
       expect(auth.calls, isNot(contains('deleteAccount')));
+      // The account still exists, so unsynced work must be kept.
+      expect(data.localCopyClears, 0);
 
       data.failAfter = null;
       await _confirm(tester, auth.password);
@@ -225,15 +229,32 @@ void main() {
       expect(find.byType(LoginScreen), findsOneWidget);
     });
 
+    testWidgets('failing to clear the offline copy still ends signed out', (
+      tester,
+    ) async {
+      final auth = FakeAuthRepository(user: testUser);
+      final data = FakeAccountDataStore()..failClear = true;
+      await _open(tester, auth: auth, data: data);
+      await _openDeletion(tester);
+
+      await _confirm(tester, auth.password);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.text('Your account was deleted.'), findsOneWidget);
+    });
+
     testWidgets('a retry works if only the account was left', (tester) async {
       final auth = FakeAuthRepository(user: testUser)
         ..deleteFailure = AuthFailure.network;
-      await _open(tester, auth: auth);
+      final data = FakeAccountDataStore();
+      await _open(tester, auth: auth, data: data);
       await _openDeletion(tester);
 
       await _confirm(tester, auth.password);
       await tester.pumpAndSettle();
       expect(find.textContaining("didn't finish"), findsOneWidget);
+      expect(data.localCopyClears, 0);
 
       auth.deleteFailure = null;
       await _confirm(tester, auth.password);

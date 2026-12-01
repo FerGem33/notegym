@@ -62,6 +62,13 @@ describe('users: creation', () => {
     'a blank name': { displayName: '   ' },
     'a name with a line break': { displayName: 'An\na' },
     'a numeric name': { displayName: 42 },
+    // The same list as validators_test.dart.
+    ...Object.fromEntries(
+      [0x061c, 0x180e, 0x200b, 0x200e, 0x200f, 0x2028, 0x2029, 0x202a, 0x202e,
+        0x2060, 0x2064, 0x2066, 0x2069, 0xfeff].map((code) => [
+        `a name with U+${code.toString(16)} inside`,
+        { displayName: `An${String.fromCharCode(code)}a` },
+      ])),
     'an unsupported language': { language: 'fr' },
     'starting XP': { totalXp: 10 },
     'a starting streak': { streakCount: 1 },
@@ -84,7 +91,8 @@ describe('users: creation', () => {
   });
 
   test('accepts the name limits and accented letters', async () => {
-    for (const displayName of ['Al', 'a'.repeat(24), 'José Ñandú', 'ñ'.repeat(24)]) {
+    for (const displayName of ['Al', 'a'.repeat(24), 'José Ñandú', 'ñ'.repeat(24),
+      '👩\u200D🎤 Ana', 'می\u200Cخواهم', "Zoë O'Hara-山田"]) {
       await env.clearFirestore();
       await assertSucceeds(setDoc(alice(), newUser({ displayName })));
     }

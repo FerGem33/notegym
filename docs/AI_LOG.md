@@ -236,3 +236,15 @@ Record of how the project is built with AI (requirement: IA 100%). Tool: Claude 
 - **Prompt (exact):** "Everything works"
 - **Changed:** status in the plan, README and Melodies; this entry. No code, so tests weren't run again.
 - **Not confirmed:** no detail per check or piece. The AI didn't observe the checks, and no tune was compared with a score. Not committed.
+
+## 2026-11-30 — Phase 12: OWASP review
+
+- **Prompt (exact):** "Implementa solo la Fase 12: audita la app contra OWASP Mobile Top 10 usando docs/SECURITY.md, presenta los hallazgos, corrígelos, configura la firma de release y compila con ofuscación. No agregues funciones nuevas."
+- **Questions asked:** who creates the release key (answer: the AI) and whether to fix invisible characters in names (answer: fix and test; deployment needs separate approval).
+- **Presented:** nine findings before fixing them ([Security](SECURITY.md#findings-log-phase-12)).
+- **Changed:** release signing; manifest (backups, cleartext) and data extraction rules; Gradle checksum; display name check in app and `firestore.rules`; clearing the offline copy after account deletion; npm override; tests; docs. A new 4096-bit key in `~/keys/notegym/` with a random password that wasn't printed; `android/key.properties` (ignored).
+- **Not changed:** features, design, dependencies of the app, application ID, Firebase console. Nothing deployed or committed.
+- **Corrections during the phase:** a first edit wrote the invisible characters literally into the Dart pattern and two tests; `flutter analyze` flagged it, and they were replaced with `\u` escapes and checked. A first check of the build without a key used the wrong JDK and failed for that reason; it was repeated with Flutter's.
+- **Checks:** `flutter analyze`: no issues. `flutter test`: 525 passed (523 before). Rules tests: 170 passed (156 before); 14 fail with the previous rules. Release (obfuscated, signed) and debug builds. APK inspected with `apksigner`, `aapt2`, `readelf` and `strings`.
+- **Read-only requests to the Firebase project:** SHA fingerprint list, password policy, and `createAuthUri` for a made-up `example.com` address.
+- **Not tested:** the release APK on the phone (not installed, since the debug app would have to be removed first), sign-in and sync with it, clearing the offline copy on a device, backup behavior, network traffic. The API key restriction and the rules deployment are pending.

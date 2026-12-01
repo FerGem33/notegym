@@ -1,6 +1,6 @@
 # Firestore data model
 
-> Phase 3 implemented the profile documents, skill stat reads and `firestore.rules`. The rules were deployed on 2026-11-28. Phase 6 added progress writes. Phase 10 added friendships, friend access and account deletion; its rules were deployed on 2026-11-30 after the owner's approval. Field limits follow the defaults in [Product](PRODUCT.md).
+> Phase 3 implemented the profile documents, skill stat reads and `firestore.rules`. The rules were deployed on 2026-11-28. Phase 6 added progress writes. Phase 10 added friendships, friend access and account deletion; its rules were deployed on 2026-11-30 after the owner's approval. Phase 12 tightened the name check; **that change isn't deployed yet**. Field limits follow the defaults in [Product](PRODUCT.md).
 
 **Conventions:** every listed field is required unless marked optional. Dates are `YYYY-MM-DD` text, and empty text means never. Name length is counted in UTF-16 units, as the rules count it, so an emoji counts as 2.
 
@@ -10,7 +10,7 @@
 
 | Field | Type | Validation |
 |---|---|---|
-| `displayName` | string | 2–24, no outer spaces or control characters; set at creation and never changes |
+| `displayName` | string | 2–24, no outer spaces, control characters, or invisible and text-direction characters ([list](SECURITY.md#findings-log-phase-12), F6); set at creation and never changes |
 | `language` | string | `en` or `es` |
 | `totalXp` | int | Starts at 0; never decreases, grows at most 200 per write |
 | `streakCount` | int | 0 or more; stays, goes up by 1, or resets to 1 |
@@ -103,7 +103,7 @@ Whether to add or start over is decided from the phone's copy of the profile, wh
 
 - **Create and repair:** one transaction creates whichever of `users`, `publicProfiles` and `friendCodes` are missing (`ensureProfileDocuments`). It runs after sign-up, on every sign-in and restored session, and after a language change, which it also saves. It waits for registration to finish. A transaction needs a connection, so an offline phone never overwrites a profile it couldn't check; network errors are retried with growing delays, and rejections wait for the next start.
 - **Missing name:** the stored profile's name wins, then the account's name, then the name typed at registration if saving it failed. If none is valid (for example, the app closed during registration), the profile gets `Player-` and 4 random characters. Names can't be changed yet.
-- **Delete:** confirm the password (a recent sign-in), then delete in this order: friend code, friendships, skill stats, public profile, user document, and finally the Auth account (`deleteAccountData`). The code goes first because the rules accept no new request to or from a user without one, so no friendship can appear after they are listed. This isn't atomic, so it is safe to retry: it reads from the server and deletes only what is still there, because the rules deny deleting a missing friend code, friendship or public profile. The profile sync is paused meanwhile. If a deletion fails and isn't retried, the sync recreates the missing profile documents, with new empty progress and possibly a new code; what was deleted doesn't come back.
+- **Delete:** confirm the password (a recent sign-in), then delete in this order: friend code, friendships, skill stats, public profile, user document, and finally the Auth account (`deleteAccountData`). Then Firestore's offline copy on that phone is cleared (best effort). The code goes first because the rules accept no new request to or from a user without one, so no friendship can appear after they are listed. This isn't atomic, so it is safe to retry: it reads from the server and deletes only what is still there, because the rules deny deleting a missing friend code, friendship or public profile. The profile sync is paused meanwhile. If a deletion fails and isn't retried, the sync recreates the missing profile documents, with new empty progress and possibly a new code; what was deleted doesn't come back.
 
 ## Known limits
 
@@ -113,6 +113,7 @@ Whether to add or start over is decided from the phone's copy of the profile, wh
 - The **30-friendship limit** is enforced by the app only; rules can't count documents. Friends and sent requests count toward sending; only friends count toward accepting, so incoming requests can't fill anyone's limit. The sender can't see the recipient's count.
 - **Requests don't need the code.** The rules check names, not that the sender typed a code. A modified app that already knows someone's user ID and name, such as a former friend, can send a request again. There is no blocking; the recipient can decline.
 - **Account deletion and a second device:** a phone still signed in to the deleted account keeps a valid token for up to an hour. If it syncs its profile in that time, it can recreate the three profile documents, which then stay without an account. Preventing this needs trusted server code.
-- **After deletion** the phone's Firestore cache may still hold copies of the data until cleared (review in Phase 12).
+- **Offline copy:** deleting the account clears it on that phone, but not if clearing fails, nor on other devices. Signing out keeps it ([Security, A5](SECURITY.md#accepted-risks)).
+- **Older names:** once the Phase 12 rules are deployed, a stored name with a newly rejected character would make later profile updates fail. Names created by the app before can only have one if someone typed or pasted it.
 - **Friend-code lookups** can't be rate limited by rules. Long random codes make guessing impractical, and a request still needs acceptance.
 - **Friendship checks** in rules and each ranking listener use document reads from the Firebase quota.

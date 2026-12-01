@@ -28,13 +28,14 @@ service cloud.firestore {
       return after >= before && after - before <= 200;
     }
 
-    // 2-24 characters, no surrounding spaces or control characters.
+    // 2-24 characters, without surrounding spaces, control characters, or
+    // invisible and text-direction ones. validators.dart has the same list.
     function isDisplayName(value) {
       return value is string
         && value.size() >= 2
         && value.size() <= 24
         && value == value.trim()
-        && value.matches('[^\\x00-\\x1F\\x7F-\\x9F]*');
+        && value.matches('[^\\x00-\\x1F\\x7F-\\x9F\\x{061C}\\x{180E}\\x{200B}\\x{200E}\\x{200F}\\x{2028}-\\x{202E}\\x{2060}-\\x{2064}\\x{2066}-\\x{2069}\\x{FEFF}]*');
     }
 
     // YYYY-MM-DD, or empty for never.

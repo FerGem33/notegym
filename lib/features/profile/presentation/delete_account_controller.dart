@@ -5,6 +5,7 @@ import 'package:final_proyect/features/auth/presentation/auth_providers.dart';
 import 'package:final_proyect/features/profile/data/firestore_account_data_store.dart';
 import 'package:final_proyect/features/profile/domain/delete_account.dart';
 import 'package:final_proyect/features/profile/presentation/profile_providers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final accountDataStoreProvider = Provider<AccountDataStore>(
@@ -76,6 +77,7 @@ class DeleteAccountController extends Notifier<DeleteAccountState> {
       try {
         await deleteAccountData(store, uid);
         await auth.deleteAccount();
+        await _clearLocalCopy(store);
       } on DataException {
         finish(const Unfinished());
         return false;
@@ -90,6 +92,16 @@ class DeleteAccountController extends Notifier<DeleteAccountState> {
       return true;
     } finally {
       keepAlive.close();
+    }
+  }
+
+  /// Best effort: the account is already deleted, so a failure here must not
+  /// report the deletion as unfinished.
+  Future<void> _clearLocalCopy(AccountDataStore store) async {
+    try {
+      await store.clearLocalCopy();
+    } on DataException {
+      if (kDebugMode) debugPrint('Could not clear the offline copy.');
     }
   }
 }

@@ -23,7 +23,13 @@ abstract final class AuthValidators {
   static final _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
   static final _lowercase = RegExp('[a-z]');
   static final _number = RegExp('[0-9]');
-  static final _control = RegExp(r'[\x00-\x1F\x7F-\x9F]');
+  // Control characters, plus invisible and text-direction ones that could
+  // make one name look like another in a friend list. Zero-width joiners stay:
+  // emoji and some scripts need them. firestore.rules has the same list.
+  static final _forbidden = RegExp(
+    r'[\x00-\x1F\x7F-\x9F\u061C\u180E\u200B\u200E\u200F\u2028-\u202E'
+    r'\u2060-\u2064\u2066-\u2069\uFEFF]',
+  );
 
   /// Surrounding spaces are ignored; send the trimmed value.
   static FieldError? email(String value) {
@@ -39,7 +45,7 @@ abstract final class AuthValidators {
   static FieldError? displayName(String value) {
     final name = value.trim();
     if (name.isEmpty) return FieldError.required;
-    if (_control.hasMatch(name)) return FieldError.nameCharacters;
+    if (_forbidden.hasMatch(name)) return FieldError.nameCharacters;
     // UTF-16 units, as firestore.rules counts them: an emoji counts as two.
     if (name.length < nameMinLength || name.length > nameMaxLength) {
       return FieldError.nameLength;

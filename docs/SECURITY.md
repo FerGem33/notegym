@@ -1,25 +1,27 @@
 # Security review (OWASP Mobile Top 10, 2024)
 
-Controls are applied during development and audited in Phase 12. **Everything below is pending: no audit has been done.** Mark an item done only with evidence (test, file, command output or screenshot).
+Controls are applied during development and audited in Phase 12. **Audited on 2026-11-30.** The audit was a review of the code, rules, merged release manifest and APK, Git history and some read-only checks of the Firebase project. It wasn't a penetration test, and no network traffic was captured. Mark an item done only with evidence (test, file, command output or screenshot).
+
+**Still open:** restrict the API key (M1), deploy the new rules (F6), and check the signed release on the phone.
 
 | Risk | Planned control | Phase | Status | Evidence |
 |---|---|---|---|---|
-| M1 Improper credential usage | No secrets in code or Git; passwords handled only by Firebase Auth; restrict the Android API key to the package name and SHA fingerprints, then confirm sign-in still works | 2, 12 | Pending | |
-| M2 Inadequate supply chain security | Few, maintained dependencies; commit `pubspec.lock`; check outdated packages and asset licenses | All, 12 | Pending | |
-| M3 Insecure authentication/authorization | Password policy in app and Firebase; email enumeration protection; generic sign-in errors; per-user rules with allow and deny tests | 2, 3, 10 | Pending | |
-| M4 Insufficient input/output validation | Validate email, password, display name and friend code in the app; validate types, lengths, ranges and allowed fields in rules | 2, 3, 10 | Pending | |
-| M5 Insecure communication | Firebase HTTPS/TLS; no cleartext traffic or custom certificate bypass | 12 | Pending | |
-| M6 Inadequate privacy controls | Minimum data; email not copied to Firestore; the app shows friends only name and weekly XP (the rules also let them read the friend code and week); account deletion; mic permission only if the stretch mode is built, asked on first use with an explanation | 10, 12, 13 | Pending | |
-| M7 Insufficient binary protections | Release build with `--obfuscate --split-debug-info`; keep symbol files private; consider App Check | 12 | Pending | |
-| M8 Security misconfiguration | Rules deny by default; release signing with a private key, not the debug key; no debug flags; review manifest permissions and app backup | 3, 12 | Pending | |
-| M9 Insecure data storage | Only language in `shared_preferences`; no passwords or tokens stored by app code; review the Firestore offline cache and clear user data on sign-out if needed | 2, 12 | Pending | |
-| M10 Insufficient cryptography | No custom cryptography; use platform and Firebase protections; friend codes from a secure random generator | 10, 12 | Pending | |
+| M1 Improper credential usage | No secrets in code or Git; passwords handled only by Firebase Auth; restrict the Android API key to the package name and SHA fingerprints, then confirm sign-in still works | 2, 12 | Pending: API key not restricted (F3) | No private key or signing password pattern in Git history (`git log --all -p` search for private key blocks, `storePassword=` and `"private_key"`: 0; no keystore, `.env`, `key.properties` or service account file ever committed). The API key in `firebase_options.dart` identifies the app and isn't a secret. On 2026-11-30 it answered HTTP 200 to a request from the computer without Android app headers, and `firebase apps:android:sha:list` showed no fingerprints. |
+| M2 Inadequate supply chain security | Few, maintained dependencies; commit `pubspec.lock`; check outdated packages and asset licenses | All, 12 | Done | `pubspec.lock` committed; `flutter pub get` reported no advisory, retraction or discontinued package. Newer patch or minor versions exist for `flutter_soloud`, `go_router` and `material_ui`; not updated, since no advisory was reported and audio and UI would need new phone checks. Gradle checksum pinned (F8). `npm audit` in `firebase-tests/`: 0 after F9. The release APK holds the Inter, Bravura and piano license files and `NOTICES`. Xiph downloads stay disabled. |
+| M3 Insecure authentication/authorization | Password policy in app and Firebase; email enumeration protection; generic sign-in errors; per-user rules with allow and deny tests | 2, 3, 10 | Done | Password policy read again on 2026-11-30: `ENFORCE`, 8–4096, lowercase and number, matching the app. A `createAuthUri` request for a made-up address returned no `registered` field, which matches email enumeration protection being on (an indirect check; the console wasn't seen). Rules deny by default; 170 emulator tests pass. Registration still reveals a used email (A2). |
+| M4 Insufficient input/output validation | Validate email, password, display name and friend code in the app; validate types, lengths, ranges and allowed fields in rules | 2, 3, 10 | Pending: deploy the F6 rules | App validators and rules check types, lengths, formats, ranges and allowed fields. The only outside inputs found besides forms are the route IDs, checked against fixed lists. In the release engine of Flutter 3.50.1 (source read), a `route` extra from another app and engine flags are ignored, and a deep link needs an `intent-filter`, which `MainActivity` doesn't declare. F6 fixed and tested, not deployed. |
+| M5 Insecure communication | Firebase HTTPS/TLS; no cleartext traffic or custom certificate bypass | 12 | Done | `usesCleartextTraffic="false"` in the release APK (F7). No `http://` address, custom `HttpClient` or certificate callback in `lib/`. All network traffic from app code goes through the Firebase SDKs. No certificate pinning (A6). |
+| M6 Inadequate privacy controls | Minimum data; email not copied to Firestore; the app shows friends only name and weekly XP (the rules also let them read the friend code and week); account deletion; mic permission only if the stretch mode is built, asked on first use with an explanation | 10, 12, 13 | Done; offline-copy clearing not yet checked on the phone | No analytics or advertising ID permission; no microphone. Email stays in Firebase Auth. Backups off (F2). Account deletion removes the data in the [data model](DATA_MODEL.md#account-lifecycle) and now clears the offline copy (F5). Friend code readable by friends (A3). |
+| M7 Insufficient binary protections | Release build with `--obfuscate --split-debug-info`; keep symbol files private; consider App Check | 12 | Done; App Check not added (A4) | Built with `--obfuscate --split-debug-info=build/symbols`. `libapp.so` (arm64) has 145 strings containing `package:final_proyect` without obfuscation and 0 with it; the sample class names checked disappear too. The build warns about unobfuscated DWARF data, but `readelf -S` shows no `.debug_*` section in any `.so` of the APK (three ABIs). R8 runs (`mapping.txt`). Symbols, mapping and APK are kept outside the repository. |
+| M8 Security misconfiguration | Rules deny by default; release signing with a private key, not the debug key; no debug flags; review manifest permissions and app backup | 3, 12 | Done | Signed with a private RSA 4096 key: `apksigner verify` shows `CN=NoteGym`, certificate SHA-256 `bf2e01034f51d480cead2d8d168f8aa6af4e998dea42127ff85eeb3335c07f5b`. A release build without `key.properties` stops; a debug build still works. Release manifest: no `debuggable` or `testOnly`; the same four permissions as before. Exported besides the launcher: Firebase Auth's two browser callback activities, and a Google sign-in service and AndroidX profile receiver, both behind a permission. The demo route and the debug log messages searched for aren't in `libapp.so`. Rules deny by default. |
+| M9 Insecure data storage | Only language in `shared_preferences`; no passwords or tokens stored by app code; review the Firestore offline cache and clear user data on sign-out if needed | 2, 12 | Done; see F5 and A5 | App code stores only the language in `shared_preferences`; no passwords or tokens. Password fields turn off suggestions and keyboard learning. Firebase keeps the session and Firestore its offline copy in app-private storage, now excluded from backups (F2). |
+| M10 Insufficient cryptography | No custom cryptography; use platform and Firebase protections; friend codes from a secure random generator | 10, 12 | Done | No custom cryptography. Friend codes use `Random.secure()`; the other `Random` uses only pick questions. Release key: RSA 4096, SHA-256 with RSA, valid to 2054. |
 
 **Logging:** never log passwords, tokens, emails or full user documents. Remove debug logging from release.
 
 ## Evidence collected during development
 
-Partial evidence for the Phase 12 audit. It doesn't close any row.
+Notes from earlier phases, kept as history. The table above has the Phase 12 results.
 
 | Risk | Phase | Observation |
 |---|---|---|
@@ -63,20 +65,49 @@ Partial evidence for the Phase 12 audit. It doesn't close any row.
 | M4 | 11B step 2 | The one new outside input is the piece ID in the route: it's only looked up in the bundled list, and an unknown one shows the not-found screen (tested). |
 | M6, M9 | 11B step 2 | The catalog is in the app's code; nothing is read from or saved to Firestore or the phone. The release APK asks for the same four permissions (`aapt2 dump permissions`). `firestore.rules` unchanged. |
 
-Known trade-off to review in Phase 12 (seen against the real Firebase project): Registration says when an email already has an account, because Phase 2 requires a clear duplicate message. So that screen can reveal whether an email is registered, even though Log in and Reset don't.
+Known trade-off, accepted in Phase 12 (A2; seen against the real Firebase project): Registration says when an email already has an account, because Phase 2 requires a clear duplicate message. So that screen can reveal whether an email is registered, even though Log in and Reset don't.
 
 ## Things noticed on 2026-11-28 (not yet an audit)
 
 | # | Observation | Action | Phase |
 |---|---|---|---|
 | O1 | The Firestore database exists; its rules were not checked | **Update 2026-11-28:** the project owner reported completing the Phase 2 prerequisites, which include this check. The AI never saw the earlier rules. **Closed on 2026-11-28:** Phase 3's tested rules replaced them | Before 2 |
-| O2 | The release build is signed with the debug key (`android/app/build.gradle.kts`) | Set up a private release key | 12 |
-| O3 | The main Android manifest declares no `INTERNET` permission. A dependency may add it when merged | **2026-11-28:** the release APK does declare it (`aapt2 dump permissions`). Still to check: that a release build reaches Firebase on the phone | 2, 12 |
+| O2 | The release build is signed with the debug key (`android/app/build.gradle.kts`) | Set up a private release key. **Closed on 2026-11-30** (F1) | 12 |
+| O3 | The main Android manifest declares no `INTERNET` permission. A dependency may add it when merged | **2026-11-28:** the release APK does declare it (`aapt2 dump permissions`). Still to check: that a release build reaches Firebase on the phone (**still open** after the Phase 12 build) | 2, 12 |
 
 ## Findings log (Phase 12)
 
+Severity is the AI's judgment for this app.
+
 | ID | Risk | Finding | Severity | Fix or accepted risk | Verified by |
 |---|---|---|---|---|---|
-| | | | | | |
+| F1 | M8 | The release was signed with the debug key (`apksigner`: `CN=Android Debug`) | High | **Fixed:** private key outside the repository; `key.properties` ignored by Git, mode 600; release builds stop without it | `apksigner verify`; Gradle build with the file moved away |
+| F2 | M9, M6 | `allowBackup` wasn't set, so Android could back up or transfer app storage, which holds the session and offline copy | Medium | **Fixed:** `allowBackup` and `fullBackupContent` off; `data_extraction_rules.xml` excludes cloud backup and device transfer | `aapt2 dump xmltree` of the release APK. No backup was attempted |
+| F3 | M1 | The Android API key accepts requests that don't come from the app; no SHA fingerprints registered | Medium | **Open, manual:** register the fingerprints and restrict the key (steps below) | Before: HTTP 200 without app headers |
+| F4 | M7 | The release wasn't obfuscated | Medium | **Fixed:** obfuscated build with separate symbols | String comparison of `libapp.so` with and without |
+| F5 | M9, M6 | After account deletion, the Firestore offline copy kept the data | Medium-low | **Fixed in code:** after the account is deleted, Firestore stops and clears its offline copy. Best effort; it also drops anything else still waiting to sync on that phone | Widget tests with a fake: only after success, and a failure doesn't block sign-out. **The real clear, and signing in again without restarting, aren't checked on a phone** |
+| F6 | M4, M3 | Names shown to friends allowed invisible and text-direction characters, so one name could imitate another | Low | **Fixed, rules not deployed:** both app and rules reject U+061C, U+180E, U+200B, U+200E, U+200F, U+2028–U+202E, U+2060–U+2064, U+2066–U+2069 and U+FEFF. Joiners stay. Look-alike letters and other blank characters are still possible | `validators_test.dart`; emulator tests (the 14 new cases fail with the previous rules) |
+| F7 | M5 | Blocking unencrypted traffic relied on the platform default | Low | **Fixed:** declared in the manifest | `aapt2 dump xmltree` |
+| F8 | M2 | The Gradle download wasn't verified | Low | **Fixed:** `distributionSha256Sum`, from services.gradle.org; it matches the local download | `sha256sum`; release and debug builds |
+| F9 | M2 | `npm audit`: 5 high from `@grpc/grpc-js` in the rules test tools (not part of the app) | Low | **Fixed:** npm `overrides` to `^1.14.4` (1.14.7) | `npm audit`: 0; 170 rules tests pass |
 
-Known candidate for an accepted risk: client-calculated XP ([data model](DATA_MODEL.md#known-limits)).
+### Accepted risks
+
+| ID | Risk | Accepted because |
+|---|---|---|
+| A1 | XP, streak, lesson locks and the daily reward are calculated on the phone and can be faked ([data model](DATA_MODEL.md#known-limits)) | Preventing it needs server code; only a class leaderboard among accepted friends is affected |
+| A2 | Registration says when an email already has an account | Phase 2 requires a clear duplicate message. Log in and Reset don't reveal it |
+| A3 | Accepted friends can read the whole public profile, including the friend code; former friends can send a request again | See the data model; a request still needs acceptance |
+| A4 | No Firebase App Check | Play Integrity is aimed at apps distributed through Google Play, and this one isn't. Rules protect the data |
+| A5 | Signing out keeps the Firestore offline copy, which can hold the user's profile | Clearing it would lose rounds waiting to sync. It's in app-private storage, excluded from backups; the app only asks for the signed-in user's own paths. Reading it needs a compromised phone |
+| A6 | No certificate pinning, root or tamper detection, or screenshot blocking | Beyond what this app's data justifies; pinning Google endpoints risks breaking the app |
+| A7 | `libapp.so` contains one local build path (`file:///home/<user>/…/dart_plugin_registrant.dart`), which shows the computer's user name | Added by the Flutter build; no secret. Building from a neutral folder would avoid it |
+
+Also known: account deletion and a second signed-in device ([data model](DATA_MODEL.md#known-limits)).
+
+### Manual steps for F3
+
+1. Firebase console → Project settings → the Android app → add both SHA-1 and SHA-256 of the release key (`keytool -list -v -keystore <keystore> -alias notegym`). The release certificate's SHA-1 is `04:4F:5C:95:3F:FA:79:2F:59:58:21:58:B1:1C:09:6B:23:61:F5:66`.
+2. Google Cloud console → APIs & Services → Credentials → the Android API key → Application restrictions → **Android apps**. Add `fernando.lopez.final_proyect` with the release SHA-1, and again with the debug SHA-1 (`keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android`) so debug builds keep working.
+3. Wait a few minutes. Check on the phone: sign in, a round that syncs, and **the password reset email's link**. That page opens in a browser and may use the same key; if it stops working, the restriction has to be reconsidered (for example, a separate key).
+4. Confirm that a request without the app headers is now refused (HTTP 403).

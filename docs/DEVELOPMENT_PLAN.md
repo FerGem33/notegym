@@ -29,7 +29,7 @@ Target: about **2026-12-05** (one week from 2026-11-28). One phase per prompt.
 | 10 | Profile and friends | 5 | Done |
 | 11 | Polish | 6 | Done |
 | 11B | Melody practice (two steps) | before 12 | Done |
-| 12 | OWASP review | 7 | Pending |
+| 12 | OWASP review | 7 | In progress: manual steps and phone check left |
 | 13 | Stretch: live mic | none | Optional |
 
 Day 1 is 2026-11-28 and day 7 is 2026-12-04, leaving 2026-12-05 as buffer. The schedule is tight. If it slips, cut in this order: Phase 13, Phase 11B (step 2 first, then the whole phase), the daily challenge, extra animations. Required features, quality states and the OWASP review stay.
@@ -237,6 +237,13 @@ Only after the owner has checked step 1 on the phone.
 - **Release build:** `flutter build apk --release --obfuscate --split-debug-info=build/symbols`. Copy the symbols somewhere private and durable.
 - **Done when:** every M1–M10 row has evidence or a stated accepted risk; the release APK signs in and syncs on the phone.
 - **Tests:** full suite and rules tests.
+- **Status:** In progress (2026-11-30). Audit done; findings in [Security](SECURITY.md#findings-log-phase-12). Release key created and a signed, obfuscated APK built. `flutter analyze` clean, 525 app tests and 170 emulator rules tests passing, debug and release builds. Outside the list of manual steps, nothing was changed in Firebase.
+
+**Left to close:**
+1. Approve and deploy the new `firestore.rules` (F6).
+2. Register the release fingerprints and restrict the API key (F3).
+3. Install the release APK on the phone (the debug app must be uninstalled first: different signature), then sign in and check that a round syncs; with a throwaway account, delete it and sign in with another without closing the app (F5).
+4. Back up `~/keys/notegym/` and `android/key.properties` somewhere private.
 
 ## Phase 13 — Stretch: live mic (optional)
 

@@ -23,6 +23,10 @@ abstract interface class AccountDataStore {
 
   /// Succeeds even if the document is already gone.
   Future<void> deleteUser(String uid);
+
+  /// Erases the database's offline copy on the phone, including anything still
+  /// waiting to sync. Only for after the account is gone.
+  Future<void> clearLocalCopy();
 }
 
 /// Deletes everything docs/DATA_MODEL.md lists for [uid]. It isn't atomic, so

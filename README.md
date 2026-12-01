@@ -2,7 +2,7 @@
 
 A Duolingo-style app for practicing **sight-reading** and **ear training**, built with Flutter and Firebase. Final project for a mobile development class, 100% AI-coded.
 
-> **Status (2026-11-30):** Phases 1–3 done: the app has email/password accounts, creates Firestore profiles and is protected by deployed security rules. Phase 4 (staff and piano, in a debug-only demo) is done. Phase 5 (piano audio) is done. Phase 6 (timed note reading with XP and saved progress) is done. Phase 7 (interval ear training) is done. Phase 8 (chord quality ear training) is done. Phase 9 (Home with the lesson path and daily challenge) is done. Phase 10 (profile and stats, friends, live weekly ranking and account deletion) is done. Phase 11 (final name, icon, splash, motion, haptics and accessibility) is done. Step 1 of Phase 11B (free melody practice with one piece) is done. Step 2 (a catalog of six pieces) is done. See the [development plan](docs/DEVELOPMENT_PLAN.md) for progress.
+> **Status (2026-11-30):** Phases 1–3 done: the app has email/password accounts, creates Firestore profiles and is protected by deployed security rules. Phase 4 (staff and piano, in a debug-only demo) is done. Phase 5 (piano audio) is done. Phase 6 (timed note reading with XP and saved progress) is done. Phase 7 (interval ear training) is done. Phase 8 (chord quality ear training) is done. Phase 9 (Home with the lesson path and daily challenge) is done. Phase 10 (profile and stats, friends, live weekly ranking and account deletion) is done. Phase 11 (final name, icon, splash, motion, haptics and accessibility) is done. Step 1 of Phase 11B (free melody practice with one piece) is done. Step 2 (a catalog of six pieces) is done. Phase 12 (OWASP review) is in progress: the audit and fixes are done; manual Firebase steps, the rules deployment and the phone check are left. See the [development plan](docs/DEVELOPMENT_PLAN.md) for progress.
 
 ## Planned features
 
@@ -59,6 +59,25 @@ cd firebase-tests
 npm install
 npm test
 ```
+
+### Release build
+
+Releases need a private key. `android/key.properties` (ignored by Git) points to it:
+
+```properties
+storeFile=/absolute/path/to/notegym-release.jks
+storePassword=…
+keyAlias=notegym
+keyPassword=…
+```
+
+To create a new key: `keytool -genkeypair -v -keystore <path> -storetype PKCS12 -alias notegym -keyalg RSA -keysize 4096 -validity 10000`. Back up the key and passwords: without them, an installed app can't be updated.
+
+```bash
+flutter build apk --release --obfuscate --split-debug-info=build/symbols
+```
+
+Copy `build/symbols/` and `build/app/outputs/mapping/release/mapping.txt` somewhere private and durable; `flutter clean` deletes them.
 
 The localization code in `lib/l10n/` is generated from the ARB files by `flutter pub get` or `flutter gen-l10n`.
 

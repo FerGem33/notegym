@@ -34,6 +34,16 @@ class FakeAccountDataStore implements AccountDataStore {
   /// Holds the deletion before its last step until completed.
   Completer<void>? gate;
 
+  /// How many times the offline copy was cleared.
+  int localCopyClears = 0;
+  bool failClear = false;
+
+  @override
+  Future<void> clearLocalCopy() async {
+    if (failClear) throw const DataException(DataFailure.unknown);
+    localCopyClears++;
+  }
+
   void _delete(String path, {bool mustExist = true}) {
     if (failAfter != null && deleted.length >= failAfter!) {
       throw const DataException(DataFailure.network);

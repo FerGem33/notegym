@@ -1,8 +1,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- No backups or device-to-device copies: app storage holds the sign-in
+         session and Firestore's offline copy. Android 12+ ignores allowBackup
+         for transfers, so dataExtractionRules excludes everything too.
+         No unencrypted traffic. -->
     <application
         android:label="NoteGym"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:usesCleartextTraffic="false">
         <activity
             android:name=".MainActivity"
             android:exported="true"

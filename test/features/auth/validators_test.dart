@@ -26,6 +26,25 @@ void main() {
     expect(AuthValidators.displayName('José Ñandú'), isNull);
   });
 
+  // The same lists as firebase-tests/users.test.js.
+  test('display name rejects invisible and text-direction characters', () {
+    const forbidden = [
+      0x061C, 0x180E, 0x200B, 0x200E, 0x200F, 0x2028, 0x2029, 0x202A, 0x202E, //
+      0x2060, 0x2064, 0x2066, 0x2069, 0xFEFF,
+    ];
+    for (final code in forbidden) {
+      expect(
+        AuthValidators.displayName('An${String.fromCharCode(code)}a'),
+        FieldError.nameCharacters,
+        reason: code.toRadixString(16),
+      );
+    }
+    // Joiners are needed by some emoji and scripts.
+    expect(AuthValidators.displayName('👩\u200D🎤 Ana'), isNull);
+    expect(AuthValidators.displayName('می\u200Cخواهم'), isNull);
+    expect(AuthValidators.displayName("Zoë O'Hara-山田"), isNull);
+  });
+
   test('new password follows the Firebase policy', () {
     expect(AuthValidators.newPassword(''), FieldError.required);
     expect(AuthValidators.newPassword('abc1234'), FieldError.passwordTooShort);

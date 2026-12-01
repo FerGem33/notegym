@@ -79,6 +79,14 @@ class FirestoreAccountDataStore implements AccountDataStore {
   @override
   Future<void> deleteUser(String uid) => _request(() => _user(uid).delete());
 
+  @override
+  Future<void> clearLocalCopy() => _request(() async {
+    // The cache can only be cleared while the database is stopped. Its next
+    // use starts it again.
+    await _firestore.terminate();
+    await _firestore.clearPersistence();
+  });
+
   /// A write only completes once the server answers, so offline it would wait
   /// forever.
   Future<T> _request<T>(Future<T> Function() action) =>
